@@ -985,7 +985,7 @@
             <div class="tx-icon ${ik.cls}">${ik.emoji}</div>
             <div class="row-left">
               <div class="row-title">${esc(item.keterangan)}</div>
-              <div class="row-sub">${esc(item.kategori)} · ${esc(item.tarikh)}</div>
+              <div class="row-sub">${esc(item.kategori)} · ${esc(item.kaedah || 'Cash/Debit')} · ${esc(item.tarikh)}</div>
             </div>
             <div class="row-amt">-RM ${item.jumlah}</div>
             <button class="del-btn" onclick="padamRekod(${item.row}, '${esc(item.keterangan)}')">✕</button>
