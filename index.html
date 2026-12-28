@@ -231,6 +231,36 @@
       background: #ffffff;
       clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
     }
+    .cc-debit {
+      background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 48%, #9ca3af 100%);
+      color: #111827;
+      border: 1px solid #cbd5e1;
+    }
+    .cc-debit::before {
+      content: "";
+      position: absolute;
+      right: -28px;
+      bottom: -36px;
+      width: 175px;
+      height: 175px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f87171 0%, #dc2626 42%, #7f1d1d 100%);
+      box-shadow: inset 12px 12px 24px rgba(255,255,255,0.28), -8px -4px 20px rgba(0,0,0,0.18);
+      pointer-events: none;
+    }
+    .cc-debit::after {
+      content: "";
+      position: absolute;
+      right: 88px;
+      top: -12px;
+      width: 5px;
+      height: 68px;
+      background: linear-gradient(180deg, #84cc16 0%, #4d7c0f 100%);
+      transform: rotate(-16deg);
+      border-radius: 99px;
+      pointer-events: none;
+    }
+
     .mb-badge {
       background: #ffc600;
       color: #111827;
@@ -867,9 +897,37 @@
         </div>
       </div>
     </div>
+    
+      <!-- KAD 3: MAYBANK PLATINUM VISA DEBIT -->
+      <div class="cc-card cc-debit hero-slide">
+        <div class="cc-inner">
+          <div class="cc-top">
+            <div>
+              <div class="cc-name" style="font-size:15px; font-weight:800; letter-spacing:-0.3px;">Maybank</div>
+              <div class="cc-subname" style="letter-spacing:1px;">PLATINUM</div>
+            </div>
+            <div class="cc-num">•••• 5267</div>
+          </div>
+          <div class="cc-usage-wrap">
+            <div class="cc-usage-lbl">Baki Debit / Gaji</div>
+            <div class="cc-usage-amt" id="cardUsageDebit">RM 5.99</div>
+          </div>
+          <div class="cc-bottom">
+            <div class="cc-dates">
+              <button class="cc-date-pill" onclick="ubahBakiDebit()">✎ Laras Baki</button>
+            </div>
+            <div style="text-align:right; color:#ffffff; text-shadow:0 1px 4px rgba(0,0,0,0.35);">
+              <div class="cc-visa" style="color:#ffffff;">VISA</div>
+              <div style="font-size:9px; font-weight:700;">Debit</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
     <div class="carousel-dots">
       <div class="c-dot active" id="ccdot0"></div>
       <div class="c-dot" id="ccdot1"></div>
+      <div class="c-dot" id="ccdot2"></div>
     </div>
 
     <div class="quick-bar">
@@ -933,9 +991,21 @@
       var el = document.getElementById(carouselId);
       if (!el || !el.offsetWidth) return;
       var idx = Math.round(el.scrollLeft / el.offsetWidth);
-      document.getElementById(dotPrefix + '0').classList.toggle('active', idx === 0);
-      document.getElementById(dotPrefix + '1').classList.toggle('active', idx === 1);
+      for (var i = 0; i < 3; i++) {
+        var dot = document.getElementById(dotPrefix + i);
+        if (dot) dot.classList.toggle('active', idx === i);
+      }
     }
+
+    function ubahBakiDebit() {
+      let b = db.bulanan || {};
+      let cur = (b.debitBalance !== undefined && b.debitBalance !== null) ? b.debitBalance : 5.99;
+      let val = parseFloat(prompt("Laras baki semasa Kad Debit 5267 (RM):", cur));
+      if (isNaN(val)) return;
+      b.debitBalance = val;
+      postAPI('save_bulanan', { payload: b });
+    }
+
 
     function ubahTarikhCC(kad) {
       if (kad === 'hsbc') {
@@ -962,7 +1032,9 @@
       let b = db.bulanan || {};
       let usageHSBC = Math.max(a.baseHSBC, b.statementHSBC ?? a.baseHSBC);
       let usageMB = Math.max(a.baseMB, b.outstandingMB ?? a.baseMB);
+      let bakiDebit = (b.debitBalance !== undefined && b.debitBalance !== null) ? parseFloat(b.debitBalance) : 5.99;
 
+      document.getElementById('cardUsageDebit').innerText = fmt(bakiDebit);
       document.getElementById('cardUsageHSBC').innerText = fmt(usageHSBC);
       document.getElementById('cardUsageMB').innerText = fmt(usageMB);
       document.getElementById('hsbcStmtBtn').innerText = "Stmt: " + ccDates.hsbcStmt;
