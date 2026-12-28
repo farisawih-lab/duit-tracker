@@ -109,7 +109,7 @@
     .spin { animation: spin 0.7s linear infinite; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
 
-    /* Hero Card */
+    /* Hero Card & Carousel */
     .hero {
       background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
       color: #ffffff;
@@ -118,6 +118,85 @@
       margin-bottom: 14px;
       box-shadow: 0 10px 25px rgba(17, 24, 39, 0.12);
     }
+    .hero-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 12px;
+      scrollbar-width: none;
+      border-radius: 22px;
+      margin-bottom: 8px;
+    }
+    .hero-carousel::-webkit-scrollbar { display: none; }
+    .hero-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      margin-bottom: 0;
+    }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .c-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: #d1d5db;
+      transition: all 0.25s ease;
+    }
+    .c-dot.active {
+      width: 18px;
+      background: var(--accent);
+    }
+
+    /* Bar Chart inside Hero Slide 2 */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      height: 102px;
+      margin-top: 12px;
+      padding-top: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 6px;
+    }
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      min-width: 0;
+    }
+    .bar-val {
+      font-size: 9px;
+      color: #d4d4d8;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .bar-fill {
+      width: 100%;
+      max-width: 24px;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, #fb923c 0%, #f97316 100%);
+      min-height: 3px;
+      transition: height 0.35s ease;
+    }
+    .bar-fill.zero {
+      background: rgba(255,255,255,0.18);
+    }
+    .bar-lbl {
+      font-size: 10px;
+      color: #a1a1aa;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .hero-label { font-size: 11px; font-weight: 600; color: #a1a1aa; letter-spacing: 0.6px; text-transform: uppercase; }
     .hero-pill {
@@ -129,6 +208,7 @@
       font-size: 11px;
       font-weight: 500;
       cursor: pointer;
+      white-space: nowrap;
     }
     .hero-today-badge {
       display: inline-block;
@@ -503,20 +583,40 @@
 
   <!-- ================= TAB BELANJAWAN ================= -->
   <div id="viewBelanjawan" class="hidden">
-    <div class="hero">
-      <div class="hero-top">
-        <div class="hero-label">Belanjawan Bulanan</div>
-        <button class="hero-pill" id="btnBajet" onclick="ubahBajet()">Bajet: RM 1,500</button>
-      </div>
-      <div class="hero-amount" id="totalBelanjawan">RM 0.00</div>
-      <div class="hero-today-badge" id="totalHariIni">Hari Ini: RM 0.00</div>
-      <div class="budget-wrap">
-        <div class="budget-track"><div class="budget-fill" id="budgetFill"></div></div>
-        <div class="budget-meta">
-          <span id="budgetPct">0% digunakan</span>
-          <span id="budgetBaki">Baki RM 1,500.00</span>
+    <!-- Carousel Kad Hitam (Slide 1: Belanjawan, Slide 2: Graf Harian) -->
+    <div class="hero-carousel" id="heroCarousel" onscroll="updateDots()">
+      <!-- SLIDE 1 -->
+      <div class="hero hero-slide">
+        <div class="hero-top">
+          <div class="hero-label">Belanjawan Bulanan</div>
+          <button class="hero-pill" id="btnBajet" onclick="ubahBajet()">Bajet: RM 1,500</button>
+        </div>
+        <div class="hero-amount" id="totalBelanjawan">RM 0.00</div>
+        <div class="hero-today-badge" id="totalHariIni">Hari Ini: RM 0.00</div>
+        <div class="budget-wrap">
+          <div class="budget-track"><div class="budget-fill" id="budgetFill"></div></div>
+          <div class="budget-meta">
+            <span id="budgetPct">0% digunakan</span>
+            <span id="budgetBaki">Baki RM 1,500.00</span>
+          </div>
         </div>
       </div>
+
+      <!-- SLIDE 2: GRAF BELANJA HARIAN -->
+      <div class="hero hero-slide">
+        <div class="hero-top">
+          <div class="hero-label">Graf Belanja Harian</div>
+          <div class="hero-pill" id="grafPurata">Purata: RM 0 / hari</div>
+        </div>
+        <div class="hero-sub" style="margin-top:4px;">
+          <span id="grafSub">Trend 7 Hari Terkini</span>
+        </div>
+        <div class="bar-chart" id="dailyBarChart"></div>
+      </div>
+    </div>
+    <div class="carousel-dots">
+      <div class="c-dot active" id="dot0"></div>
+      <div class="c-dot" id="dot1"></div>
     </div>
 
     <div class="quick-bar">
@@ -565,11 +665,17 @@
       setTimeout(() => t.classList.remove('show'), 2000);
     }
 
-    function getHariIniDDMM() {
-      var d = new Date();
-      var dd = d.getDate() < 10 ? "0" + d.getDate() : "" + d.getDate();
-      var mm = (d.getMonth() + 1) < 10 ? "0" + (d.getMonth() + 1) : "" + (d.getMonth() + 1);
+    function getDDMM(dateObj) {
+      var dd = dateObj.getDate() < 10 ? "0" + dateObj.getDate() : "" + dateObj.getDate();
+      var mm = (dateObj.getMonth() + 1) < 10 ? "0" + (dateObj.getMonth() + 1) : "" + (dateObj.getMonth() + 1);
       return dd + "/" + mm;
+    }
+
+    function updateDots() {
+      var el = document.getElementById('heroCarousel');
+      var idx = Math.round(el.scrollLeft / el.offsetWidth);
+      document.getElementById('dot0').classList.toggle('active', idx === 0);
+      document.getElementById('dot1').classList.toggle('active', idx === 1);
     }
 
     // ========== PIN & AUTH ==========
@@ -959,7 +1065,7 @@
       document.getElementById('simUsdSub').innerText = "US$ " + (parseFloat(s.sahamUsd)||0).toFixed(2) + " · Kadar live: RM " + rate.toFixed(2);
     }
 
-    // ========== BELANJAWAN (BULANAN + HARI INI + SORT CC) ==========
+    // ========== BELANJAWAN (BULANAN + HARI INI + GRAF + SORT CC) ==========
     function getIkon(kat) {
       var k = (kat || '').toLowerCase();
       if (k.includes('makan')) return { emoji: '☕', cls: 'cat-makan' };
@@ -977,12 +1083,44 @@
       if (!isNaN(val) && val > 0) { bajetBulanan = val; localStorage.setItem('duit_bajet', val); renderBelanjawan(); }
     }
 
+    function renderGrafHarian(senaraiPenuh) {
+      // Bina 7 hari terakhir (termasuk hari ini)
+      var days = [];
+      var now = new Date();
+      for (var i = 6; i >= 0; i--) {
+        var d = new Date(now);
+        d.setDate(now.getDate() - i);
+        days.push({ label: getDDMM(d), total: 0 });
+      }
+      senaraiPenuh.forEach(item => {
+        var t = String(item.tarikh || '').slice(0, 5);
+        var found = days.find(x => x.label === t);
+        if (found) found.total += (parseFloat(item.jumlah) || 0);
+      });
+
+      var maxVal = Math.max.apply(null, days.map(x => x.total).concat([1]));
+      var sum7 = days.reduce((s, x) => s + x.total, 0);
+      document.getElementById('grafPurata').innerText = "Purata: RM " + (sum7 / 7).toFixed(0) + " / hari";
+      document.getElementById('grafSub').innerText = "Trend 7 Hari (" + days[0].label + " – " + days[6].label + ")";
+
+      document.getElementById('dailyBarChart').innerHTML = days.map(d => {
+        var hPct = d.total > 0 ? Math.max(8, Math.round((d.total / maxVal) * 100)) : 4;
+        var valTxt = d.total > 0 ? "RM" + Math.round(d.total) : "0";
+        return `
+          <div class="bar-col">
+            <div class="bar-val">${valTxt}</div>
+            <div class="bar-fill ${d.total === 0 ? 'zero' : ''}" style="height:${hPct}%"></div>
+            <div class="bar-lbl">${d.label}</div>
+          </div>`;
+      }).join('');
+    }
+
     function renderBelanjawan() {
       var senaraiPenuh = db.senarai || [];
       var totalNum = parseFloat(db.total) || 0;
 
       // Kira jumlah hari ini berdasarkan dd/MM
-      var hariIniPrefix = getHariIniDDMM();
+      var hariIniPrefix = getDDMM(new Date());
       var totalHariIni = senaraiPenuh.reduce((sum, item) => {
         return String(item.tarikh || '').startsWith(hariIniPrefix) ? sum + (parseFloat(item.jumlah) || 0) : sum;
       }, 0);
@@ -1000,6 +1138,9 @@
       var baki = bajetBulanan - totalNum;
       document.getElementById('budgetBaki').innerText = baki >= 0 ? 'Baki ' + fmt(baki) : 'Lebih ' + fmt(Math.abs(baki));
 
+      // Render Graf 7 Hari (Slide 2)
+      renderGrafHarian(senaraiPenuh);
+
       // 1. Chips Kaedah / Sort CC
       var ccMap = { 'CC HSBC': 0, 'CC Maybank': 0, 'Cash/Debit': 0 };
       senaraiPenuh.forEach(item => {
@@ -1014,7 +1155,6 @@
       });
       document.getElementById('ccChipsContainer').innerHTML = ccHtml;
 
-      // Tapis ikut Kaedah dahulu
       var selepasCC = tapisanKaedah === 'Semua' ? senaraiPenuh : senaraiPenuh.filter(i => (i.kaedah || 'Cash/Debit') === tapisanKaedah);
 
       // 2. Chips Kategori
