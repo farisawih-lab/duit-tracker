@@ -24,7 +24,7 @@
       background: var(--bg);
       color: var(--text);
       margin: 0;
-      padding: calc(20px + env(safe-area-inset-top)) 18px 40px;
+      padding: calc(18px + env(safe-area-inset-top)) 18px 40px;
       max-width: 480px;
       margin-left: auto;
       margin-right: auto;
@@ -34,10 +34,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding: 0 2px;
     }
-    .app-title { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+    .app-title { font-size: 19px; font-weight: 700; letter-spacing: -0.4px; }
     .refresh-btn {
       background: var(--card);
       border: 1px solid var(--border);
@@ -55,26 +55,59 @@
     .spin { animation: spin 0.7s linear infinite; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
 
+    /* Hero Card + Bajet */
     .hero {
       background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
       color: #ffffff;
       border-radius: 22px;
-      padding: 24px 22px;
-      margin-bottom: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
       box-shadow: 0 10px 25px rgba(17, 24, 39, 0.12);
     }
-    .hero-label { font-size: 12px; font-weight: 500; color: #a1a1aa; letter-spacing: 0.4px; text-transform: uppercase; }
-    .hero-amount { font-size: 36px; font-weight: 700; letter-spacing: -1px; margin-top: 6px; font-variant-numeric: tabular-nums; }
-    .hero-meta {
-      margin-top: 14px;
-      font-size: 12px;
-      color: #a1a1aa;
+    .hero-top {
       display: flex;
       justify-content: space-between;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding-top: 12px;
+      align-items: center;
+    }
+    .hero-label { font-size: 11px; font-weight: 600; color: #a1a1aa; letter-spacing: 0.6px; text-transform: uppercase; }
+    .budget-btn {
+      background: rgba(255,255,255,0.1);
+      color: #e4e4e7;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .budget-btn:active { opacity: 0.7; }
+    .hero-amount { font-size: 34px; font-weight: 700; letter-spacing: -1px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+    .budget-wrap { margin-top: 16px; }
+    .budget-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .budget-fill {
+      height: 100%;
+      width: 0%;
+      background: #22c55e;
+      border-radius: 99px;
+      transition: width 0.4s ease, background-color 0.3s ease;
+    }
+    .budget-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #a1a1aa;
+      font-variant-numeric: tabular-nums;
     }
 
+    /* Quick Input Bar */
     .quick-bar {
       display: flex;
       gap: 8px;
@@ -82,7 +115,7 @@
       padding: 6px;
       border-radius: 16px;
       border: 1px solid var(--border);
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
     .quick-bar input {
       flex: 1;
@@ -105,9 +138,50 @@
     }
     .quick-bar button:active { opacity: 0.75; }
 
-    .section-head { margin-bottom: 12px; padding: 0 4px; }
-    .section-title { font-size: 14px; font-weight: 600; color: var(--muted); }
+    /* Category Filter Chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .chip-amt { opacity: 0.7; font-variant-numeric: tabular-nums; }
 
+    /* Section Header */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+    .section-title { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .section-count { font-size: 12px; color: var(--muted); }
+
+    /* Transaction List */
     .list-card {
       background: var(--card);
       border-radius: 20px;
@@ -117,11 +191,12 @@
     .tx-item {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 15px 16px;
+      gap: 12px;
+      padding: 14px 14px 14px 16px;
       border-bottom: 1px solid #f3f4f6;
     }
     .tx-item:last-child { border-bottom: none; }
+
     .tx-icon {
       width: 40px;
       height: 40px;
@@ -134,12 +209,40 @@
     }
     .cat-makan { background: #fef3c7; }
     .cat-transport { background: #dbeafe; }
+    .cat-runcit { background: #dcfce7; }
+    .cat-bil { background: #ede9fe; }
+    .cat-beli { background: #fce7f3; }
+    .cat-sihat { background: #fee2e2; }
+    .cat-hibur { background: #ffedd5; }
     .cat-lain { background: #f3f4f6; }
 
     .tx-info { flex: 1; min-width: 0; }
     .tx-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tx-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .tx-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
     .tx-amt { font-size: 15px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: #d1d5db;
+      font-size: 14px;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .del-btn:active { background: #fee2e2; color: #dc2626; }
+
     .empty { padding: 36px 20px; text-align: center; color: var(--muted); font-size: 14px; }
   </style>
 </head>
@@ -151,11 +254,19 @@
   </div>
 
   <div class="hero">
-    <div class="hero-label">Jumlah Perbelanjaan</div>
+    <div class="hero-top">
+      <div class="hero-label">Jumlah Perbelanjaan</div>
+      <button class="budget-btn" id="btnBajet" onclick="ubahBajet()">Bajet: RM 1,500</button>
+    </div>
     <div class="hero-amount" id="total">RM 0.00</div>
-    <div class="hero-meta">
-      <span id="bilangan">0 transaksi</span>
-      <span>Disegerak dengan Sheets</span>
+    <div class="budget-wrap">
+      <div class="budget-track">
+        <div class="budget-fill" id="budgetFill"></div>
+      </div>
+      <div class="budget-meta">
+        <span id="budgetPct">0% digunakan</span>
+        <span id="budgetBaki">Baki RM 1,500.00</span>
+      </div>
     </div>
   </div>
 
@@ -164,8 +275,11 @@
     <button id="btnHantar" onclick="hantarUjian()">Tambah</button>
   </div>
 
+  <div class="chips" id="chipsContainer"></div>
+
   <div class="section-head">
-    <div class="section-title">Aktiviti Terkini</div>
+    <div class="section-title" id="listHeading">Aktiviti Terkini</div>
+    <div class="section-count" id="bilangan">0 rekod</div>
   </div>
 
   <div class="list-card" id="senarai">
@@ -175,73 +289,137 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwfcCS1EgkI7Uumk6XTu14vhx2GR--zGaqSQzIuPD1WXS2W74SudfKu3-X4LNIGOEIf/exec";
 
+    let dataSemasa = { total: "0.00", senarai: [] };
+    let tapisanKategori = "Semua";
+    let bajetBulanan = parseFloat(localStorage.getItem('duit_bajet')) || 1500;
+
     function getIkon(kat) {
       var k = (kat || '').toLowerCase();
       if (k.includes('makan')) return { emoji: '☕', cls: 'cat-makan' };
       if (k.includes('pengangkutan')) return { emoji: '🚗', cls: 'cat-transport' };
+      if (k.includes('runcit')) return { emoji: '🛒', cls: 'cat-runcit' };
+      if (k.includes('bil') || k.includes('utiliti')) return { emoji: '💡', cls: 'cat-bil' };
+      if (k.includes('beli')) return { emoji: '🛍️', cls: 'cat-beli' };
+      if (k.includes('kesihatan')) return { emoji: '💊', cls: 'cat-sihat' };
+      if (k.includes('hiburan')) return { emoji: '🎬', cls: 'cat-hibur' };
       return { emoji: '🧾', cls: 'cat-lain' };
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, function(m) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+      });
+    }
+
+    function ubahBajet() {
+      var input = prompt("Masukkan bajet bulanan anda (RM):", bajetBulanan);
+      if (input !== null) {
+        var val = parseFloat(input);
+        if (!isNaN(val) && val > 0) {
+          bajetBulanan = val;
+          localStorage.setItem('duit_bajet', val);
+          kemasKiniBajet(parseFloat(dataSemasa.total) || 0);
+        }
+      }
+    }
+
+    function kemasKiniBajet(total) {
+      document.getElementById('btnBajet').innerText = 'Bajet: RM ' + bajetBulanan.toLocaleString('en-MY');
+      var pct = Math.min((total / bajetBulanan) * 100, 100);
+      var realPct = Math.round((total / bajetBulanan) * 100);
+      var fill = document.getElementById('budgetFill');
+      fill.style.width = pct + '%';
+
+      if (realPct >= 100) fill.style.backgroundColor = '#ef4444';
+      else if (realPct >= 75) fill.style.backgroundColor = '#f59e0b';
+      else fill.style.backgroundColor = '#22c55e';
+
+      document.getElementById('budgetPct').innerText = realPct + '% digunakan';
+      var baki = bajetBulanan - total;
+      document.getElementById('budgetBaki').innerText = baki >= 0
+        ? 'Baki RM ' + baki.toFixed(2)
+        : 'Lebih RM ' + Math.abs(baki).toFixed(2);
+    }
+
+    function pilihKategori(kat) {
+      tapisanKategori = kat;
+      renderUI();
+    }
+
+    function renderUI() {
+      var totalNum = parseFloat(dataSemasa.total) || 0;
+      document.getElementById('total').innerText = 'RM ' + totalNum.toFixed(2);
+      kemasKiniBajet(totalNum);
+
+      // Kira pecahan kategori
+      var katMap = {};
+      dataSemasa.senarai.forEach(function(item) {
+        var k = item.kategori || 'Lain-lain';
+        katMap[k] = (katMap[k] || 0) + (parseFloat(item.jumlah) || 0);
+      });
+
+      // Bina cip penapis
+      var chipsHtml = '<div class="chip ' + (tapisanKategori === 'Semua' ? 'active' : '') + '" onclick="pilihKategori(\'Semua\')">Semua</div>';
+      Object.keys(katMap).sort(function(a, b) { return katMap[b] - katMap[a]; }).forEach(function(kat) {
+        var ikon = getIkon(kat);
+        var active = tapisanKategori === kat ? 'active' : '';
+        chipsHtml +=
+          '<div class="chip ' + active + '" onclick="pilihKategori(\'' + escapeHtml(kat) + '\')">' +
+            '<span>' + ikon.emoji + ' ' + escapeHtml(kat) + '</span>' +
+            '<span class="chip-amt">RM ' + katMap[kat].toFixed(0) + '</span>' +
+          '</div>';
+      });
+      document.getElementById('chipsContainer').innerHTML = chipsHtml;
+
+      // Tapis senarai transaksi
+      var ditapis = tapisanKategori === 'Semua'
+        ? dataSemasa.senarai
+        : dataSemasa.senarai.filter(function(item) { return (item.kategori || 'Lain-lain') === tapisanKategori; });
+
+      document.getElementById('listHeading').innerText = tapisanKategori === 'Semua' ? 'Aktiviti Terkini' : tapisanKategori;
+      document.getElementById('bilangan').innerText = ditapis.length + ' rekod';
+
+      if (ditapis.length === 0) {
+        document.getElementById('senarai').innerHTML = '<div class="empty">Tiada transaksi untuk paparan ini.</div>';
+        return;
+      }
+
+      var html = '';
+      ditapis.forEach(function(item) {
+        var ikon = getIkon(item.kategori);
+        html +=
+          '<div class="tx-item">' +
+            '<div class="tx-icon ' + ikon.cls + '">' + ikon.emoji + '</div>' +
+            '<div class="tx-info">' +
+              '<div class="tx-title">' + escapeHtml(item.keterangan) + '</div>' +
+              '<div class="tx-sub">' + escapeHtml(item.kategori) + ' · ' + escapeHtml(item.tarikh) + '</div>' +
+            '</div>' +
+            '<div class="tx-right">' +
+              '<div class="tx-amt">-RM ' + item.jumlah + '</div>' +
+              '<button class="del-btn" onclick="padamRekod(' + item.row + ', \'' + escapeHtml(item.keterangan) + '\')" aria-label="Padam">✕</button>' +
+            '</div>' +
+          '</div>';
+      });
+      document.getElementById('senarai').innerHTML = html;
     }
 
     function papar(data) {
       document.getElementById('btnRefresh').classList.remove('spin');
       document.getElementById('btnHantar').disabled = false;
       document.getElementById('btnHantar').innerText = 'Tambah';
-
-      var senarai = Array.isArray(data.senarai) ? data.senarai : [];
-      document.getElementById('total').innerText = 'RM ' + (data.total ?? '0.00');
-      document.getElementById('bilangan').innerText = senarai.length + ' transaksi';
-
-      var container = document.getElementById('senarai');
-      container.replaceChildren();
-      if (senarai.length === 0) {
-        var empty = document.createElement('div');
-        empty.className = 'empty';
-        empty.innerText = 'Belum ada transaksi direkodkan.';
-        container.appendChild(empty);
-        return;
-      }
-
-      senarai.forEach(function(item) {
-        var kategori = String(item.kategori || 'Lain-lain');
-        var ikon = getIkon(kategori);
-        var row = document.createElement('div');
-        row.className = 'tx-item';
-
-        var icon = document.createElement('div');
-        icon.className = 'tx-icon ' + ikon.cls;
-        icon.innerText = ikon.emoji;
-
-        var info = document.createElement('div');
-        info.className = 'tx-info';
-        var title = document.createElement('div');
-        title.className = 'tx-title';
-        title.innerText = String(item.keterangan || 'Tanpa keterangan');
-        var sub = document.createElement('div');
-        sub.className = 'tx-sub';
-        sub.innerText = kategori + ' · ' + String(item.tarikh || '');
-        info.append(title, sub);
-
-        var amount = document.createElement('div');
-        amount.className = 'tx-amt';
-        amount.innerText = '-RM ' + String(item.jumlah ?? '0.00');
-        row.append(icon, info, amount);
-        container.appendChild(row);
-      });
+      dataSemasa = data;
+      renderUI();
     }
 
     async function muatData() {
       document.getElementById('btnRefresh').classList.add('spin');
       try {
         const res = await fetch(API_URL);
-        if (!res.ok) throw new Error('Permintaan data gagal.');
         const data = await res.json();
         papar(data);
       } catch (err) {
         document.getElementById('btnRefresh').classList.remove('spin');
         document.getElementById('senarai').innerHTML = '<div class="empty">Gagal memuatkan data. Cuba lagi.</div>';
-      } finally {
-        document.getElementById('btnHantar').disabled = false;
-        document.getElementById('btnHantar').innerText = 'Tambah';
       }
     }
 
@@ -259,12 +437,30 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ text: teks })
         });
-        if (!res.ok) throw new Error('Permintaan tambah transaksi gagal.');
         const result = await res.json();
         if (result.dashboard) papar(result.dashboard);
-        else await muatData();
+        else muatData();
       } catch (err) {
-        await muatData();
+        muatData();
+      }
+    }
+
+    async function padamRekod(rowNum, nama) {
+      if (!rowNum) return;
+      if (!confirm('Padam rekod "' + nama + '"?')) return;
+
+      document.getElementById('btnRefresh').classList.add('spin');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', row: rowNum })
+        });
+        const result = await res.json();
+        if (result.dashboard) papar(result.dashboard);
+        else muatData();
+      } catch (err) {
+        muatData();
       }
     }
 
