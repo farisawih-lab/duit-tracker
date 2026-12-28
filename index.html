@@ -264,6 +264,10 @@
       padding: 16px;
       margin-bottom: 12px;
     }
+    .card-flush {
+      padding: 0;
+      overflow: hidden;
+    }
     .card-head {
       display: flex;
       justify-content: space-between;
@@ -289,6 +293,47 @@
     .row-amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .pos { color: var(--green); }
     .neg { color: var(--red); }
+
+    /* SWIPE TO DELETE (iOS / WhatsApp Style) */
+    .swipe-row {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      border-bottom: 1px solid #f3f4f6;
+      -webkit-overflow-scrolling: touch;
+    }
+    .swipe-row::-webkit-scrollbar { display: none; }
+    .swipe-row:last-child { border-bottom: none; }
+    .swipe-content {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+    }
+    .swipe-content.compact {
+      padding: 10px 0;
+      gap: 10px;
+    }
+    .swipe-del {
+      flex: 0 0 82px;
+      scroll-snap-align: end;
+      background: var(--red);
+      color: #ffffff;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .swipe-del:active { background: #b91c1c; }
 
     /* Inputs & Buttons */
     .num-input {
@@ -347,9 +392,7 @@
     .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .chip.cc-active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
 
-    /* Transaction List */
-    .tx-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f3f4f6; }
-    .tx-item:last-child { border-bottom: none; }
+    /* Transaction Icons */
     .tx-icon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
     .cat-makan { background: #fef3c7; } .cat-transport { background: #dbeafe; } .cat-runcit { background: #dcfce7; }
     .cat-bil { background: #ede9fe; } .cat-beli { background: #fce7f3; } .cat-sihat { background: #fee2e2; }
@@ -630,7 +673,7 @@
     <!-- Tapisan Kategori -->
     <div class="chips" id="chipsContainer"></div>
 
-    <div class="card" style="padding: 6px 16px;">
+    <div class="card card-flush">
       <div id="senaraiBelanjawan"><div class="empty">Memuatkan rekod...</div></div>
     </div>
   </div>
@@ -808,15 +851,31 @@
       document.getElementById('inMB').value = Math.max(a.baseMB, b.outstandingMB ?? a.baseMB).toFixed(2);
       document.getElementById('inBonusGaji').value = (b.bonusGaji && b.bonusGaji.amount) ? b.bonusGaji.amount : 0;
 
+      // Extra Bonus (Swipe to delete)
       let ebHtml = '';
       (b.extraBonus || []).forEach((x, idx) => {
-        ebHtml += `<div class="row"><div class="row-left">${esc(x.desc)}</div><div class="row-amt pos">+${fmt(x.amount)}</div><button class="del-btn" onclick="buangExtra('bonus',${idx})">✕</button></div>`;
+        ebHtml += `
+          <div class="swipe-row">
+            <div class="swipe-content compact">
+              <div class="row-left">${esc(x.desc)}</div>
+              <div class="row-amt pos">+${fmt(x.amount)}</div>
+            </div>
+            <button class="swipe-del" onclick="buangExtra('bonus',${idx})"><span>🗑️</span><span>Padam</span></button>
+          </div>`;
       });
       document.getElementById('listExtraBonus').innerHTML = ebHtml;
 
+      // Extra Tolak (Swipe to delete)
       let etHtml = '';
       (b.extraTolak || []).forEach((x, idx) => {
-        etHtml += `<div class="row"><div class="row-left">${esc(x.desc)}</div><div class="row-amt neg">-${fmt(x.amount)}</div><button class="del-btn" onclick="buangExtra('tolak',${idx})">✕</button></div>`;
+        etHtml += `
+          <div class="swipe-row">
+            <div class="swipe-content compact">
+              <div class="row-left">${esc(x.desc)}</div>
+              <div class="row-amt neg">-${fmt(x.amount)}</div>
+            </div>
+            <button class="swipe-del" onclick="buangExtra('tolak',${idx})"><span>🗑️</span><span>Padam</span></button>
+          </div>`;
       });
       document.getElementById('listExtraTolak').innerHTML = etHtml;
 
@@ -831,11 +890,14 @@
         </label>
       `).join('');
 
+      // Nota (Swipe to delete)
       let nota = b.nota || [];
       document.getElementById('listNota').innerHTML = nota.length ? nota.map((n, i) => `
-        <div class="row">
-          <div class="row-left" onclick="editNota(${i})" style="cursor:pointer;">• ${esc(n)}</div>
-          <button class="del-btn" onclick="buangNota(${i})">✕</button>
+        <div class="swipe-row">
+          <div class="swipe-content compact" onclick="editNota(${i})" style="cursor:pointer;">
+            <div class="row-left">• ${esc(n)}</div>
+          </div>
+          <button class="swipe-del" onclick="buangNota(${i})"><span>🗑️</span><span>Padam</span></button>
         </div>
       `).join('') : '<div class="empty" style="padding:12px;">Tiada nota tambahan.</div>';
     }
@@ -1065,7 +1127,7 @@
       document.getElementById('simUsdSub').innerText = "US$ " + (parseFloat(s.sahamUsd)||0).toFixed(2) + " · Kadar live: RM " + rate.toFixed(2);
     }
 
-    // ========== BELANJAWAN (BULANAN + HARI INI + GRAF + SORT CC) ==========
+    // ========== BELANJAWAN (BULANAN + HARI INI + GRAF + SORT CC + SWIPE DELETE) ==========
     function getIkon(kat) {
       var k = (kat || '').toLowerCase();
       if (k.includes('makan')) return { emoji: '☕', cls: 'cat-makan' };
@@ -1084,7 +1146,6 @@
     }
 
     function renderGrafHarian(senaraiPenuh) {
-      // Bina 7 hari terakhir (termasuk hari ini)
       var days = [];
       var now = new Date();
       for (var i = 6; i >= 0; i--) {
@@ -1119,7 +1180,6 @@
       var senaraiPenuh = db.senarai || [];
       var totalNum = parseFloat(db.total) || 0;
 
-      // Kira jumlah hari ini berdasarkan dd/MM
       var hariIniPrefix = getDDMM(new Date());
       var totalHariIni = senaraiPenuh.reduce((sum, item) => {
         return String(item.tarikh || '').startsWith(hariIniPrefix) ? sum + (parseFloat(item.jumlah) || 0) : sum;
@@ -1138,10 +1198,8 @@
       var baki = bajetBulanan - totalNum;
       document.getElementById('budgetBaki').innerText = baki >= 0 ? 'Baki ' + fmt(baki) : 'Lebih ' + fmt(Math.abs(baki));
 
-      // Render Graf 7 Hari (Slide 2)
       renderGrafHarian(senaraiPenuh);
 
-      // 1. Chips Kaedah / Sort CC
       var ccMap = { 'CC HSBC': 0, 'CC Maybank': 0, 'Cash/Debit': 0 };
       senaraiPenuh.forEach(item => {
         var m = item.kaedah || 'Cash/Debit';
@@ -1157,7 +1215,6 @@
 
       var selepasCC = tapisanKaedah === 'Semua' ? senaraiPenuh : senaraiPenuh.filter(i => (i.kaedah || 'Cash/Debit') === tapisanKaedah);
 
-      // 2. Chips Kategori
       var katMap = {};
       selepasCC.forEach(item => { var k = item.kategori || 'Lain-lain'; katMap[k] = (katMap[k] || 0) + (parseFloat(item.jumlah) || 0); });
       var chipsHtml = `<div class="chip ${tapisanKategori === 'Semua' ? 'active' : ''}" onclick="tapisanKategori='Semua';renderBelanjawan()">Semua</div>`;
@@ -1167,19 +1224,22 @@
       });
       document.getElementById('chipsContainer').innerHTML = chipsHtml;
 
-      // 3. Senarai Akhir
       var ditapis = tapisanKategori === 'Semua' ? selepasCC : selepasCC.filter(i => (i.kategori || 'Lain-lain') === tapisanKategori);
       document.getElementById('senaraiBelanjawan').innerHTML = ditapis.length ? ditapis.map(item => {
         var ik = getIkon(item.kategori);
         return `
-          <div class="tx-item">
-            <div class="tx-icon ${ik.cls}">${ik.emoji}</div>
-            <div class="row-left">
-              <div class="row-title">${esc(item.keterangan)}</div>
-              <div class="row-sub">${esc(item.kategori)} · ${esc(item.kaedah || 'Cash/Debit')} · ${esc(item.tarikh)}</div>
+          <div class="swipe-row">
+            <div class="swipe-content">
+              <div class="tx-icon ${ik.cls}">${ik.emoji}</div>
+              <div class="row-left">
+                <div class="row-title">${esc(item.keterangan)}</div>
+                <div class="row-sub">${esc(item.kategori)} · ${esc(item.kaedah || 'Cash/Debit')} · ${esc(item.tarikh)}</div>
+              </div>
+              <div class="row-amt">-RM ${item.jumlah}</div>
             </div>
-            <div class="row-amt">-RM ${item.jumlah}</div>
-            <button class="del-btn" onclick="padamRekod(${item.row}, '${esc(item.keterangan)}')">✕</button>
+            <button class="swipe-del" onclick="padamRekod(${item.row}, '${esc(item.keterangan)}')">
+              <span>🗑️</span><span>Padam</span>
+            </button>
           </div>`;
       }).join('') : '<div class="empty">Tiada transaksi untuk paparan ini.</div>';
     }
