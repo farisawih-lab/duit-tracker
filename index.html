@@ -422,6 +422,20 @@
       word-break: break-word;
     }
     .row-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .due-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      color: #6b7280;
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 5px;
+      margin-top: 3px;
+    }
+    .due-tag.soon {
+      color: #b45309;
+      background: #fef3c7;
+    }
     .row-amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .pos { color: var(--green); }
     .neg { color: var(--red); }
@@ -1053,9 +1067,26 @@
       return d.getFullYear() + "-" + (m < 10 ? "0" + m : m);
     }
 
+    function formatDueDesc(tamatYM) {
+      if (!tamatYM || tamatYM.length < 7) return '';
+      var parts = tamatYM.split('-');
+      var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10);
+      if (isNaN(y) || isNaN(m)) return '';
+      var bln = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogs','Sep','Okt','Nov','Dis'];
+      var now = new Date();
+      var diff = (y - now.getFullYear()) * 12 + (m - (now.getMonth() + 1));
+      if (diff < 0) return `<div class="due-tag">Tamat: ${bln[m - 1]} ${y}</div>`;
+      var bakiTxt = diff === 0 ? 'Bulan terakhir' : (diff + ' bln lagi');
+      return `<div class="due-tag ${diff <= 2 ? 'soon' : ''}">⏳ Tamat: ${bln[m - 1]} ${y} · ${bakiTxt}</div>`;
+    }
+
+
+
     function kiraAsasKomitmen() {
+      let nowYM = getBulanSemasaYYYYMM();
       let basePay = 0, slip = 0, exp = 0, ccMB = 0, ccHSBC = 0;
       (db.komitmen || []).forEach(k => {
+        if (k.tamat && k.tamat < nowYM) return; // Abaikan installment yang sudah tamat
         let j = parseFloat(k.jumlah) || 0;
         let kat = (k.kategori || '').toLowerCase();
         let kaedah = (k.kaedah || '').toLowerCase();
@@ -1067,7 +1098,6 @@
           if (kaedah.includes('cc hsbc')) ccHSBC += j;
         }
       });
-      let nowYM = getBulanSemasaYYYYMM();
       let pinMB = 0, pinHSBC = 0;
       (db.pinjam || []).forEach(p => {
         if ((p.tamat || '2099-12') >= nowYM) {
@@ -1080,6 +1110,7 @@
       return { basePay, slip, netPay, exp, balAsas, baseMB: ccMB + pinMB, baseHSBC: ccHSBC + pinHSBC };
     }
 
+    
     function renderBulananInputs() {
       let b = db.bulanan || {};
       let a = kiraAsasKomitmen();
@@ -1249,26 +1280,34 @@
 
     function renderKomitmen() {
       let a = kiraAsasKomitmen();
+      let nowYM = getBulanSemasaYYYYMM();
       document.getElementById('komBasePay').innerText = fmt(a.basePay);
       document.getElementById('komSlip').innerText = "-" + fmt(a.slip);
       document.getElementById('komNetPay').innerText = fmt(a.netPay);
       document.getElementById('komTotalExp').innerText = "-" + fmt(a.exp);
       document.getElementById('komBalance').innerText = fmt(a.balAsas);
-
+    
       let groups = {};
       (db.komitmen || []).forEach((k, idx) => {
+        let expired = Boolean(k.tamat && k.tamat < nowYM);
+        if (expired && !editMode.kom) return;
         if (!groups[k.kategori]) groups[k.kategori] = [];
-        groups[k.kategori].push({ ...k, idx });
+        groups[k.kategori].push({ ...k, idx, expired });
       });
-
+    
       let html = '';
       Object.keys(groups).forEach(kat => {
-        let sum = groups[kat].reduce((s, x) => s + (parseFloat(x.jumlah) || 0), 0);
+        let sum = groups[kat].reduce((s, x) => x.expired ? s : s + (parseFloat(x.jumlah) || 0), 0);
         html += `<div class="card"><div class="card-head"><div class="card-title">${esc(kat)}</div><div class="card-badge">${fmt(sum)}</div></div>`;
         groups[kat].forEach(x => {
           html += `
             <div class="row">
-              <div class="row-left"><div class="row-title">${esc(x.item)}</div><div class="row-sub">${esc(x.kaedah)}</div></div>
+              <div class="row-left">
+                <div class="row-title">${esc(x.item)} ${x.expired ? '<span class="card-badge">Tamat</span>' : ''}</div>
+                <div class="row-sub">${esc(x.kaedah)}</div>
+                  ${x.tamat ? formatDueDesc(x.tamat) : ''}
+
+              </div>
               <div class="row-amt">${fmt(x.jumlah)}</div>
               ${editMode.kom ? `<button class="btn-sm" onclick="editKomitmen(${x.idx})">✎</button><button class="del-btn" onclick="padamKomitmen(${x.idx})">✕</button>` : ''}
             </div>`;
@@ -1277,19 +1316,18 @@
       });
       document.getElementById('listKomitmen').innerHTML = html;
     }
-
+    
     function editKomitmen(idx) {
       let k = db.komitmen[idx];
       let j = parseFloat(prompt("Jumlah baharu untuk " + k.item + " (RM):", k.jumlah));
       if (isNaN(j)) return;
+      let t = prompt("Bulan tamat jika installment (YYYY-MM, biarkan kosong jika komitmen tetap):", k.tamat || "");
+      if (t === null) return;
       db.komitmen[idx].jumlah = j;
+      db.komitmen[idx].tamat = t.trim();
       postAPI('save_komitmen', { payload: db.komitmen });
     }
-    function padamKomitmen(idx) {
-      if (!confirm("Padam " + db.komitmen[idx].item + "?")) return;
-      db.komitmen.splice(idx, 1);
-      postAPI('save_komitmen', { payload: db.komitmen });
-    }
+    
     function tambahKomitmen() {
       let kategori = prompt("Kategori (cth: Home, Services, Akhirat, Kenderaan, Saving & Insurance, Belanja / Installment):");
       if (!kategori) return;
@@ -1298,9 +1336,17 @@
       let jumlah = parseFloat(prompt("Jumlah bulanan (RM):"));
       if (isNaN(jumlah)) return;
       let kaedah = prompt("Kaedah (cth: CC MB, CC HSBC, Auto-deduct, Manual):", "Manual") || "Manual";
-      db.komitmen.push({ kategori, item, jumlah, kaedah });
+      let tamat = prompt("Bulan tamat jika installment (YYYY-MM, cth: 2027-06). Biarkan kosong jika komitmen tetap:", "") || "";
+      db.komitmen.push({ kategori, item, jumlah, kaedah, tamat: tamat.trim() });
       postAPI('save_komitmen', { payload: db.komitmen });
     }
+
+    function padamKomitmen(idx) {
+      if (!confirm("Padam " + db.komitmen[idx].item + "?")) return;
+      db.komitmen.splice(idx, 1);
+      postAPI('save_komitmen', { payload: db.komitmen });
+    }
+    
     function resetManual() {
       if (!confirm("Reset semua checklist & bonus/tolakan sementara untuk kitaran baharu?")) return;
       postAPI('reset_bulanan', {});
@@ -1318,7 +1364,9 @@
             <input type="checkbox" ${p.sudahBayar ? 'checked' : ''} onchange="togglePinjamBayar(${idx})" style="width:18px;height:18px;accent-color:#111827;">
             <div class="row-left">
               <div class="row-title ${p.sudahBayar ? 'chk-done' : ''}">${esc(p.nama)} ${expired ? '<span class="card-badge">Tamat</span>' : ''}</div>
-              <div class="row-sub">CC ${esc(p.kad)} · Tamat: ${esc(p.tamat)}</div>
+              <div class="row-sub">CC ${esc(p.kad)}</div>
+                ${formatDueDesc(p.tamat)}
+
             </div>
             <div class="row-amt">${fmt(p.jumlah)}</div>
             ${editMode.pin ? `<button class="del-btn" onclick="padamPinjam(${idx})">✕</button>` : ''}
