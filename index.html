@@ -151,6 +151,130 @@
       background: var(--accent);
     }
 
+    /* Realistic Credit Card Carousel */
+    .cc-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 18px 20px;
+      overflow: hidden;
+      min-height: 178px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.1);
+    }
+    .cc-hsbc {
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(229,231,235,0.95) 48%, rgba(209,213,219,0.98) 100%);
+      color: #18181b;
+      border: 1px solid #d1d5db;
+    }
+    .cc-hsbc::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.55) 40%, rgba(255,255,255,0.55) 65%, transparent 65%),
+        linear-gradient(245deg, transparent 55%, rgba(156,163,175,0.22) 55%, rgba(156,163,175,0.22) 80%, transparent 80%);
+      pointer-events: none;
+    }
+    .cc-mb {
+      background:
+        linear-gradient(135deg, #fbf3cf 0%, #ebd282 52%, #d8b251 100%);
+      color: #29200b;
+      border: 1px solid #d4af37;
+    }
+    .cc-mb::before {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: 36px;
+      height: 16px;
+      background: linear-gradient(90deg, #3b1d5e 0%, #0d9488 45%, #84cc16 100%);
+      transform: rotate(-4deg);
+      opacity: 0.85;
+      border-radius: 99px;
+      pointer-events: none;
+    }
+    .cc-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 12px;
+    }
+    .cc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .cc-brand-hsbc {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hsbc-hex {
+      width: 28px;
+      height: 18px;
+      background: #db0011;
+      clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .hsbc-hex::after {
+      content: "";
+      position: absolute;
+      inset: 3px 7px;
+      background: #ffffff;
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+    .mb-badge {
+      background: #ffc600;
+      color: #111827;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      letter-spacing: -0.2px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .cc-name { font-size: 13px; font-weight: 700; line-height: 1.2; }
+    .cc-subname { font-size: 10px; opacity: 0.72; font-weight: 600; }
+    .cc-usage-wrap { margin-top: 2px; }
+    .cc-usage-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.7; font-weight: 600; }
+    .cc-usage-amt { font-size: 26px; font-weight: 800; letter-spacing: -0.8px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .cc-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .cc-dates {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cc-date-pill {
+      background: rgba(255,255,255,0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      color: inherit;
+    }
+    .cc-num { font-size: 12px; font-weight: 700; letter-spacing: 1px; opacity: 0.8; font-variant-numeric: tabular-nums; }
+    .cc-visa { font-size: 17px; font-weight: 900; font-style: italic; color: #1a1f71; letter-spacing: -0.5px; line-height: 1; }
+    .cc-mc { display: flex; align-items: center; }
+    .cc-mc-r { width: 20px; height: 20px; border-radius: 50%; background: #eb001b; }
+    .cc-mc-o { width: 20px; height: 20px; border-radius: 50%; background: #f79e1b; margin-left: -8px; opacity: 0.92; }
+
     /* Bar Chart inside Hero Slide 2 */
     .bar-chart {
       display: flex;
@@ -289,15 +413,14 @@
     .row:last-child { border-bottom: none; padding-bottom: 0; }
     .row-left { flex: 1; min-width: 0; }
     .row-title {
-  font-weight: 600;
-  font-size: 14px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  word-break: break-word;
-}
-
+      font-weight: 600;
+      font-size: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
     .row-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .row-amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .pos { color: var(--green); }
@@ -635,8 +758,8 @@
 
   <!-- ================= TAB BELANJAWAN ================= -->
   <div id="viewBelanjawan" class="hidden">
-    <!-- Carousel Kad Hitam (Slide 1: Belanjawan, Slide 2: Graf Harian) -->
-    <div class="hero-carousel" id="heroCarousel" onscroll="updateDots()">
+    <!-- Carousel 1: Kad Hitam (Slide 1: Belanjawan, Slide 2: Graf Harian) -->
+    <div class="hero-carousel" id="heroCarousel" onscroll="updateDots('heroCarousel', 'dot')">
       <!-- SLIDE 1 -->
       <div class="hero hero-slide">
         <div class="hero-top">
@@ -669,6 +792,70 @@
     <div class="carousel-dots">
       <div class="c-dot active" id="dot0"></div>
       <div class="c-dot" id="dot1"></div>
+    </div>
+
+    <!-- Carousel 2: Kad Kredit Realistik (HSBC & Maybank) -->
+    <div class="hero-carousel" id="ccCarousel" onscroll="updateDots('ccCarousel', 'ccdot')">
+      <!-- KAD 1: HSBC AMANAH MPOWER -->
+      <div class="cc-card cc-hsbc hero-slide">
+        <div class="cc-inner">
+          <div class="cc-top">
+            <div class="cc-brand-hsbc">
+              <div class="hsbc-hex"></div>
+              <div>
+                <div class="cc-name">HSBC Amanah</div>
+                <div class="cc-subname">MPower Platinum</div>
+              </div>
+            </div>
+            <div class="cc-num">•••• 5662</div>
+          </div>
+          <div class="cc-usage-wrap">
+            <div class="cc-usage-lbl">Current Usage</div>
+            <div class="cc-usage-amt" id="cardUsageHSBC">RM 0.00</div>
+          </div>
+          <div class="cc-bottom">
+            <div class="cc-dates">
+              <button class="cc-date-pill" id="hsbcStmtBtn" onclick="ubahTarikhCC('hsbc')">Stmt: 20hb</button>
+              <button class="cc-date-pill" id="hsbcDueBtn" onclick="ubahTarikhCC('hsbc')">Due: 10hb</button>
+            </div>
+            <div style="text-align:right;">
+              <div class="cc-visa">VISA</div>
+              <div style="font-size:9px; font-weight:700; color:#1a1f71;">Platinum</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KAD 2: MAYBANK ISLAMIC IKHWAN GOLD -->
+      <div class="cc-card cc-mb hero-slide">
+        <div class="cc-inner">
+          <div class="cc-top">
+            <div>
+              <div class="mb-badge">Maybank Islamic</div>
+              <div class="cc-subname" style="margin-top:4px; font-style:italic; font-size:12px;">Ikhwan Gold</div>
+            </div>
+            <div class="cc-num">•••• 7558</div>
+          </div>
+          <div class="cc-usage-wrap">
+            <div class="cc-usage-lbl">Current Usage</div>
+            <div class="cc-usage-amt" id="cardUsageMB">RM 0.00</div>
+          </div>
+          <div class="cc-bottom">
+            <div class="cc-dates">
+              <button class="cc-date-pill" id="mbStmtBtn" onclick="ubahTarikhCC('mb')">Stmt: 15hb</button>
+              <button class="cc-date-pill" id="mbDueBtn" onclick="ubahTarikhCC('mb')">Due: 5hb</button>
+            </div>
+            <div class="cc-mc">
+              <div class="cc-mc-r"></div>
+              <div class="cc-mc-o"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-dots">
+      <div class="c-dot active" id="ccdot0"></div>
+      <div class="c-dot" id="ccdot1"></div>
     </div>
 
     <div class="quick-bar">
@@ -707,6 +894,11 @@
     let bajetBulanan = parseFloat(localStorage.getItem('duit_bajet')) || 1500;
     let editMode = { kom: false, pin: false, sim: false };
 
+    let ccDates = JSON.parse(localStorage.getItem('duit_cc_dates') || 'null') || {
+      hsbcStmt: "20hb", hsbcDue: "10hb",
+      mbStmt: "15hb", mbDue: "5hb"
+    };
+
     function fmt(n) { return "RM " + (parseFloat(n) || 0).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
     function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[m]); }
 
@@ -723,11 +915,46 @@
       return dd + "/" + mm;
     }
 
-    function updateDots() {
-      var el = document.getElementById('heroCarousel');
+    function updateDots(carouselId, dotPrefix) {
+      var el = document.getElementById(carouselId);
+      if (!el || !el.offsetWidth) return;
       var idx = Math.round(el.scrollLeft / el.offsetWidth);
-      document.getElementById('dot0').classList.toggle('active', idx === 0);
-      document.getElementById('dot1').classList.toggle('active', idx === 1);
+      document.getElementById(dotPrefix + '0').classList.toggle('active', idx === 0);
+      document.getElementById(dotPrefix + '1').classList.toggle('active', idx === 1);
+    }
+
+    function ubahTarikhCC(kad) {
+      if (kad === 'hsbc') {
+        var s = prompt("Tarikh Statement HSBC (cth: 20hb):", ccDates.hsbcStmt);
+        if (s === null) return;
+        var d = prompt("Tarikh Due HSBC (cth: 10hb):", ccDates.hsbcDue);
+        if (d === null) return;
+        ccDates.hsbcStmt = s.trim() || ccDates.hsbcStmt;
+        ccDates.hsbcDue = d.trim() || ccDates.hsbcDue;
+      } else {
+        var s = prompt("Tarikh Statement Maybank (cth: 15hb):", ccDates.mbStmt);
+        if (s === null) return;
+        var d = prompt("Tarikh Due Maybank (cth: 5hb):", ccDates.mbDue);
+        if (d === null) return;
+        ccDates.mbStmt = s.trim() || ccDates.mbStmt;
+        ccDates.mbDue = d.trim() || ccDates.mbDue;
+      }
+      localStorage.setItem('duit_cc_dates', JSON.stringify(ccDates));
+      renderKadKredit();
+    }
+
+    function renderKadKredit() {
+      let a = kiraAsasKomitmen();
+      let b = db.bulanan || {};
+      let usageHSBC = Math.max(a.baseHSBC, b.statementHSBC ?? a.baseHSBC);
+      let usageMB = Math.max(a.baseMB, b.outstandingMB ?? a.baseMB);
+
+      document.getElementById('cardUsageHSBC').innerText = fmt(usageHSBC);
+      document.getElementById('cardUsageMB').innerText = fmt(usageMB);
+      document.getElementById('hsbcStmtBtn').innerText = "Stmt: " + ccDates.hsbcStmt;
+      document.getElementById('hsbcDueBtn').innerText = "Due: " + ccDates.hsbcDue;
+      document.getElementById('mbStmtBtn').innerText = "Stmt: " + ccDates.mbStmt;
+      document.getElementById('mbDueBtn').innerText = "Due: " + ccDates.mbDue;
     }
 
     // ========== PIN & AUTH ==========
@@ -811,6 +1038,7 @@
     // ========== RENDER SEMUA ==========
     function renderSemua() {
       renderBelanjawan();
+      renderKadKredit();
       renderBulananInputs();
       renderKomitmen();
       renderPinjam();
@@ -860,7 +1088,6 @@
       document.getElementById('inMB').value = Math.max(a.baseMB, b.outstandingMB ?? a.baseMB).toFixed(2);
       document.getElementById('inBonusGaji').value = (b.bonusGaji && b.bonusGaji.amount) ? b.bonusGaji.amount : 0;
 
-      // Extra Bonus (Swipe to delete)
       let ebHtml = '';
       (b.extraBonus || []).forEach((x, idx) => {
         ebHtml += `
@@ -874,7 +1101,6 @@
       });
       document.getElementById('listExtraBonus').innerHTML = ebHtml;
 
-      // Extra Tolak (Swipe to delete)
       let etHtml = '';
       (b.extraTolak || []).forEach((x, idx) => {
         etHtml += `
@@ -899,7 +1125,6 @@
         </label>
       `).join('');
 
-      // Nota (Swipe to delete)
       let nota = b.nota || [];
       document.getElementById('listNota').innerHTML = nota.length ? nota.map((n, i) => `
         <div class="swipe-row">
@@ -1247,7 +1472,7 @@
               <div class="row-amt">-RM ${item.jumlah}</div>
             </div>
             <button class="swipe-del" onclick="padamRekod(${item.row})">
-            <span>🗑️</span><span>Padam</span>
+              <span>🗑️</span><span>Padam</span>
             </button>
           </div>`;
       }).join('') : '<div class="empty">Tiada transaksi untuk paparan ini.</div>';
@@ -1267,7 +1492,6 @@
       if (!confirm('Padam rekod "' + nama + '"?')) return;
       postAPI('delete', { row: rowNum });
     }
-
 
     muatData();
   </script>
