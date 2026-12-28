@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Duit Tracker">
+  <title>Duit Tracker</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #111827;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: calc(20px + env(safe-area-inset-top)) 18px 40px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 0 2px;
+    }
+    .app-title { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+    .refresh-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .refresh-btn:active { transform: scale(0.92); opacity: 0.7; }
+    .spin { animation: spin 0.7s linear infinite; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    .hero {
+      background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 24px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(17, 24, 39, 0.12);
+    }
+    .hero-label { font-size: 12px; font-weight: 500; color: #a1a1aa; letter-spacing: 0.4px; text-transform: uppercase; }
+    .hero-amount { font-size: 36px; font-weight: 700; letter-spacing: -1px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .hero-meta {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #a1a1aa;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 12px;
+    }
+
+    .quick-bar {
+      display: flex;
+      gap: 8px;
+      background: var(--card);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .quick-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 12px;
+      font-size: 14px;
+      background: transparent;
+      color: var(--text);
+    }
+    .quick-bar button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quick-bar button:active { opacity: 0.75; }
+
+    .section-head { margin-bottom: 12px; padding: 0 4px; }
+    .section-title { font-size: 14px; font-weight: 600; color: var(--muted); }
+
+    .list-card {
+      background: var(--card);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .tx-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 16px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .tx-item:last-child { border-bottom: none; }
+    .tx-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .cat-makan { background: #fef3c7; }
+    .cat-transport { background: #dbeafe; }
+    .cat-lain { background: #f3f4f6; }
+
+    .tx-info { flex: 1; min-width: 0; }
+    .tx-title { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tx-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .tx-amt { font-size: 15px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .empty { padding: 36px 20px; text-align: center; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="app-title">Duit Tracker</div>
+    <button class="refresh-btn" id="btnRefresh" onclick="muatData()" aria-label="Segar Semula">↻</button>
+  </div>
+
+  <div class="hero">
+    <div class="hero-label">Jumlah Perbelanjaan</div>
+    <div class="hero-amount" id="total">RM 0.00</div>
+    <div class="hero-meta">
+      <span id="bilangan">0 transaksi</span>
+      <span>Disegerak dengan Sheets</span>
+    </div>
+  </div>
+
+  <div class="quick-bar">
+    <input type="text" id="teksUjian" placeholder="Tambah pantas: RM12.50 Kopi Ais" onkeypress="if(event.key==='Enter') hantarUjian()">
+    <button id="btnHantar" onclick="hantarUjian()">Tambah</button>
+  </div>
+
+  <div class="section-head">
+    <div class="section-title">Aktiviti Terkini</div>
+  </div>
+
+  <div class="list-card" id="senarai">
+    <div class="empty">Memuatkan rekod...</div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbwfcCS1EgkI7Uumk6XTu14vhx2GR--zGaqSQzIuPD1WXS2W74SudfKu3-X4LNIGOEIf/exec";
+
+    function getIkon(kat) {
+      var k = (kat || '').toLowerCase();
+      if (k.includes('makan')) return { emoji: '☕', cls: 'cat-makan' };
+      if (k.includes('pengangkutan')) return { emoji: '🚗', cls: 'cat-transport' };
+      return { emoji: '🧾', cls: 'cat-lain' };
+    }
+
+    function papar(data) {
+      document.getElementById('btnRefresh').classList.remove('spin');
+      document.getElementById('btnHantar').disabled = false;
+      document.getElementById('btnHantar').innerText = 'Tambah';
+
+      var senarai = Array.isArray(data.senarai) ? data.senarai : [];
+      document.getElementById('total').innerText = 'RM ' + (data.total ?? '0.00');
+      document.getElementById('bilangan').innerText = senarai.length + ' transaksi';
+
+      var container = document.getElementById('senarai');
+      container.replaceChildren();
+      if (senarai.length === 0) {
+        var empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.innerText = 'Belum ada transaksi direkodkan.';
+        container.appendChild(empty);
+        return;
+      }
+
+      senarai.forEach(function(item) {
+        var kategori = String(item.kategori || 'Lain-lain');
+        var ikon = getIkon(kategori);
+        var row = document.createElement('div');
+        row.className = 'tx-item';
+
+        var icon = document.createElement('div');
+        icon.className = 'tx-icon ' + ikon.cls;
+        icon.innerText = ikon.emoji;
+
+        var info = document.createElement('div');
+        info.className = 'tx-info';
+        var title = document.createElement('div');
+        title.className = 'tx-title';
+        title.innerText = String(item.keterangan || 'Tanpa keterangan');
+        var sub = document.createElement('div');
+        sub.className = 'tx-sub';
+        sub.innerText = kategori + ' · ' + String(item.tarikh || '');
+        info.append(title, sub);
+
+        var amount = document.createElement('div');
+        amount.className = 'tx-amt';
+        amount.innerText = '-RM ' + String(item.jumlah ?? '0.00');
+        row.append(icon, info, amount);
+        container.appendChild(row);
+      });
+    }
+
+    async function muatData() {
+      document.getElementById('btnRefresh').classList.add('spin');
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error('Permintaan data gagal.');
+        const data = await res.json();
+        papar(data);
+      } catch (err) {
+        document.getElementById('btnRefresh').classList.remove('spin');
+        document.getElementById('senarai').innerHTML = '<div class="empty">Gagal memuatkan data. Cuba lagi.</div>';
+      } finally {
+        document.getElementById('btnHantar').disabled = false;
+        document.getElementById('btnHantar').innerText = 'Tambah';
+      }
+    }
+
+    async function hantarUjian() {
+      var input = document.getElementById('teksUjian');
+      var teks = input.value.trim();
+      if (!teks) return;
+      input.value = '';
+      document.getElementById('btnHantar').disabled = true;
+      document.getElementById('btnHantar').innerText = '...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ text: teks })
+        });
+        if (!res.ok) throw new Error('Permintaan tambah transaksi gagal.');
+        const result = await res.json();
+        if (result.dashboard) papar(result.dashboard);
+        else await muatData();
+      } catch (err) {
+        await muatData();
+      }
+    }
+
+    muatData();
+  </script>
+</body>
+</html>
