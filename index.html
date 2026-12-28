@@ -1067,11 +1067,18 @@
       return d.getFullYear() + "-" + (m < 10 ? "0" + m : m);
     }
 
+    function normYM(s) {
+      var m = String(s || '').trim().match(/^(\d{4})[-\/](\d{1,2})$/);
+      if (!m) return String(s || '').trim();
+      return m[1] + '-' + (m[2].length === 1 ? '0' + m[2] : m[2]);
+    }
+    
     function formatDueDesc(tamatYM) {
-      if (!tamatYM || tamatYM.length < 7) return '';
-      var parts = tamatYM.split('-');
+      var clean = normYM(tamatYM);
+      if (!clean || clean.length < 7) return '';
+      var parts = clean.split('-');
       var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10);
-      if (isNaN(y) || isNaN(m)) return '';
+      if (isNaN(y) || isNaN(m) || m < 1 || m > 12) return '';
       var bln = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogs','Sep','Okt','Nov','Dis'];
       var now = new Date();
       var diff = (y - now.getFullYear()) * 12 + (m - (now.getMonth() + 1));
@@ -1079,7 +1086,6 @@
       var bakiTxt = diff === 0 ? 'Bulan terakhir' : (diff + ' bln lagi');
       return `<div class="due-tag ${diff <= 2 ? 'soon' : ''}">⏳ Tamat: ${bln[m - 1]} ${y} · ${bakiTxt}</div>`;
     }
-
 
 
     function kiraAsasKomitmen() {
