@@ -777,6 +777,15 @@
       </div>
     </div>
 
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Orang Bayar CC</div>
+          <div class="card-badge pos" id="totalBayarPinjam">+RM 0.00</div>
+        </div>
+        <div id="listBayarPinjam"></div>
+        <button class="btn-full" onclick="tambahBayarPinjam()">+ Rekod Bayaran Masuk</button>
+      </div>
+
     <!-- SUBTAB 4: SIMPANAN -->
     <div id="subSimpanan" class="hidden">
       <div class="card">
@@ -1243,6 +1252,25 @@
           <button class="swipe-del" onclick="buangNota(${i})"><span>🗑️</span><span>Padam</span></button>
         </div>
       `).join('') : '<div class="empty" style="padding:12px;">Tiada nota tambahan.</div>';
+    
+      // Orang Bayar CC (Swipe to delete)
+      let bp = b.bayarPinjam || [];
+      let sumBP = bp.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+      document.getElementById('totalBayarPinjam').innerText = "+" + fmt(sumBP);
+      document.getElementById('listBayarPinjam').innerHTML = bp.length ? bp.map((x, idx) => `
+        <div class="swipe-row">
+          <div class="swipe-content compact">
+            <div class="row-left">
+              <div class="row-title">${esc(x.nama)}</div>
+              <div class="row-sub">Bayaran masuk · Tambah ke New Balance</div>
+            </div>
+            <div class="row-amt pos">+${fmt(x.amount)}</div>
+          </div>
+          <button class="swipe-del" onclick="buangBayarPinjam(${idx})"><span>🗑️</span><span>Padam</span></button>
+        </div>
+      `).join('') : '<div class="empty" style="padding:12px;">Tiada bayaran masuk direkodkan lagi.</div>';
+
+      
     }
 
     function kiraBulanan() {
@@ -1259,7 +1287,8 @@
       let sumExBonus = (b.extraBonus || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
       let sumExTolak = (b.extraTolak || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
 
-      let newBal = a.balAsas + bonusBersih + sumExBonus - exHSBC - exMB - sumExTolak;
+      let sumBayarPinjam = (b.bayarPinjam || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+      let newBal = a.balAsas + bonusBersih + sumExBonus + sumBayarPinjam - exHSBC - exMB - sumExTolak;
 
       document.getElementById('heroNewBal').innerText = fmt(newBal);
       document.getElementById('heroBaseBal').innerText = "Asas: " + fmt(a.balAsas);
@@ -1306,6 +1335,25 @@
       else b.extraTolak.splice(idx, 1);
       postAPI('save_bulanan', { payload: b });
     }
+
+    function tambahBayarPinjam() {
+      let nama = prompt("Bayaran masuk daripada siapa? (cth: Anis - Macbook / Ayong):");
+      if (!nama) return;
+      let amt = parseFloat(prompt("Jumlah duit masuk (RM):"));
+      if (isNaN(amt) || amt <= 0) return;
+      let b = db.bulanan || {};
+      b.bayarPinjam = b.bayarPinjam || [];
+      b.bayarPinjam.push({ nama: nama.trim(), amount: amt });
+      postAPI('save_bulanan', { payload: b });
+    }
+
+    function buangBayarPinjam(idx) {
+      let b = db.bulanan || {};
+      if (!b.bayarPinjam) return;
+      b.bayarPinjam.splice(idx, 1);
+      postAPI('save_bulanan', { payload: b });
+    }
+
 
     function toggleChecklist(idx) {
       let b = db.bulanan || {};
