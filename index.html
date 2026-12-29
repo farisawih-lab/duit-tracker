@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Duit Tracker">
-  <title>Duit Tracker</title>
+  <meta name="apple-mobile-web-app-title" content="Awih Belanjee">
+  <title>Awih Belanjee</title>
+  <link rel="apple-touch-icon" sizes="512x512" href="icon.png?v=1">
+  <link rel="icon" type="image/png" href="icon.png?v=1">
   <style>
     :root {
       --bg: #f6f7f9;
@@ -429,7 +431,7 @@
       margin-bottom: 12px;
     }
     .card-title { font-size: 14px; font-weight: 700; }
-    .card-badge { font-size: 11px; color: var(--muted); background: var(--bg); padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+    .card-badge { font-size: 11px; color: var(--muted); background: var(--bg); padding: 3px 8px; border-radius: 6px; font-weight: 600; display: inline-block; }
 
     .row {
       display: flex;
@@ -470,7 +472,15 @@
     .pos { color: var(--green); }
     .neg { color: var(--red); }
 
-    /* SWIPE TO DELETE (iOS / WhatsApp Style) */
+    /* Tags & Partial Pay */
+    .tag-mb { display:inline-block; font-size:10px; font-weight:700; padding:2px 7px; border-radius:99px; background:#dcfce7; color:#15803d; margin-top:3px; }
+    .tag-hsbc { display:inline-block; font-size:10px; font-weight:700; padding:2px 7px; border-radius:99px; background:#dbeafe; color:#1d4ed8; margin-top:3px; }
+    .tag-gray { display:inline-block; font-size:10px; font-weight:600; padding:2px 7px; border-radius:99px; background:#f1f5f9; color:#64748b; margin-top:3px; }
+    .btn-pay-sm { margin-top:4px; padding:4px 10px; border-radius:99px; border:none; background:#111827; color:#fff; font-size:11px; font-weight:700; cursor:pointer; }
+    .chk-box { width:20px; height:20px; border-radius:6px; border:1.5px solid #9ca3af; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; flex-shrink:0; background:#fff; }
+    .chk-box.checked { background:#111827; border-color:#111827; }
+
+    /* SWIPE TO DELETE */
     .swipe-row {
       display: flex;
       overflow-x: auto;
@@ -641,7 +651,7 @@
   <!-- SKRIN KUNCI PIN -->
   <div id="pinScreen" class="hidden">
     <div class="pin-box">
-      <h2>🔒 Duit Tracker</h2>
+      <h2>🔒 Awih Belanjee</h2>
       <p>Masukkan PIN keselamatan anda</p>
       <input type="password" inputmode="numeric" id="pinInput" class="pin-input" placeholder="••••" onkeypress="if(event.key==='Enter') sahkanPin()">
       <button class="pin-btn" onclick="sahkanPin()">Buka App</button>
@@ -651,7 +661,7 @@
 
   <!-- TOPBAR -->
   <div class="topbar">
-    <div class="app-title">Duit Tracker</div>
+    <div class="app-title">Awih Belanjee</div>
     <div class="top-actions">
       <button class="icon-btn" onclick="kunciApp()" title="Kunci App">🔒</button>
       <button class="icon-btn" id="btnRefresh" onclick="muatData()" aria-label="Segar Semula">↻</button>
@@ -730,10 +740,14 @@
 
       <div class="card">
         <div class="card-head">
-          <div class="card-title">Senarai Bayar Bulanan</div>
-          <div class="card-badge" id="chkCount">0/0</div>
+          <div>
+            <div class="card-title">Senarai Bayar Bulanan</div>
+            <div class="card-badge" id="chkCount" style="margin-top:4px;">0/0</div>
+          </div>
+          <button class="btn-sm" id="btnEditChk" onclick="toggleEdit('chk')">✎ Sunting</button>
         </div>
         <div id="listChecklist"></div>
+        <button id="btnAddChk" class="btn-full hidden" onclick="tambahChecklist()">+ Tambah Bil</button>
       </div>
 
       <div class="card">
@@ -775,15 +789,6 @@
         <div id="listPinjam"></div>
         <button id="btnAddPin" class="btn-full hidden" onclick="tambahPinjam()">+ Tambah Peminjam CC</button>
       </div>
-
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Orang Bayar CC</div>
-          <div class="card-badge pos" id="totalBayarPinjam">+RM 0.00</div>
-        </div>
-        <div id="listBayarPinjam"></div>
-        <button class="btn-full" onclick="tambahBayarPinjam()">+ Rekod Bayaran Masuk</button>
-      </div>
     </div>
 
     <!-- SUBTAB 4: SIMPANAN -->
@@ -811,7 +816,7 @@
 
   <!-- ================= TAB BELANJAWAN ================= -->
   <div id="viewBelanjawan" class="hidden">
-    <!-- Carousel 1: Kad Hitam (Slide 1: Belanjawan, Slide 2: Graf Harian) -->
+    <!-- Carousel 1: Kad Hitam -->
     <div class="hero-carousel" id="heroCarousel" onscroll="updateDots('heroCarousel', 'dot')">
       <!-- SLIDE 1 -->
       <div class="hero hero-slide">
@@ -847,7 +852,7 @@
       <div class="c-dot" id="dot1"></div>
     </div>
 
-    <!-- Carousel 2: Kad Kredit Realistik (HSBC & Maybank) -->
+    <!-- Carousel 2: Kad Kredit & Debit -->
     <div class="hero-carousel" id="ccCarousel" onscroll="updateDots('ccCarousel', 'ccdot')">
       <!-- KAD 1: HSBC AMANAH MPOWER -->
       <div class="cc-card cc-hsbc hero-slide">
@@ -905,7 +910,7 @@
           </div>
         </div>
       </div>
-    
+
       <!-- KAD 3: MAYBANK PLATINUM VISA DEBIT -->
       <div class="cc-card cc-debit hero-slide">
         <div class="cc-inner">
@@ -932,7 +937,7 @@
         </div>
       </div>
     </div>
-    
+
     <div class="carousel-dots">
       <div class="c-dot active" id="ccdot0"></div>
       <div class="c-dot" id="ccdot1"></div>
@@ -973,7 +978,7 @@
     let tapisanKategori = "Semua";
     let tapisanKaedah = "Semua";
     let bajetBulanan = parseFloat(localStorage.getItem('duit_bajet')) || 1500;
-    let editMode = { kom: false, pin: false, sim: false };
+    let editMode = { kom: false, pin: false, sim: false, chk: false };
 
     let ccDates = JSON.parse(localStorage.getItem('duit_cc_dates') || 'null') || {
       hsbcStmt: "20hb", hsbcDue: "10hb",
@@ -1014,7 +1019,6 @@
       b.debitBalance = val;
       postAPI('save_bulanan', { payload: b });
     }
-
 
     function ubahTarikhCC(kad) {
       if (kad === 'hsbc') {
@@ -1153,7 +1157,7 @@
       if (!m) return String(s || '').trim();
       return m[1] + '-' + (m[2].length === 1 ? '0' + m[2] : m[2]);
     }
-    
+
     function formatDueDesc(tamatYM) {
       var clean = normYM(tamatYM);
       if (!clean || clean.length < 7) return '';
@@ -1168,12 +1172,11 @@
       return `<div class="due-tag ${diff <= 2 ? 'soon' : ''}">⏳ Tamat: ${bln[m - 1]} ${y} · ${bakiTxt}</div>`;
     }
 
-
     function kiraAsasKomitmen() {
       let nowYM = getBulanSemasaYYYYMM();
       let basePay = 0, slip = 0, exp = 0, ccMB = 0, ccHSBC = 0;
       (db.komitmen || []).forEach(k => {
-        if (k.tamat && k.tamat < nowYM) return; // Abaikan installment yang sudah tamat
+        if (k.tamat && k.tamat < nowYM) return;
         let j = parseFloat(k.jumlah) || 0;
         let kat = (k.kategori || '').toLowerCase();
         let kaedah = (k.kaedah || '').toLowerCase();
@@ -1187,8 +1190,8 @@
       });
       let pinMB = 0, pinHSBC = 0;
       (db.pinjam || []).forEach(p => {
-        if ((p.tamat || '2099-12') >= nowYM) {
-          if (String(p.kad).toUpperCase() === 'MB') pinMB += parseFloat(p.jumlah) || 0;
+        if (!p.tamat || p.tamat >= nowYM) {
+          if (String(p.kad).toUpperCase().includes('MB')) pinMB += parseFloat(p.jumlah) || 0;
           else pinHSBC += parseFloat(p.jumlah) || 0;
         }
       });
@@ -1197,7 +1200,127 @@
       return { basePay, slip, netPay, exp, balAsas, baseMB: ccMB + pinMB, baseHSBC: ccHSBC + pinHSBC };
     }
 
-    
+    function kiraPinjamHSBC() {
+      return (db.pinjam || [])
+        .filter(x => x.sudahBayar && String(x.kad || '').toUpperCase().indexOf('HSBC') > -1)
+        .reduce((s, x) => s + (parseFloat(x.jumlah) || 0), 0);
+    }
+
+    function renderChecklist() {
+      let b = db.bulanan || {};
+      let list = b.checklist || [];
+      let isEdit = editMode.chk;
+      let pinjamHSBC = kiraPinjamHSBC();
+      let doneCount = 0;
+
+      document.getElementById('listChecklist').innerHTML = list.map((item, idx) => {
+        let lbl = String(item.label || '');
+        let low = lbl.toLowerCase();
+        let isCC = low.indexOf('cc maybank') > -1 || low.indexOf('cc hsbc') > -1;
+        let isHSBC = low.indexOf('cc hsbc') > -1;
+
+        let asal = parseFloat(item.amount) || 0;
+        let dibayar = parseFloat(item.paid) || 0;
+        let tolakPinjam = isHSBC ? pinjamHSBC : 0;
+        let baki = isCC ? Math.max(0, Math.round((asal - dibayar - tolakPinjam) * 100) / 100) : asal;
+        let selesai = isCC ? (baki <= 0 && asal > 0) : !!item.done;
+        if (selesai) doneCount++;
+
+        let subInfo = '';
+        if (isCC) {
+          let parts = [];
+          if (dibayar > 0) parts.push(`Dibayar ${fmt(dibayar)} / ${fmt(asal)}`);
+          if (tolakPinjam > 0) parts.push(`Pinjam HSBC: -${fmt(tolakPinjam)}`);
+          if (parts.length) subInfo = `<div class="row-sub">${parts.join(' · ')}</div>`;
+        }
+
+        if (isEdit) {
+          return `
+            <div class="row">
+              <div class="row-left">
+                <div class="row-title">${esc(lbl)}</div>
+                <div class="row-sub">${fmt(asal)}</div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-sm" onclick="editChecklist(${idx})">✎</button>
+                <button class="btn-sm" style="color:#dc2626;" onclick="buangChecklist(${idx})">🗑️</button>
+              </div>
+            </div>`;
+        }
+
+        return `
+          <div class="row">
+            <div class="row-left" style="display:flex; align-items:center; gap:10px; cursor:pointer;" onclick="${isCC ? `bayarSeparaCC(${idx})` : `toggleChecklist(${idx})`}">
+              <div class="chk-box ${selesai ? 'checked' : ''}">${selesai ? '✓' : ''}</div>
+              <div>
+                <div class="row-title ${selesai ? 'chk-done' : ''}">${esc(lbl)}</div>
+                ${subInfo}
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="row-amt ${selesai ? 'chk-done' : ''}">${fmt(isCC ? baki : asal)}</div>
+              ${isCC && !selesai ? `<button class="btn-pay-sm" onclick="bayarSeparaCC(${idx})">+ Bayar</button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('chkCount').innerText = `${doneCount}/${list.length}`;
+      document.getElementById('btnAddChk').classList.toggle('hidden', !isEdit);
+      document.getElementById('btnEditChk').innerText = isEdit ? '✓ Selesai' : '✎ Sunting';
+    }
+
+    function bayarSeparaCC(idx) {
+      let b = db.bulanan || {};
+      let item = b.checklist[idx];
+      if (!item) return;
+      let isHSBC = String(item.label || '').toLowerCase().indexOf('cc hsbc') > -1;
+      let baki = Math.max(0, (parseFloat(item.amount) || 0) - (parseFloat(item.paid) || 0) - (isHSBC ? kiraPinjamHSBC() : 0));
+      let val = prompt(`Bayar ${item.label}\nBaki semasa: ${fmt(baki)}\n\nMasukkan jumlah bayaran (RM) (atau taip 0 untuk reset bayaran):`, baki.toFixed(2));
+      if (val === null) return;
+      let num = parseFloat(val);
+      if (isNaN(num) || num < 0) return;
+      if (num === 0) {
+        item.paid = 0;
+        item.done = false;
+      } else {
+        item.paid = Math.round(((parseFloat(item.paid) || 0) + num) * 100) / 100;
+        let bakiBaru = (parseFloat(item.amount) || 0) - item.paid - (isHSBC ? kiraPinjamHSBC() : 0);
+        item.done = bakiBaru <= 0;
+      }
+      postAPI('save_bulanan', { payload: b });
+    }
+
+    function tambahChecklist() {
+      let label = prompt("Nama bil (cth: Bayar TNB / Bayar CC Maybank):");
+      if (!label) return;
+      let amount = parseFloat(prompt("Jumlah bil (RM):"));
+      if (isNaN(amount) || amount < 0) return;
+      let b = db.bulanan || {};
+      b.checklist = b.checklist || [];
+      b.checklist.push({ label: label.trim(), amount: amount, paid: 0, done: false });
+      postAPI('save_bulanan', { payload: b });
+    }
+
+    function editChecklist(idx) {
+      let b = db.bulanan || {};
+      let item = b.checklist[idx];
+      if (!item) return;
+      let label = prompt("Sunting nama bil:", item.label);
+      if (!label) return;
+      let amount = parseFloat(prompt("Sunting jumlah (RM):", item.amount));
+      if (isNaN(amount) || amount < 0) return;
+      item.label = label.trim();
+      item.amount = amount;
+      postAPI('save_bulanan', { payload: b });
+    }
+
+    function buangChecklist(idx) {
+      let b = db.bulanan || {};
+      if (!confirm(`Padam "${b.checklist[idx].label}" daripada Senarai Bayar Bulanan?`)) return;
+      b.checklist.splice(idx, 1);
+      postAPI('save_bulanan', { payload: b });
+    }
+
     function renderBulananInputs() {
       let b = db.bulanan || {};
       let a = kiraAsasKomitmen();
@@ -1232,16 +1355,7 @@
       });
       document.getElementById('listExtraTolak').innerHTML = etHtml;
 
-      let chk = b.checklist || [];
-      let doneCount = chk.filter(c => c.done).length;
-      document.getElementById('chkCount').innerText = doneCount + "/" + chk.length;
-      document.getElementById('listChecklist').innerHTML = chk.map((c, i) => `
-        <label class="chk-row">
-          <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleChecklist(${i})">
-          <div class="row-left ${c.done ? 'chk-done' : ''}">${esc(c.label)}</div>
-          <div class="row-amt ${c.done ? 'chk-done' : ''}">${fmt(c.amount)}</div>
-        </label>
-      `).join('');
+      renderChecklist();
 
       let nota = b.nota || [];
       document.getElementById('listNota').innerHTML = nota.length ? nota.map((n, i) => `
@@ -1252,25 +1366,6 @@
           <button class="swipe-del" onclick="buangNota(${i})"><span>🗑️</span><span>Padam</span></button>
         </div>
       `).join('') : '<div class="empty" style="padding:12px;">Tiada nota tambahan.</div>';
-    
-      // Orang Bayar CC (Swipe to delete)
-      let bp = b.bayarPinjam || [];
-      let sumBP = bp.reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
-      document.getElementById('totalBayarPinjam').innerText = "+" + fmt(sumBP);
-      document.getElementById('listBayarPinjam').innerHTML = bp.length ? bp.map((x, idx) => `
-        <div class="swipe-row">
-          <div class="swipe-content compact">
-            <div class="row-left">
-              <div class="row-title">${esc(x.nama)}</div>
-              <div class="row-sub">Bayaran masuk · Tambah ke New Balance</div>
-            </div>
-            <div class="row-amt pos">+${fmt(x.amount)}</div>
-          </div>
-          <button class="swipe-del" onclick="buangBayarPinjam(${idx})"><span>🗑️</span><span>Padam</span></button>
-        </div>
-      `).join('') : '<div class="empty" style="padding:12px;">Tiada bayaran masuk direkodkan lagi.</div>';
-
-      
     }
 
     function kiraBulanan() {
@@ -1287,8 +1382,10 @@
       let sumExBonus = (b.extraBonus || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
       let sumExTolak = (b.extraTolak || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
 
-      let sumBayarPinjam = (b.bayarPinjam || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
-      let newBal = a.balAsas + bonusBersih + sumExBonus + sumBayarPinjam - exHSBC - exMB - sumExTolak;
+      let sumPinjamMB = (db.pinjam || [])
+        .filter(x => x.sudahBayar && String(x.kad || '').toUpperCase().indexOf('MB') > -1)
+        .reduce((s, x) => s + (parseFloat(x.jumlah) || 0), 0);
+      let newBal = a.balAsas + bonusBersih + sumExBonus + sumPinjamMB - exHSBC - exMB - sumExTolak;
 
       document.getElementById('heroNewBal').innerText = fmt(newBal);
       document.getElementById('heroBaseBal').innerText = "Asas: " + fmt(a.balAsas);
@@ -1336,25 +1433,6 @@
       postAPI('save_bulanan', { payload: b });
     }
 
-    function tambahBayarPinjam() {
-      let nama = prompt("Bayaran masuk daripada siapa? (cth: Anis - Macbook / Ayong):");
-      if (!nama) return;
-      let amt = parseFloat(prompt("Jumlah duit masuk (RM):"));
-      if (isNaN(amt) || amt <= 0) return;
-      let b = db.bulanan || {};
-      b.bayarPinjam = b.bayarPinjam || [];
-      b.bayarPinjam.push({ nama: nama.trim(), amount: amt });
-      postAPI('save_bulanan', { payload: b });
-    }
-
-    function buangBayarPinjam(idx) {
-      let b = db.bulanan || {};
-      if (!b.bayarPinjam) return;
-      b.bayarPinjam.splice(idx, 1);
-      postAPI('save_bulanan', { payload: b });
-    }
-
-
     function toggleChecklist(idx) {
       let b = db.bulanan || {};
       b.checklist[idx].done = !b.checklist[idx].done;
@@ -1391,6 +1469,8 @@
         document.getElementById('btnEditPin').innerText = editMode.pin ? "✓ Selesai" : "✎ Sunting";
         document.getElementById('btnAddPin').classList.toggle('hidden', !editMode.pin);
         renderPinjam();
+      } else if (which === 'chk') {
+        renderChecklist();
       } else if (which === 'sim') {
         if (!editMode.sim) return;
         let s = db.simpanan || {};
@@ -1412,7 +1492,7 @@
       document.getElementById('komNetPay').innerText = fmt(a.netPay);
       document.getElementById('komTotalExp').innerText = "-" + fmt(a.exp);
       document.getElementById('komBalance').innerText = fmt(a.balAsas);
-    
+
       let groups = {};
       (db.komitmen || []).forEach((k, idx) => {
         let expired = Boolean(k.tamat && k.tamat < nowYM);
@@ -1420,7 +1500,7 @@
         if (!groups[k.kategori]) groups[k.kategori] = [];
         groups[k.kategori].push({ ...k, idx, expired });
       });
-    
+
       let html = '';
       Object.keys(groups).forEach(kat => {
         let sum = groups[kat].reduce((s, x) => x.expired ? s : s + (parseFloat(x.jumlah) || 0), 0);
@@ -1431,8 +1511,7 @@
               <div class="row-left">
                 <div class="row-title">${esc(x.item)} ${x.expired ? '<span class="card-badge">Tamat</span>' : ''}</div>
                 <div class="row-sub">${esc(x.kaedah)}</div>
-                  ${x.tamat ? formatDueDesc(x.tamat) : ''}
-
+                ${x.tamat ? formatDueDesc(x.tamat) : ''}
               </div>
               <div class="row-amt">${fmt(x.jumlah)}</div>
               ${editMode.kom ? `<button class="btn-sm" onclick="editKomitmen(${x.idx})">✎</button><button class="del-btn" onclick="padamKomitmen(${x.idx})">✕</button>` : ''}
@@ -1442,7 +1521,7 @@
       });
       document.getElementById('listKomitmen').innerHTML = html;
     }
-    
+
     function editKomitmen(idx) {
       let k = db.komitmen[idx];
       let j = parseFloat(prompt("Jumlah baharu untuk " + k.item + " (RM):", k.jumlah));
@@ -1453,7 +1532,7 @@
       db.komitmen[idx].tamat = t.trim();
       postAPI('save_komitmen', { payload: db.komitmen });
     }
-    
+
     function tambahKomitmen() {
       let kategori = prompt("Kategori (cth: Home, Services, Akhirat, Kenderaan, Saving & Insurance, Belanja / Installment):");
       if (!kategori) return;
@@ -1472,7 +1551,7 @@
       db.komitmen.splice(idx, 1);
       postAPI('save_komitmen', { payload: db.komitmen });
     }
-    
+
     function resetManual() {
       if (!confirm("Reset semua checklist & bonus/tolakan sementara untuk kitaran baharu?")) return;
       postAPI('reset_bulanan', {});
@@ -1483,40 +1562,49 @@
       let nowYM = getBulanSemasaYYYYMM();
       let html = '';
       (db.pinjam || []).forEach((p, idx) => {
-        let expired = (p.tamat || '2099-12') < nowYM;
+        let expired = Boolean(p.tamat && p.tamat < nowYM);
         if (expired && !editMode.pin) return;
+        let isMB = String(p.kad || '').toUpperCase().indexOf('MB') > -1;
+        let tagHtml = p.sudahBayar
+          ? (isMB ? '<span class="tag-mb">CC MB · +New Balance</span>' : '<span class="tag-hsbc">CC HSBC · -Bil HSBC</span>')
+          : `<span class="tag-gray">CC ${esc(p.kad || '')}</span>`;
         html += `
           <div class="row">
             <input type="checkbox" ${p.sudahBayar ? 'checked' : ''} onchange="togglePinjamBayar(${idx})" style="width:18px;height:18px;accent-color:#111827;">
             <div class="row-left">
               <div class="row-title ${p.sudahBayar ? 'chk-done' : ''}">${esc(p.nama)} ${expired ? '<span class="card-badge">Tamat</span>' : ''}</div>
-              <div class="row-sub">CC ${esc(p.kad)}</div>
-                ${formatDueDesc(p.tamat)}
-
+              <div>${tagHtml}</div>
+              ${p.tamat ? formatDueDesc(p.tamat) : ''}
             </div>
-            <div class="row-amt">${fmt(p.jumlah)}</div>
+            <div class="row-amt ${p.sudahBayar ? 'chk-done' : ''}">${fmt(p.jumlah)}</div>
             ${editMode.pin ? `<button class="del-btn" onclick="padamPinjam(${idx})">✕</button>` : ''}
           </div>`;
       });
       document.getElementById('listPinjam').innerHTML = html || '<div class="empty">Tiada pinjaman CC aktif.</div>';
     }
+
     function togglePinjamBayar(idx) {
       db.pinjam[idx].sudahBayar = !db.pinjam[idx].sudahBayar;
+      renderPinjam();
+      renderChecklist();
+      kiraBulanan();
       postAPI('save_pinjam', { payload: db.pinjam });
     }
+
     function padamPinjam(idx) {
       if (!confirm("Padam " + db.pinjam[idx].nama + "?")) return;
       db.pinjam.splice(idx, 1);
       postAPI('save_pinjam', { payload: db.pinjam });
     }
+
     function tambahPinjam() {
-      let nama = prompt("Nama peminjam & item:");
+      let nama = prompt("Nama peminjam & item (cth: Takaful Anis):");
       if (!nama) return;
       let jumlah = parseFloat(prompt("Jumlah bulanan (RM):"));
       if (isNaN(jumlah)) return;
       let kad = prompt("Kad (MB atau HSBC):", "MB") || "MB";
-      let tamat = prompt("Bulan tamat (format YYYY-MM, cth: 2027-12):", "2027-12") || "2027-12";
-      db.pinjam.push({ nama, jumlah, kad: kad.toUpperCase(), tamat, sudahBayar: false });
+      let tamat = prompt("Bulan tamat (YYYY-MM, biarkan kosong jika tiada tarikh tamat):", "") || "";
+      db.pinjam.push({ nama: nama.trim(), jumlah, kad: kad.trim().toUpperCase(), tamat: tamat.trim(), sudahBayar: false });
       postAPI('save_pinjam', { payload: db.pinjam });
     }
 
@@ -1535,7 +1623,7 @@
       document.getElementById('simUsdSub').innerText = "US$ " + (parseFloat(s.sahamUsd)||0).toFixed(2) + " · Kadar live: RM " + rate.toFixed(2);
     }
 
-    // ========== BELANJAWAN (BULANAN + HARI INI + GRAF + SORT CC + SWIPE DELETE) ==========
+    // ========== BELANJAWAN ==========
     function getIkon(kat) {
       var k = (kat || '').toLowerCase();
       if (k.includes('makan')) return { emoji: '☕', cls: 'cat-makan' };
