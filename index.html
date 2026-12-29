@@ -2013,21 +2013,52 @@
       document.getElementById('listKomitmen').innerHTML = html;
     }
 
-    function editKomitmen(idx) {
+     function editKomitmen(idx) {
       let k = db.komitmen[idx];
+      let katList = [...new Set((db.komitmen || []).map(x => x.kategori).filter(Boolean))];
+      let datalistHtml = `<datalist id="shKatOpts">${katList.map(c => `<option value="${esc(c)}">`).join('')}</datalist>`;
+
       openSheet("Sunting Komitmen", k.item, `
-        <div class="sheet-field"><label class="sheet-label">Jumlah Bulanan (RM)</label><input type="number" step="0.01" id="shKJ" class="sheet-input" value="${k.jumlah}"></div>
-        <div class="sheet-field"><label class="sheet-label">Bulan Tamat (YYYY-MM, kosong jika tetap)</label><input type="text" id="shKT" class="sheet-input" value="${esc(k.tamat||'')}" placeholder="cth: 2027-06"></div>
+        <div class="sheet-field">
+          <label class="sheet-label">Nama Item</label>
+          <input type="text" id="shKItem" class="sheet-input" value="${esc(k.item)}">
+        </div>
+        <div class="sheet-field">
+          <label class="sheet-label">Kategori</label>
+          <input type="text" id="shKKat" list="shKatOpts" class="sheet-input" value="${esc(k.kategori)}">
+          ${datalistHtml}
+        </div>
+        <div class="sheet-field">
+          <label class="sheet-label">Jumlah Bulanan (RM)</label>
+          <input type="number" step="0.01" id="shKJ" class="sheet-input" value="${k.jumlah}">
+        </div>
+        <div class="sheet-field">
+          <label class="sheet-label">Kaedah (cth: CC MB, CC HSBC, Auto-deduct, Manual)</label>
+          <input type="text" id="shKKaedah" class="sheet-input" value="${esc(k.kaedah || 'Manual')}">
+        </div>
+        <div class="sheet-field">
+          <label class="sheet-label">Bulan Tamat (YYYY-MM, kosong jika tetap)</label>
+          <input type="text" id="shKT" class="sheet-input" value="${esc(k.tamat || '')}" placeholder="cth: 2027-06">
+        </div>
         <button class="sheet-submit" onclick="submitSheet()">Simpan</button>
       `, () => {
+        let item = document.getElementById('shKItem').value.trim();
+        let kat = document.getElementById('shKKat').value.trim();
         let j = parseFloat(document.getElementById('shKJ').value);
-        if (isNaN(j)) return;
+        let kaedah = document.getElementById('shKKaedah').value.trim() || 'Manual';
+        let tamat = document.getElementById('shKT').value.trim();
+        if (!item || !kat || isNaN(j)) return;
+
+        db.komitmen[idx].item = item;
+        db.komitmen[idx].kategori = kat;
         db.komitmen[idx].jumlah = j;
-        db.komitmen[idx].tamat = document.getElementById('shKT').value.trim();
+        db.komitmen[idx].kaedah = kaedah;
+        db.komitmen[idx].tamat = tamat;
         closeSheet();
         postAPI('save_komitmen', { payload: db.komitmen });
       });
     }
+
 
     function tambahKomitmen() {
       let kategori = prompt("Kategori (cth: Home, Services, Akhirat, Kenderaan, Saving & Insurance, Belanja / Installment):");
