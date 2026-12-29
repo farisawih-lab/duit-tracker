@@ -13,13 +13,47 @@
     :root {
       --bg: #f6f7f9;
       --card: #ffffff;
+      --surface: #f3f4f6;
       --text: #111827;
       --muted: #6b7280;
       --border: #e5e7eb;
+      --divider: #f3f4f6;
       --accent: #111827;
+      --accent-text: #ffffff;
       --green: #16a34a;
       --red: #dc2626;
       --amber: #d97706;
+      --nav-bg: rgba(246, 247, 249, 0.92);
+      --nav-active-bg: #ffffff;
+      --subtab-bg: #e5e7eb;
+      --alert-red-bg: #fef2f2;
+      --alert-red-border: #fecaca;
+      --alert-red-text: #991b1b;
+      --alert-amber-bg: #fffbeb;
+      --sheet-bg: #ffffff;
+    }
+
+    body.dark {
+      --bg: #1c1c1e;
+      --card: #242426;
+      --surface: #2c2c2e;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #38383a;
+      --divider: #2e2e30;
+      --accent: #f4f4f5;
+      --accent-text: #18181b;
+      --green: #4ade80;
+      --red: #f87171;
+      --amber: #fbbf24;
+      --nav-bg: rgba(28, 28, 30, 0.92);
+      --nav-active-bg: #2c2c2e;
+      --subtab-bg: #2c2c2e;
+      --alert-red-bg: rgba(220, 38, 38, 0.16);
+      --alert-red-border: rgba(248, 113, 113, 0.35);
+      --alert-red-text: #fca5a5;
+      --alert-amber-bg: rgba(217, 119, 6, 0.16);
+      --sheet-bg: #242426;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -33,6 +67,7 @@
       max-width: 480px;
       margin-left: auto;
       margin-right: auto;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     /* PIN Lock Screen */
@@ -55,7 +90,7 @@
       width: 100%;
       max-width: 320px;
       text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
     }
     .pin-box h2 { margin: 0 0 6px; font-size: 20px; }
     .pin-box p { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
@@ -69,7 +104,8 @@
       border-radius: 14px;
       outline: none;
       margin-bottom: 14px;
-      background: var(--bg);
+      background: var(--surface);
+      color: var(--text);
     }
     .pin-btn {
       width: 100%;
@@ -77,7 +113,7 @@
       border: none;
       border-radius: 14px;
       background: var(--accent);
-      color: #fff;
+      color: var(--accent-text);
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
@@ -93,18 +129,18 @@
       padding: 0 2px;
     }
     .app-title { font-size: 19px; font-weight: 700; letter-spacing: -0.4px; }
-    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .top-actions { display: flex; gap: 7px; align-items: center; }
     .icon-btn {
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
     }
     .icon-btn:active { transform: scale(0.92); opacity: 0.7; }
@@ -118,7 +154,12 @@
       border-radius: 22px;
       padding: 20px;
       margin-bottom: 12px;
-      box-shadow: 0 10px 25px rgba(17, 24, 39, 0.12);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    body.dark .hero {
+      background: linear-gradient(135deg, #242426 0%, #2c2c2e 100%);
+      border-color: #38383a;
     }
     .hero-carousel {
       display: flex;
@@ -128,6 +169,7 @@
       scrollbar-width: none;
       border-radius: 22px;
       margin-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
     }
     .hero-carousel::-webkit-scrollbar { display: none; }
     .hero-slide {
@@ -145,12 +187,14 @@
       width: 6px;
       height: 6px;
       border-radius: 99px;
-      background: #d1d5db;
+      background: #9ca3af;
+      opacity: 0.45;
       transition: all 0.25s ease;
     }
     .c-dot.active {
       width: 18px;
-      background: var(--accent);
+      background: var(--text);
+      opacity: 1;
     }
 
     /* Realistic Credit Card Carousel */
@@ -163,21 +207,25 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.08);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
     }
     .cc-hsbc {
-      background:
-        linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(229,231,235,0.95) 48%, rgba(209,213,219,0.98) 100%);
+      background: linear-gradient(135deg, rgba(255,255,255,0.94) 0%, rgba(229,231,235,0.96) 48%, rgba(209,213,219,0.98) 100%);
       color: #18181b;
       border: 1px solid #d1d5db;
+    }
+    body.dark .cc-hsbc {
+      background: linear-gradient(135deg, #323236 0%, #27272a 50%, #1f1f22 100%);
+      color: #f4f4f5;
+      border: 1px solid #454549;
     }
     .cc-hsbc::before {
       content: "";
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.55) 40%, rgba(255,255,255,0.55) 65%, transparent 65%),
-        linear-gradient(245deg, transparent 55%, rgba(156,163,175,0.22) 55%, rgba(156,163,175,0.22) 80%, transparent 80%);
+        linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.18) 40%, rgba(255,255,255,0.18) 65%, transparent 65%),
+        linear-gradient(245deg, transparent 55%, rgba(156,163,175,0.12) 55%, rgba(156,163,175,0.12) 80%, transparent 80%);
       pointer-events: none;
     }
     .cc-mb {
@@ -282,8 +330,14 @@
       cursor: pointer;
       color: inherit;
     }
+    body.dark .cc-hsbc .cc-date-pill {
+      background: rgba(0,0,0,0.35);
+      border-color: rgba(255,255,255,0.12);
+      color: #f4f4f5;
+    }
     .cc-num { font-size: 12px; font-weight: 700; letter-spacing: 1px; opacity: 0.8; font-variant-numeric: tabular-nums; }
     .cc-visa { font-size: 17px; font-weight: 900; font-style: italic; color: #1a1f71; letter-spacing: -0.5px; line-height: 1; }
+    body.dark .cc-hsbc .cc-visa { color: #a5b4fc; }
     .cc-mc { display: flex; align-items: center; }
     .cc-mc-r { width: 20px; height: 20px; border-radius: 50%; background: #eb001b; }
     .cc-mc-o { width: 20px; height: 20px; border-radius: 50%; background: #f79e1b; margin-left: -8px; opacity: 0.92; }
@@ -305,6 +359,29 @@
     .bar-fill { width: 100%; max-width: 24px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #fb923c 0%, #f97316 100%); min-height: 3px; transition: height 0.35s ease; }
     .bar-fill.zero { background: rgba(255,255,255,0.18); }
     .bar-lbl { font-size: 10px; color: #a1a1aa; margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+    /* Category Stacked Bar */
+    .cat-stack-bar {
+      display: flex;
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.12);
+      margin-top: 12px;
+      gap: 2px;
+    }
+    .cat-stack-seg { height: 100%; transition: width 0.35s ease; }
+    .cat-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-top: 8px;
+      font-size: 10.5px;
+      color: #d4d4d8;
+    }
+    .cat-leg-item { display: flex; align-items: center; gap: 4px; }
+    .cat-leg-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .hero-label { font-size: 11px; font-weight: 600; color: #a1a1aa; letter-spacing: 0.6px; text-transform: uppercase; }
@@ -334,17 +411,17 @@
     .hero-sub { font-size: 12px; color: #a1a1aa; margin-top: 6px; display: flex; justify-content: space-between; }
 
     /* Budget Bar */
-    .budget-wrap { margin-top: 14px; }
-    .budget-track { width: 100%; height: 6px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; }
+    .budget-wrap { margin-top: 12px; }
+    .budget-track { width: 100%; height: 5px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; }
     .budget-fill { height: 100%; width: 0%; background: #22c55e; border-radius: 99px; transition: width 0.4s ease; }
-    .budget-meta { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: #a1a1aa; font-variant-numeric: tabular-nums; }
+    .budget-meta { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11.5px; color: #a1a1aa; font-variant-numeric: tabular-nums; }
 
-    /* Sub-tabs */
+    /* Sub-tabs & Smooth Carousel */
     .subtabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      background: #e5e7eb;
+      background: var(--subtab-bg);
       padding: 4px;
       border-radius: 14px;
       margin-bottom: 14px;
@@ -363,7 +440,24 @@
     .subtab.active {
       background: var(--card);
       color: var(--text);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .subtab-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .subtab-carousel::-webkit-scrollbar { display: none; }
+    .subtab-pane {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
     }
 
     /* Due Alert Banner */
@@ -372,9 +466,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
+      background: var(--alert-red-bg);
+      border: 1px solid var(--alert-red-border);
+      color: var(--alert-red-text);
       border-radius: 14px;
       padding: 11px 14px;
       margin-bottom: 12px;
@@ -383,7 +477,7 @@
       cursor: pointer;
     }
     .due-banner:active { opacity: 0.85; }
-    .due-banner-arrow { font-size: 16px; color: #dc2626; font-weight: 700; }
+    .due-banner-arrow { font-size: 16px; color: var(--red); font-weight: 700; }
 
     /* Cards */
     .card {
@@ -401,27 +495,27 @@
       margin-bottom: 12px;
     }
     .card-title { font-size: 14px; font-weight: 700; }
-    .card-badge { font-size: 11px; color: var(--muted); background: var(--bg); padding: 3px 8px; border-radius: 6px; font-weight: 600; display: inline-block; }
+    .card-badge { font-size: 11px; color: var(--muted); background: var(--surface); padding: 3px 8px; border-radius: 6px; font-weight: 600; display: inline-block; }
 
     .row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 9px 0;
-      border-bottom: 1px solid #f3f4f6;
+      border-bottom: 1px solid var(--divider);
       font-size: 14px;
       gap: 10px;
     }
     .row:last-child { border-bottom: none; padding-bottom: 0; }
     .row-alert-red {
-      background: #fef2f2;
+      background: var(--alert-red-bg);
       border-radius: 12px;
       padding: 10px 10px !important;
       margin: 4px -6px;
       border-bottom: none !important;
     }
     .row-alert-amber {
-      background: #fffbeb;
+      background: var(--alert-amber-bg);
       border-radius: 12px;
       padding: 10px 10px !important;
       margin: 4px -6px;
@@ -442,14 +536,16 @@
       display: inline-block;
       font-size: 10px;
       font-weight: 600;
-      color: #6b7280;
-      background: #f3f4f6;
+      color: var(--muted);
+      background: var(--surface);
       padding: 2px 7px;
       border-radius: 6px;
       margin-top: 3px;
     }
     .due-tag.soon { color: #b45309; background: #fef3c7; }
     .due-tag.urgent { color: #b91c1c; background: #fee2e2; font-weight: 700; }
+    body.dark .due-tag.soon { color: #fcd34d; background: rgba(217,119,6,0.28); }
+    body.dark .due-tag.urgent { color: #fca5a5; background: rgba(220,38,38,0.32); }
     .row-amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .pos { color: var(--green); }
     .neg { color: var(--red); }
@@ -457,10 +553,12 @@
     /* Tags & Partial Pay */
     .tag-mb { display:inline-block; font-size:10px; font-weight:700; padding:2px 7px; border-radius:99px; background:#dcfce7; color:#15803d; margin-top:3px; }
     .tag-hsbc { display:inline-block; font-size:10px; font-weight:700; padding:2px 7px; border-radius:99px; background:#dbeafe; color:#1d4ed8; margin-top:3px; }
-    .tag-gray { display:inline-block; font-size:10px; font-weight:600; padding:2px 7px; border-radius:99px; background:#f1f5f9; color:#64748b; margin-top:3px; }
-    .btn-pay-sm { margin-top:4px; padding:4px 10px; border-radius:99px; border:none; background:#111827; color:#fff; font-size:11px; font-weight:700; cursor:pointer; }
-    .chk-box { width:20px; height:20px; border-radius:6px; border:1.5px solid #9ca3af; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; flex-shrink:0; background:#fff; }
-    .chk-box.checked { background:#111827; border-color:#111827; }
+    .tag-gray { display:inline-block; font-size:10px; font-weight:600; padding:2px 7px; border-radius:99px; background:var(--surface); color:var(--muted); margin-top:3px; }
+    body.dark .tag-mb { background:rgba(22,163,74,0.22); color:#86efac; }
+    body.dark .tag-hsbc { background:rgba(37,99,235,0.25); color:#93c5fd; }
+    .btn-pay-sm { margin-top:4px; padding:4px 10px; border-radius:99px; border:none; background:var(--accent); color:var(--accent-text); font-size:11px; font-weight:700; cursor:pointer; }
+    .chk-box { width:20px; height:20px; border-radius:6px; border:1.5px solid var(--muted); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--accent-text); flex-shrink:0; background:transparent; }
+    .chk-box.checked { background:var(--accent); border-color:var(--accent); }
 
     /* SWIPE TO DELETE */
     .swipe-row {
@@ -468,7 +566,7 @@
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
-      border-bottom: 1px solid #f3f4f6;
+      border-bottom: 1px solid var(--divider);
       -webkit-overflow-scrolling: touch;
     }
     .swipe-row::-webkit-scrollbar { display: none; }
@@ -486,7 +584,7 @@
     .swipe-del {
       flex: 0 0 82px;
       scroll-snap-align: end;
-      background: var(--red);
+      background: #dc2626;
       color: #ffffff;
       border: none;
       font-size: 12px;
@@ -498,7 +596,6 @@
       gap: 2px;
       cursor: pointer;
     }
-    .swipe-del:active { background: #b91c1c; }
 
     /* Inputs & Buttons */
     .num-input {
@@ -509,11 +606,11 @@
       font-size: 14px;
       font-weight: 600;
       text-align: right;
-      background: var(--bg);
+      background: var(--surface);
       color: var(--text);
     }
     .btn-sm {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 6px 10px;
@@ -522,8 +619,8 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-sm.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn-sm.danger { background: #fee2e2; color: var(--red); border-color: #fecaca; }
+    .btn-sm.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .btn-sm.danger { background: rgba(220,38,38,0.14); color: var(--red); border-color: rgba(220,38,38,0.28); }
     .btn-full {
       width: 100%;
       padding: 10px;
@@ -537,7 +634,7 @@
       margin-top: 8px;
     }
 
-    /* Quick Bar */
+    /* Quick Bar & Search Bar */
     .quick-bar {
       display: flex;
       gap: 8px;
@@ -545,37 +642,57 @@
       padding: 6px;
       border-radius: 16px;
       border: 1px solid var(--border);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .quick-bar input { flex: 1; border: none; outline: none; padding: 10px 12px; font-size: 14px; background: transparent; color: var(--text); }
-    .quick-bar button { background: var(--accent); color: #fff; border: none; padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .quick-bar input { flex: 1; border: none; outline: none; padding: 9px 12px; font-size: 14px; background: transparent; color: var(--text); }
+    .quick-bar button { background: var(--accent); color: var(--accent-text); border: none; padding: 9px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+    }
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 13.5px;
+    }
 
     /* Chips */
     .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
     .chip { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 6px 11px; border-radius: 99px; font-size: 12px; font-weight: 500; white-space: nowrap; cursor: pointer; display: flex; align-items: center; gap: 5px; }
-    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .chip.cc-active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .chip.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .chip.cc-active { background: #2563eb; color: #fff; border-color: #2563eb; }
 
     /* Transaction Icons */
     .tx-icon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
     .cat-makan { background: #fef3c7; } .cat-transport { background: #dbeafe; } .cat-runcit { background: #dcfce7; }
     .cat-bil { background: #ede9fe; } .cat-beli { background: #fce7f3; } .cat-sihat { background: #fee2e2; }
     .cat-hibur { background: #ffedd5; } .cat-lain { background: #f3f4f6; }
-    .del-btn { background: transparent; border: none; color: #d1d5db; font-size: 14px; width: 26px; height: 26px; cursor: pointer; }
+    body.dark .tx-icon { opacity: 0.9; }
+    .del-btn { background: transparent; border: none; color: var(--muted); font-size: 14px; width: 26px; height: 26px; cursor: pointer; }
     .del-btn:active { color: var(--red); }
     .chk-done { text-decoration: line-through; color: var(--muted); }
 
-    /* Redesigned Subtle Bottom Nav */
+    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(246, 247, 249, 0.92);
+      background: var(--nav-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid rgba(229, 231, 235, 0.9);
+      border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
@@ -596,7 +713,7 @@
       padding: 7px 10px;
       font-size: 11px;
       font-weight: 600;
-      color: #9ca3af;
+      color: var(--muted);
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -610,11 +727,108 @@
       stroke-linejoin: round;
     }
     .nav-btn.active {
-      background: #ffffff;
-      color: #111827;
-      border-color: rgba(0, 0, 0, 0.04);
-      box-shadow: 0 3px 10px rgba(17, 24, 39, 0.08);
+      background: var(--nav-active-bg);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
       font-weight: 700;
+    }
+
+    /* iOS Bottom Sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 500;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+    .sheet-panel {
+      width: 100%;
+      max-width: 480px;
+      background: var(--sheet-bg);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 10px 20px calc(22px + env(safe-area-inset-bottom));
+      transform: translateY(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      border-top: 1px solid var(--border);
+    }
+    .sheet-backdrop.open .sheet-panel { transform: translateY(0); }
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--border);
+      margin: 0 auto 14px;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+    .sheet-title { font-size: 17px; font-weight: 700; }
+    .sheet-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .sheet-close {
+      background: var(--surface);
+      border: none;
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sheet-field { margin-bottom: 12px; }
+    .sheet-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .sheet-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      outline: none;
+    }
+    .sheet-pills { display: flex; gap: 8px; margin-bottom: 14px; }
+    .sheet-pill {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .sheet-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .sheet-submit {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .hidden { display: none !important; }
@@ -630,7 +844,7 @@
       border-radius: 99px;
       font-size: 12px;
       font-weight: 600;
-      z-index: 200;
+      z-index: 600;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -657,6 +871,8 @@
   <div class="topbar">
     <div class="app-title">Awih Belanjee</div>
     <div class="top-actions">
+      <button class="icon-btn" id="btnPrivacy" onclick="togglePrivacy()" title="Sorok Baki">👁️</button>
+      <button class="icon-btn" id="btnTheme" onclick="toggleTheme()" title="Tukar Tema">🌙</button>
       <button class="icon-btn" onclick="kunciApp()" title="Kunci App">🔒</button>
       <button class="icon-btn" id="btnRefresh" onclick="muatData()" aria-label="Segar Semula">↻</button>
     </div>
@@ -677,9 +893,9 @@
       </div>
     </div>
 
-    <!-- 2. KARUSEL 3 KAD (HSBC, MAYBANK ISLAMIC, MAYBANK DEBIT) -->
+    <!-- 2. KARUSEL 3 KAD -->
     <div class="hero-carousel" id="ccCarousel" onscroll="updateDots('ccCarousel', 'ccdot')">
-      <!-- KAD 1: HSBC AMANAH MPOWER -->
+      <!-- KAD 1: HSBC -->
       <div class="cc-card cc-hsbc hero-slide">
         <div class="cc-inner">
           <div class="cc-top">
@@ -703,13 +919,13 @@
             </div>
             <div style="text-align:right;">
               <div class="cc-visa">VISA</div>
-              <div style="font-size:9px; font-weight:700; color:#1a1f71;">Platinum</div>
+              <div style="font-size:9px; font-weight:700; opacity:0.8;">Platinum</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- KAD 2: MAYBANK ISLAMIC IKHWAN GOLD -->
+      <!-- KAD 2: MAYBANK ISLAMIC -->
       <div class="cc-card cc-mb hero-slide">
         <div class="cc-inner">
           <div class="cc-top">
@@ -736,7 +952,7 @@
         </div>
       </div>
 
-      <!-- KAD 3: MAYBANK PLATINUM VISA DEBIT -->
+      <!-- KAD 3: MAYBANK DEBIT -->
       <div class="cc-card cc-debit hero-slide">
         <div class="cc-inner">
           <div class="cc-top">
@@ -770,16 +986,16 @@
 
     <!-- 3. BAR SUBTAB -->
     <div class="subtabs">
-      <button class="subtab active" id="tabBtn_ringkasan" onclick="tukarSubtab('ringkasan')">Ringkasan</button>
-      <button class="subtab" id="tabBtn_tolakan" onclick="tukarSubtab('tolakan')">Tolakan</button>
-      <button class="subtab" id="tabBtn_pinjam" onclick="tukarSubtab('pinjam')">Pinjam CC</button>
-      <button class="subtab" id="tabBtn_simpanan" onclick="tukarSubtab('simpanan')">Simpanan</button>
+      <button class="subtab active" id="tabBtn_0" onclick="tukarSubtab(0)">Ringkasan</button>
+      <button class="subtab" id="tabBtn_1" onclick="tukarSubtab(1)">Tolakan</button>
+      <button class="subtab" id="tabBtn_2" onclick="tukarSubtab(2)">Pinjam CC</button>
+      <button class="subtab" id="tabBtn_3" onclick="tukarSubtab(3)">Simpanan</button>
     </div>
 
-    <!-- KAWASAN BOLEH LERET (SWIPE) ANTARA SUBTAB -->
-    <div id="subtabSwipeArea">
-      <!-- SUBTAB 1: RINGKASAN -->
-      <div id="subRingkasan">
+    <!-- 4. SMOOTH SUBTAB CAROUSEL (SCROLL-SNAP) -->
+    <div class="subtab-carousel" id="subtabCarousel" onscroll="syncSubtabFromScroll()">
+      <!-- PANE 0: RINGKASAN -->
+      <div class="subtab-pane" id="subRingkasan">
         <div class="card">
           <div class="card-head">
             <div class="card-title">Penggunaan CC Semasa</div>
@@ -809,7 +1025,6 @@
           </div>
         </div>
 
-        <!-- BANNER AMARAN DUE CC (AUTO MUNCUL JIKA DUE <= 3 HARI & BELUM HABIS BAYAR) -->
         <div id="ccDueAlertBanner"></div>
 
         <div class="card">
@@ -833,8 +1048,8 @@
         </div>
       </div>
 
-      <!-- SUBTAB 2: TOLAKAN -->
-      <div id="subTolakan" class="hidden">
+      <!-- PANE 1: TOLAKAN -->
+      <div class="subtab-pane" id="subTolakan">
         <div class="card">
           <div class="card-head">
             <div class="card-title">Ringkasan Gaji & Komitmen</div>
@@ -850,7 +1065,6 @@
           <div class="row"><div class="row-left"><b>Balance / Month (Asas)</b></div><div class="row-amt pos" id="komBalance">RM 0.00</div></div>
         </div>
 
-        <!-- BONUS & TOLAKAN SEMENTARA (DIPINDAHKAN KE SINI) -->
         <div class="card">
           <div class="card-head">
             <div class="card-title">Bonus & Tolakan Sementara</div>
@@ -873,8 +1087,8 @@
         <button id="btnAddKom" class="btn-full hidden" onclick="tambahKomitmen()">+ Tambah Item Komitmen</button>
       </div>
 
-      <!-- SUBTAB 3: PINJAM CC -->
-      <div id="subPinjam" class="hidden">
+      <!-- PANE 2: PINJAM CC -->
+      <div class="subtab-pane" id="subPinjam">
         <div class="card">
           <div class="card-head">
             <div class="card-title">Orang Pinjam CC</div>
@@ -885,8 +1099,8 @@
         </div>
       </div>
 
-      <!-- SUBTAB 4: SIMPANAN -->
-      <div id="subSimpanan" class="hidden">
+      <!-- PANE 3: SIMPANAN -->
+      <div class="subtab-pane" id="subSimpanan">
         <div class="card">
           <div class="card-head">
             <div class="card-title">Total Simpanan & Pelaburan</div>
@@ -911,9 +1125,8 @@
 
   <!-- ================= TAB BELANJAWAN ================= -->
   <div id="viewBelanjawan" class="hidden">
-    <!-- Carousel Kad Hitam (Belanjawan + Graf Harian) -->
     <div class="hero-carousel" id="heroCarousel" onscroll="updateDots('heroCarousel', 'dot')">
-      <!-- SLIDE 1 -->
+      <!-- SLIDE 1: BELANJAWAN + BAR PECAHAN KATEGORI -->
       <div class="hero hero-slide">
         <div class="hero-top">
           <div class="hero-label">Belanjawan Bulanan</div>
@@ -928,6 +1141,9 @@
             <span id="budgetBaki">Baki RM 1,500.00</span>
           </div>
         </div>
+        <!-- BAR PECAHAN KATEGORI -->
+        <div class="cat-stack-bar" id="catStackBar"></div>
+        <div class="cat-legend" id="catLegend"></div>
       </div>
 
       <!-- SLIDE 2: GRAF BELANJA HARIAN -->
@@ -952,10 +1168,13 @@
       <button id="btnHantar" onclick="hantarUjian()">Tambah</button>
     </div>
 
-    <!-- Tapisan Kad / Kaedah -->
-    <div class="chips" id="ccChipsContainer"></div>
+    <!-- BAR CARIAN PANTAS -->
+    <div class="search-bar">
+      <span style="font-size:14px; opacity:0.6;">🔍</span>
+      <input type="text" id="searchTx" placeholder="Cari transaksi (cth: Kopi, Petronas)..." oninput="renderBelanjawan()">
+    </div>
 
-    <!-- Tapisan Kategori -->
+    <div class="chips" id="ccChipsContainer"></div>
     <div class="chips" id="chipsContainer"></div>
 
     <div class="card card-flush">
@@ -963,7 +1182,7 @@
     </div>
   </div>
 
-  <!-- BOTTOM NAV BAHARU (IKON SVG + KAPSUL PUTIH HALUS) -->
+  <!-- BOTTOM NAV -->
   <div class="bottom-nav">
     <button class="nav-btn active" id="navBulanan" onclick="tukarTabUtama('bulanan')">
       <svg viewBox="0 0 24 24">
@@ -986,6 +1205,21 @@
     </button>
   </div>
 
+  <!-- iOS BOTTOM SHEET MODAL -->
+  <div id="bottomSheet" class="sheet-backdrop" onclick="if(event.target===this) closeSheet()">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-title" id="sheetTitle">Tajuk</div>
+          <div class="sheet-sub" id="sheetSub"></div>
+        </div>
+        <button class="sheet-close" onclick="closeSheet()">✕</button>
+      </div>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbwfcCS1EgkI7Uumk6XTu14vhx2GR--zGaqSQzIuPD1WXS2W74SudfKu3-X4LNIGOEIf/exec";
 
@@ -995,10 +1229,37 @@
     let tapisanKaedah = "Semua";
     let bajetBulanan = parseFloat(localStorage.getItem('duit_bajet')) || 1500;
     let editMode = { kom: false, pin: false, sim: false, chk: false };
-    const subtabOrder = ['ringkasan', 'tolakan', 'pinjam', 'simpanan'];
-    let activeSubtab = 'ringkasan';
+    let privacyMode = localStorage.getItem('duit_privacy') === '1';
+    let darkMode = localStorage.getItem('duit_theme') === 'dark';
 
-    function fmt(n) { return "RM " + (parseFloat(n) || 0).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function applyTheme() {
+      document.body.classList.toggle('dark', darkMode);
+      document.getElementById('btnTheme').innerText = darkMode ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      darkMode = !darkMode;
+      localStorage.setItem('duit_theme', darkMode ? 'dark' : 'light');
+      applyTheme();
+    }
+    function applyPrivacyBtn() {
+      document.getElementById('btnPrivacy').innerText = privacyMode ? '🙈' : '👁️';
+    }
+    function togglePrivacy() {
+      privacyMode = !privacyMode;
+      localStorage.setItem('duit_privacy', privacyMode ? '1' : '0');
+      applyPrivacyBtn();
+      renderSemua();
+    }
+    applyTheme();
+    applyPrivacyBtn();
+
+    function fmt(n) {
+      if (privacyMode) return "RM ••••";
+      return "RM " + (parseFloat(n) || 0).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function fmtRaw(n) {
+      return "RM " + (parseFloat(n) || 0).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
     function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[m]); }
 
     function showToast(msg) {
@@ -1006,6 +1267,27 @@
       t.innerText = msg || "Disimpan ke Sheets ✓";
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    // ========== BOTTOM SHEET ENGINE ==========
+    let sheetSubmitCb = null;
+    function openSheet(title, sub, bodyHtml, onSubmit) {
+      document.getElementById('sheetTitle').innerText = title;
+      document.getElementById('sheetSub').innerText = sub || '';
+      document.getElementById('sheetBody').innerHTML = bodyHtml;
+      sheetSubmitCb = onSubmit;
+      document.getElementById('bottomSheet').classList.add('open');
+      setTimeout(() => {
+        var inp = document.querySelector('#sheetBody input');
+        if (inp) inp.focus();
+      }, 220);
+    }
+    function closeSheet() {
+      document.getElementById('bottomSheet').classList.remove('open');
+      sheetSubmitCb = null;
+    }
+    function submitSheet() {
+      if (sheetSubmitCb) sheetSubmitCb();
     }
 
     function getDDMM(dateObj) {
@@ -1024,49 +1306,76 @@
       }
     }
 
-    // ========== SIMPAN & BACA TARIKH CC DARI SHEETS ==========
+    // ========== SMOOTH SUBTAB CAROUSEL ==========
+    function tukarSubtab(idx) {
+      var el = document.getElementById('subtabCarousel');
+      if (el) el.scrollTo({ left: idx * (el.offsetWidth + 16), behavior: 'smooth' });
+      for (var i = 0; i < 4; i++) {
+        var btn = document.getElementById('tabBtn_' + i);
+        if (btn) btn.classList.toggle('active', i === idx);
+      }
+    }
+    function syncSubtabFromScroll() {
+      var el = document.getElementById('subtabCarousel');
+      if (!el || !el.offsetWidth) return;
+      var idx = Math.round(el.scrollLeft / (el.offsetWidth + 16));
+      for (var i = 0; i < 4; i++) {
+        var btn = document.getElementById('tabBtn_' + i);
+        if (btn) btn.classList.toggle('active', i === idx);
+      }
+    }
+
+    // ========== TARIKH CC & DEBIT (SHEETS) ==========
     function getCCDates() {
       let b = db.bulanan || {};
       let local = JSON.parse(localStorage.getItem('duit_cc_dates') || 'null') || {};
-      return Object.assign(
-        { hsbcStmt: "20hb", hsbcDue: "10hb", mbStmt: "15hb", mbDue: "5hb" },
-        local,
-        b.ccDates || {}
-      );
+      return Object.assign({ hsbcStmt: "20hb", hsbcDue: "10hb", mbStmt: "15hb", mbDue: "5hb" }, local, b.ccDates || {});
     }
 
     function ubahBakiDebit() {
       let b = db.bulanan || {};
       let cur = (b.debitBalance !== undefined && b.debitBalance !== null) ? b.debitBalance : 5.99;
-      let val = parseFloat(prompt("Laras baki semasa Kad Debit 5267 (RM):", cur));
-      if (isNaN(val)) return;
-      b.debitBalance = val;
-      postAPI('save_bulanan', { payload: b });
+      openSheet("Laras Baki Debit 5267", "Kemas kini baki semasa akaun gaji/debit", `
+        <div class="sheet-field">
+          <label class="sheet-label">Baki Semasa (RM)</label>
+          <input type="number" step="0.01" id="shDebit" class="sheet-input" value="${cur}">
+        </div>
+        <button class="sheet-submit" onclick="submitSheet()">Simpan Baki</button>
+      `, () => {
+        let val = parseFloat(document.getElementById('shDebit').value);
+        if (isNaN(val)) return;
+        b.debitBalance = val;
+        closeSheet();
+        postAPI('save_bulanan', { payload: b });
+      });
     }
 
     function ubahTarikhCC(kad) {
       let d = getCCDates();
-      if (kad === 'hsbc') {
-        var s = prompt("Tarikh Statement HSBC (cth: 20hb):", d.hsbcStmt);
-        if (s === null) return;
-        var due = prompt("Tarikh Due HSBC (cth: 10hb):", d.hsbcDue);
-        if (due === null) return;
-        d.hsbcStmt = s.trim() || d.hsbcStmt;
-        d.hsbcDue = due.trim() || d.hsbcDue;
-      } else {
-        var s = prompt("Tarikh Statement Maybank (cth: 15hb):", d.mbStmt);
-        if (s === null) return;
-        var due = prompt("Tarikh Due Maybank (cth: 5hb):", d.mbDue);
-        if (due === null) return;
-        d.mbStmt = s.trim() || d.mbStmt;
-        d.mbDue = due.trim() || d.mbDue;
-      }
-      localStorage.setItem('duit_cc_dates', JSON.stringify(d));
-      let b = db.bulanan || {};
-      b.ccDates = d;
-      renderKadKredit();
-      renderChecklist();
-      postAPI('save_bulanan', { payload: b });
+      let isH = kad === 'hsbc';
+      openSheet(isH ? "Tarikh Kad HSBC" : "Tarikh Kad Maybank", "Disimpan terus ke Google Sheets", `
+        <div class="sheet-field">
+          <label class="sheet-label">Tarikh Statement (cth: 20hb)</label>
+          <input type="text" id="shStmt" class="sheet-input" value="${esc(isH ? d.hsbcStmt : d.mbStmt)}">
+        </div>
+        <div class="sheet-field">
+          <label class="sheet-label">Tarikh Due (cth: 10hb)</label>
+          <input type="text" id="shDue" class="sheet-input" value="${esc(isH ? d.hsbcDue : d.mbDue)}">
+        </div>
+        <button class="sheet-submit" onclick="submitSheet()">Simpan Tarikh</button>
+      `, () => {
+        let s = document.getElementById('shStmt').value.trim();
+        let due = document.getElementById('shDue').value.trim();
+        if (isH) { d.hsbcStmt = s || d.hsbcStmt; d.hsbcDue = due || d.hsbcDue; }
+        else { d.mbStmt = s || d.mbStmt; d.mbDue = due || d.mbDue; }
+        localStorage.setItem('duit_cc_dates', JSON.stringify(d));
+        let b = db.bulanan || {};
+        b.ccDates = d;
+        closeSheet();
+        renderKadKredit();
+        renderChecklist();
+        postAPI('save_bulanan', { payload: b });
+      });
     }
 
     function renderKadKredit() {
@@ -1086,7 +1395,7 @@
       document.getElementById('mbDueBtn').innerText = "Due: " + d.mbDue;
     }
 
-    // ========== PIN & AUTH ==========
+    // ========== PIN & API ==========
     function sahkanPin() {
       var p = document.getElementById('pinInput').value.trim();
       if (!p) return;
@@ -1104,7 +1413,6 @@
       document.getElementById('pinScreen').classList.remove('hidden');
     }
 
-    // ========== API CALLS ==========
     async function muatData() {
       if (!appPin) { document.getElementById('pinScreen').classList.remove('hidden'); return; }
       document.getElementById('btnRefresh').classList.add('spin');
@@ -1148,7 +1456,6 @@
       }
     }
 
-    // ========== NAVIGASI & SWIPE SUBTAB ==========
     function tukarTabUtama(tab) {
       document.getElementById('viewBulanan').classList.toggle('hidden', tab !== 'bulanan');
       document.getElementById('viewBelanjawan').classList.toggle('hidden', tab !== 'belanjawan');
@@ -1157,38 +1464,6 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    function tukarSubtab(sub) {
-      activeSubtab = sub;
-      subtabOrder.forEach(s => {
-        document.getElementById('sub' + s.charAt(0).toUpperCase() + s.slice(1)).classList.toggle('hidden', s !== sub);
-        var btn = document.getElementById('tabBtn_' + s);
-        if (btn) btn.classList.toggle('active', s === sub);
-      });
-    }
-
-    // Leret kiri-kanan untuk tukar subtab
-    (function setupSubtabSwipe() {
-      var area = document.getElementById('subtabSwipeArea');
-      var sx = 0, sy = 0, skip = false;
-      area.addEventListener('touchstart', function(e) {
-        if (e.target.closest('.swipe-row, input, button')) { skip = true; return; }
-        skip = false;
-        sx = e.touches[0].clientX;
-        sy = e.touches[0].clientY;
-      }, { passive: true });
-      area.addEventListener('touchend', function(e) {
-        if (skip) return;
-        var dx = e.changedTouches[0].clientX - sx;
-        var dy = e.changedTouches[0].clientY - sy;
-        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          var i = subtabOrder.indexOf(activeSubtab);
-          if (dx < 0 && i < subtabOrder.length - 1) tukarSubtab(subtabOrder[i + 1]);
-          else if (dx > 0 && i > 0) tukarSubtab(subtabOrder[i - 1]);
-        }
-      }, { passive: true });
-    })();
-
-    // ========== RENDER SEMUA ==========
     function renderSemua() {
       renderBelanjawan();
       renderKadKredit();
@@ -1199,7 +1474,7 @@
       kiraBulanan();
     }
 
-    // ========== LOGIK BULANAN & AMARAN DUE CC ==========
+    // ========== BULANAN & DUE CC ==========
     function getBulanSemasaYYYYMM() {
       var d = new Date();
       var m = d.getMonth() + 1;
@@ -1340,7 +1615,7 @@
               </div>
               <div style="display:flex; gap:6px;">
                 <button class="btn-sm" onclick="editChecklist(${idx})">✎</button>
-                <button class="btn-sm" style="color:#dc2626;" onclick="buangChecklist(${idx})">🗑️</button>
+                <button class="btn-sm" style="color:var(--red);" onclick="buangChecklist(${idx})">🗑️</button>
               </div>
             </div>`;
         }
@@ -1362,7 +1637,6 @@
           </div>`;
       }).join('');
 
-      // Papar Banner Amaran Due CC
       alerts.sort((a, b) => a.d - b.d);
       document.getElementById('ccDueAlertBanner').innerHTML = alerts.map(al => `
         <div class="due-banner" onclick="bayarSeparaCC(${al.idx})">
@@ -1382,48 +1656,83 @@
       if (!item) return;
       let isHSBC = String(item.label || '').toLowerCase().indexOf('cc hsbc') > -1;
       let baki = Math.max(0, (parseFloat(item.amount) || 0) - (parseFloat(item.paid) || 0) - (isHSBC ? kiraPinjamHSBC() : 0));
-      let val = prompt(`Bayar ${item.label}\nBaki semasa: ${fmt(baki)}\n\nMasukkan jumlah bayaran (RM) (atau taip 0 untuk reset bayaran):`, baki.toFixed(2));
-      if (val === null) return;
-      let num = parseFloat(val);
-      if (isNaN(num) || num < 0) return;
-      if (num === 0) {
-        item.paid = 0;
-        item.done = false;
-      } else {
-        item.paid = Math.round(((parseFloat(item.paid) || 0) + num) * 100) / 100;
-        let bakiBaru = (parseFloat(item.amount) || 0) - item.paid - (isHSBC ? kiraPinjamHSBC() : 0);
-        item.done = bakiBaru <= 0;
-      }
-      postAPI('save_bulanan', { payload: b });
+
+      openSheet(item.label, "Baki semasa: " + fmtRaw(baki), `
+        <div class="sheet-field">
+          <label class="sheet-label">Jumlah Bayaran (RM)</label>
+          <input type="number" step="0.01" id="shPayAmt" class="sheet-input" value="${baki.toFixed(2)}">
+        </div>
+        <div class="sheet-pills">
+          <button class="sheet-pill" onclick="document.getElementById('shPayAmt').value='${baki.toFixed(2)}'">Bayar Penuh (${fmtRaw(baki)})</button>
+          <button class="sheet-pill" onclick="document.getElementById('shPayAmt').value='0'">Reset (RM 0)</button>
+        </div>
+        <button class="sheet-submit" onclick="submitSheet()">Sahkan Bayaran</button>
+      `, () => {
+        let num = parseFloat(document.getElementById('shPayAmt').value);
+        if (isNaN(num) || num < 0) return;
+        if (num === 0) { item.paid = 0; item.done = false; }
+        else {
+          item.paid = Math.round(((parseFloat(item.paid) || 0) + num) * 100) / 100;
+          let bakiBaru = (parseFloat(item.amount) || 0) - item.paid - (isHSBC ? kiraPinjamHSBC() : 0);
+          item.done = bakiBaru <= 0;
+        }
+        closeSheet();
+        renderChecklist();
+        postAPI('save_bulanan', { payload: b });
+      });
     }
 
     function tambahChecklist() {
-      let label = prompt("Nama bil (cth: Bayar TNB / Bayar CC Maybank):");
-      if (!label) return;
-      let amount = parseFloat(prompt("Jumlah bil (RM):"));
-      if (isNaN(amount) || amount < 0) return;
-      let b = db.bulanan || {};
-      b.checklist = b.checklist || [];
-      b.checklist.push({ label: label.trim(), amount: amount, paid: 0, done: false });
-      postAPI('save_bulanan', { payload: b });
+      openSheet("Tambah Bil Bulanan", "Item baharu dalam Senarai Bayar", `
+        <div class="sheet-field">
+          <label class="sheet-label">Nama Bil</label>
+          <input type="text" id="shChkLbl" class="sheet-input" placeholder="cth: Bayar TNB / Bayar CC Maybank">
+        </div>
+        <div class="sheet-field">
+          <label class="sheet-label">Jumlah (RM)</label>
+          <input type="number" step="0.01" id="shChkAmt" class="sheet-input" placeholder="0.00">
+        </div>
+        <button class="sheet-submit" onclick="submitSheet()">Tambah Bil</button>
+      `, () => {
+        let label = document.getElementById('shChkLbl').value.trim();
+        let amount = parseFloat(document.getElementById('shChkAmt').value);
+        if (!label || isNaN(amount) || amount < 0) return;
+        let b = db.bulanan || {};
+        b.checklist = b.checklist || [];
+        b.checklist.push({ label, amount, paid: 0, done: false });
+        closeSheet();
+        postAPI('save_bulanan', { payload: b });
+      });
     }
 
     function editChecklist(idx) {
       let b = db.bulanan || {};
       let item = b.checklist[idx];
       if (!item) return;
-      let label = prompt("Sunting nama bil:", item.label);
-      if (!label) return;
-      let amount = parseFloat(prompt("Sunting jumlah (RM):", item.amount));
-      if (isNaN(amount) || amount < 0) return;
-      item.label = label.trim();
-      item.amount = amount;
-      postAPI('save_bulanan', { payload: b });
+      openSheet("Sunting Bil", "Kemas kini nama atau jumlah bil", `
+        <div class="sheet-field">
+          <label class="sheet-label">Nama Bil</label>
+          <input type="text" id="shChkLbl" class="sheet-input" value="${esc(item.label)}">
+        </div>
+        <div class="sheet-field">
+          <label class="sheet-label">Jumlah (RM)</label>
+          <input type="number" step="0.01" id="shChkAmt" class="sheet-input" value="${item.amount}">
+        </div>
+        <button class="sheet-submit" onclick="submitSheet()">Simpan Perubahan</button>
+      `, () => {
+        let label = document.getElementById('shChkLbl').value.trim();
+        let amount = parseFloat(document.getElementById('shChkAmt').value);
+        if (!label || isNaN(amount) || amount < 0) return;
+        item.label = label;
+        item.amount = amount;
+        closeSheet();
+        postAPI('save_bulanan', { payload: b });
+      });
     }
 
     function buangChecklist(idx) {
       let b = db.bulanan || {};
-      if (!confirm(`Padam "${b.checklist[idx].label}" daripada Senarai Bayar Bulanan?`)) return;
+      if (!confirm(`Padam "${b.checklist[idx].label}"?`)) return;
       b.checklist.splice(idx, 1);
       postAPI('save_bulanan', { payload: b });
     }
@@ -1436,31 +1745,23 @@
       document.getElementById('inMB').value = Math.max(a.baseMB, b.outstandingMB ?? a.baseMB).toFixed(2);
       document.getElementById('inBonusGaji').value = (b.bonusGaji && b.bonusGaji.amount) ? b.bonusGaji.amount : 0;
 
-      let ebHtml = '';
-      (b.extraBonus || []).forEach((x, idx) => {
-        ebHtml += `
-          <div class="swipe-row">
-            <div class="swipe-content compact">
-              <div class="row-left">${esc(x.desc)}</div>
-              <div class="row-amt pos">+${fmt(x.amount)}</div>
-            </div>
-            <button class="swipe-del" onclick="buangExtra('bonus',${idx})"><span>🗑️</span><span>Padam</span></button>
-          </div>`;
-      });
-      document.getElementById('listExtraBonus').innerHTML = ebHtml;
+      document.getElementById('listExtraBonus').innerHTML = (b.extraBonus || []).map((x, idx) => `
+        <div class="swipe-row">
+          <div class="swipe-content compact">
+            <div class="row-left">${esc(x.desc)}</div>
+            <div class="row-amt pos">+${fmt(x.amount)}</div>
+          </div>
+          <button class="swipe-del" onclick="buangExtra('bonus',${idx})"><span>🗑️</span><span>Padam</span></button>
+        </div>`).join('');
 
-      let etHtml = '';
-      (b.extraTolak || []).forEach((x, idx) => {
-        etHtml += `
-          <div class="swipe-row">
-            <div class="swipe-content compact">
-              <div class="row-left">${esc(x.desc)}</div>
-              <div class="row-amt neg">-${fmt(x.amount)}</div>
-            </div>
-            <button class="swipe-del" onclick="buangExtra('tolak',${idx})"><span>🗑️</span><span>Padam</span></button>
-          </div>`;
-      });
-      document.getElementById('listExtraTolak').innerHTML = etHtml;
+      document.getElementById('listExtraTolak').innerHTML = (b.extraTolak || []).map((x, idx) => `
+        <div class="swipe-row">
+          <div class="swipe-content compact">
+            <div class="row-left">${esc(x.desc)}</div>
+            <div class="row-amt neg">-${fmt(x.amount)}</div>
+          </div>
+          <button class="swipe-del" onclick="buangExtra('tolak',${idx})"><span>🗑️</span><span>Padam</span></button>
+        </div>`).join('');
 
       renderChecklist();
 
@@ -1471,8 +1772,7 @@
             <div class="row-left">• ${esc(n)}</div>
           </div>
           <button class="swipe-del" onclick="buangNota(${i})"><span>🗑️</span><span>Padam</span></button>
-        </div>
-      `).join('') : '<div class="empty" style="padding:12px;">Tiada nota tambahan.</div>';
+        </div>`).join('') : '<div class="empty" style="padding:12px;">Tiada nota tambahan.</div>';
     }
 
     function kiraBulanan() {
@@ -1488,7 +1788,6 @@
       let b = db.bulanan || {};
       let sumExBonus = (b.extraBonus || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
       let sumExTolak = (b.extraTolak || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
-
       let sumPinjamMB = (db.pinjam || [])
         .filter(x => x.sudahBayar && String(x.kad || '').toUpperCase().indexOf('MB') > -1)
         .reduce((s, x) => s + (parseFloat(x.jumlah) || 0), 0);
@@ -1523,14 +1822,27 @@
     }
 
     function tambahExtra(jenis) {
-      let desc = prompt(jenis === 'bonus' ? "Keterangan wang extra (tanpa EPF):" : "Keterangan tolakan manual:");
-      if (!desc) return;
-      let amt = parseFloat(prompt("Jumlah (RM):"));
-      if (isNaN(amt) || amt <= 0) return;
-      let b = db.bulanan || {};
-      if (jenis === 'bonus') { b.extraBonus = b.extraBonus || []; b.extraBonus.push({ desc, amount: amt }); }
-      else { b.extraTolak = b.extraTolak || []; b.extraTolak.push({ desc, amount: amt }); }
-      postAPI('save_bulanan', { payload: b });
+      let isB = jenis === 'bonus';
+      openSheet(isB ? "Tambah Wang Extra" : "Tambah Tolakan Manual", isB ? "Tanpa potongan EPF" : "Ditolak daripada NEW Balance", `
+        <div class="sheet-field">
+          <label class="sheet-label">Keterangan</label>
+          <input type="text" id="shExDesc" class="sheet-input" placeholder="cth: Claim / Duit Raya">
+        </div>
+        <div class="sheet-field">
+          <label class="sheet-label">Jumlah (RM)</label>
+          <input type="number" step="0.01" id="shExAmt" class="sheet-input" placeholder="0.00">
+        </div>
+        <button class="sheet-submit" onclick="submitSheet()">Simpan</button>
+      `, () => {
+        let desc = document.getElementById('shExDesc').value.trim();
+        let amt = parseFloat(document.getElementById('shExAmt').value);
+        if (!desc || isNaN(amt) || amt <= 0) return;
+        let b = db.bulanan || {};
+        if (isB) { b.extraBonus = b.extraBonus || []; b.extraBonus.push({ desc, amount: amt }); }
+        else { b.extraTolak = b.extraTolak || []; b.extraTolak.push({ desc, amount: amt }); }
+        closeSheet();
+        postAPI('save_bulanan', { payload: b });
+      });
     }
 
     function buangExtra(jenis, idx) {
@@ -1543,21 +1855,40 @@
     function toggleChecklist(idx) {
       let b = db.bulanan || {};
       b.checklist[idx].done = !b.checklist[idx].done;
+      renderChecklist();
       postAPI('save_bulanan', { payload: b });
     }
 
     function tambahNota() {
-      let t = prompt("Masukkan nota tambahan:");
-      if (!t) return;
-      let b = db.bulanan || {};
-      b.nota = b.nota || [];
-      b.nota.push(t);
-      postAPI('save_bulanan', { payload: b });
+      openSheet("Nota Tambahan", "Peringatan ringkas bulanan", `
+        <div class="sheet-field">
+          <input type="text" id="shNota" class="sheet-input" placeholder="Taip nota anda...">
+        </div>
+        <button class="sheet-submit" onclick="submitSheet()">Simpan Nota</button>
+      `, () => {
+        let t = document.getElementById('shNota').value.trim();
+        if (!t) return;
+        let b = db.bulanan || {};
+        b.nota = b.nota || [];
+        b.nota.push(t);
+        closeSheet();
+        postAPI('save_bulanan', { payload: b });
+      });
     }
     function editNota(i) {
       let b = db.bulanan || {};
-      let t = prompt("Sunting nota:", b.nota[i]);
-      if (t !== null && t.trim() !== "") { b.nota[i] = t.trim(); postAPI('save_bulanan', { payload: b }); }
+      openSheet("Sunting Nota", "", `
+        <div class="sheet-field">
+          <input type="text" id="shNota" class="sheet-input" value="${esc(b.nota[i])}">
+        </div>
+        <button class="sheet-submit" onclick="submitSheet()">Simpan</button>
+      `, () => {
+        let t = document.getElementById('shNota').value.trim();
+        if (!t) return;
+        b.nota[i] = t;
+        closeSheet();
+        postAPI('save_bulanan', { payload: b });
+      });
     }
     function buangNota(i) {
       let b = db.bulanan || {};
@@ -1565,7 +1896,7 @@
       postAPI('save_bulanan', { payload: b });
     }
 
-    // ========== TOLAKAN / KOMITMEN ==========
+    // ========== KOMITMEN & PINJAM CC ==========
     function toggleEdit(which) {
       editMode[which] = !editMode[which];
       if (which === 'kom') {
@@ -1579,15 +1910,26 @@
       } else if (which === 'chk') {
         renderChecklist();
       } else if (which === 'sim') {
-        if (!editMode.sim) return;
-        let s = db.simpanan || {};
-        let wahed = parseFloat(prompt("Wahed Invest (RM):", s.wahed)); if (isNaN(wahed)) { editMode.sim = false; return; }
-        let th = parseFloat(prompt("Tabung Haji (RM):", s.th)); if (isNaN(th)) { editMode.sim = false; return; }
-        let asnb = parseFloat(prompt("ASNB (RM):", s.asnb)); if (isNaN(asnb)) { editMode.sim = false; return; }
-        let kwsp = parseFloat(prompt("KWSP (RM):", s.kwsp)); if (isNaN(kwsp)) { editMode.sim = false; return; }
-        let sahamUsd = parseFloat(prompt("Saham (USD):", s.sahamUsd)); if (isNaN(sahamUsd)) { editMode.sim = false; return; }
         editMode.sim = false;
-        postAPI('save_simpanan', { payload: { wahed, th, asnb, kwsp, sahamUsd } });
+        let s = db.simpanan || {};
+        openSheet("Kemas Kini Simpanan", "Semua nilai dalam RM kecuali Saham (USD)", `
+          <div class="sheet-field"><label class="sheet-label">Wahed Invest (RM)</label><input type="number" step="0.01" id="shW" class="sheet-input" value="${s.wahed||0}"></div>
+          <div class="sheet-field"><label class="sheet-label">Tabung Haji (RM)</label><input type="number" step="0.01" id="shTH" class="sheet-input" value="${s.th||0}"></div>
+          <div class="sheet-field"><label class="sheet-label">ASNB (RM)</label><input type="number" step="0.01" id="shA" class="sheet-input" value="${s.asnb||0}"></div>
+          <div class="sheet-field"><label class="sheet-label">KWSP (RM)</label><input type="number" step="0.01" id="shK" class="sheet-input" value="${s.kwsp||0}"></div>
+          <div class="sheet-field"><label class="sheet-label">Saham (USD)</label><input type="number" step="0.01" id="shU" class="sheet-input" value="${s.sahamUsd||0}"></div>
+          <button class="sheet-submit" onclick="submitSheet()">Simpan Simpanan</button>
+        `, () => {
+          let payload = {
+            wahed: parseFloat(document.getElementById('shW').value) || 0,
+            th: parseFloat(document.getElementById('shTH').value) || 0,
+            asnb: parseFloat(document.getElementById('shA').value) || 0,
+            kwsp: parseFloat(document.getElementById('shK').value) || 0,
+            sahamUsd: parseFloat(document.getElementById('shU').value) || 0
+          };
+          closeSheet();
+          postAPI('save_simpanan', { payload });
+        });
       }
     }
 
@@ -1631,13 +1973,18 @@
 
     function editKomitmen(idx) {
       let k = db.komitmen[idx];
-      let j = parseFloat(prompt("Jumlah baharu untuk " + k.item + " (RM):", k.jumlah));
-      if (isNaN(j)) return;
-      let t = prompt("Bulan tamat jika installment (YYYY-MM, biarkan kosong jika komitmen tetap):", k.tamat || "");
-      if (t === null) return;
-      db.komitmen[idx].jumlah = j;
-      db.komitmen[idx].tamat = t.trim();
-      postAPI('save_komitmen', { payload: db.komitmen });
+      openSheet("Sunting Komitmen", k.item, `
+        <div class="sheet-field"><label class="sheet-label">Jumlah Bulanan (RM)</label><input type="number" step="0.01" id="shKJ" class="sheet-input" value="${k.jumlah}"></div>
+        <div class="sheet-field"><label class="sheet-label">Bulan Tamat (YYYY-MM, kosong jika tetap)</label><input type="text" id="shKT" class="sheet-input" value="${esc(k.tamat||'')}" placeholder="cth: 2027-06"></div>
+        <button class="sheet-submit" onclick="submitSheet()">Simpan</button>
+      `, () => {
+        let j = parseFloat(document.getElementById('shKJ').value);
+        if (isNaN(j)) return;
+        db.komitmen[idx].jumlah = j;
+        db.komitmen[idx].tamat = document.getElementById('shKT').value.trim();
+        closeSheet();
+        postAPI('save_komitmen', { payload: db.komitmen });
+      });
     }
 
     function tambahKomitmen() {
@@ -1648,7 +1995,7 @@
       let jumlah = parseFloat(prompt("Jumlah bulanan (RM):"));
       if (isNaN(jumlah)) return;
       let kaedah = prompt("Kaedah (cth: CC MB, CC HSBC, Auto-deduct, Manual):", "Manual") || "Manual";
-      let tamat = prompt("Bulan tamat jika installment (YYYY-MM, cth: 2027-06). Biarkan kosong jika komitmen tetap:", "") || "";
+      let tamat = prompt("Bulan tamat jika installment (YYYY-MM, kosong jika tetap):", "") || "";
       db.komitmen.push({ kategori, item, jumlah, kaedah, tamat: tamat.trim() });
       postAPI('save_komitmen', { payload: db.komitmen });
     }
@@ -1664,7 +2011,6 @@
       postAPI('reset_bulanan', {});
     }
 
-    // ========== PINJAM CC ==========
     function renderPinjam() {
       let nowYM = getBulanSemasaYYYYMM();
       let html = '';
@@ -1704,18 +2050,36 @@
       postAPI('save_pinjam', { payload: db.pinjam });
     }
 
-    function tambahPinjam() {
-      let nama = prompt("Nama peminjam & item (cth: Takaful Anis):");
-      if (!nama) return;
-      let jumlah = parseFloat(prompt("Jumlah bulanan (RM):"));
-      if (isNaN(jumlah)) return;
-      let kad = prompt("Kad (MB atau HSBC):", "MB") || "MB";
-      let tamat = prompt("Bulan tamat (YYYY-MM, biarkan kosong jika tiada tarikh tamat):", "") || "";
-      db.pinjam.push({ nama: nama.trim(), jumlah, kad: kad.trim().toUpperCase(), tamat: tamat.trim(), sudahBayar: false });
-      postAPI('save_pinjam', { payload: db.pinjam });
+    let selectedPinKad = 'MB';
+    function pilihKadPin(k) {
+      selectedPinKad = k;
+      document.getElementById('pillMB').classList.toggle('active', k === 'MB');
+      document.getElementById('pillHSBC').classList.toggle('active', k === 'HSBC');
     }
 
-    // ========== SIMPANAN ==========
+    function tambahPinjam() {
+      selectedPinKad = 'MB';
+      openSheet("Tambah Peminjam CC", "Auto-link ke NEW Balance (MB) atau Bil HSBC", `
+        <div class="sheet-field"><label class="sheet-label">Nama & Item</label><input type="text" id="shPNama" class="sheet-input" placeholder="cth: Takaful Anis"></div>
+        <div class="sheet-field"><label class="sheet-label">Jumlah Bulanan (RM)</label><input type="number" step="0.01" id="shPJum" class="sheet-input" placeholder="0.00"></div>
+        <label class="sheet-label">Kad Digunakan</label>
+        <div class="sheet-pills">
+          <button type="button" id="pillMB" class="sheet-pill active" onclick="pilihKadPin('MB')">CC Maybank (MB)</button>
+          <button type="button" id="pillHSBC" class="sheet-pill" onclick="pilihKadPin('HSBC')">CC HSBC</button>
+        </div>
+        <div class="sheet-field"><label class="sheet-label">Bulan Tamat (YYYY-MM, kosong jika tiada)</label><input type="text" id="shPTam" class="sheet-input" placeholder="cth: 2027-12"></div>
+        <button class="sheet-submit" onclick="submitSheet()">Simpan Peminjam</button>
+      `, () => {
+        let nama = document.getElementById('shPNama').value.trim();
+        let jumlah = parseFloat(document.getElementById('shPJum').value);
+        let tamat = document.getElementById('shPTam').value.trim();
+        if (!nama || isNaN(jumlah)) return;
+        db.pinjam.push({ nama, jumlah, kad: selectedPinKad, tamat, sudahBayar: false });
+        closeSheet();
+        postAPI('save_pinjam', { payload: db.pinjam });
+      });
+    }
+
     function renderSimpanan() {
       let s = db.simpanan || {};
       let rate = parseFloat(s.rateUsd) || 4.45;
@@ -1727,33 +2091,41 @@
       document.getElementById('simASNB').innerText = fmt(s.asnb);
       document.getElementById('simKWSP').innerText = fmt(s.kwsp);
       document.getElementById('simSahamMYR').innerText = fmt(sahamMYR);
-      document.getElementById('simUsdSub').innerText = "US$ " + (parseFloat(s.sahamUsd)||0).toFixed(2) + " · Kadar live: RM " + rate.toFixed(2);
+      document.getElementById('simUsdSub').innerText = (privacyMode ? "US$ ••••" : "US$ " + (parseFloat(s.sahamUsd)||0).toFixed(2)) + " · Kadar live: RM " + rate.toFixed(2);
     }
 
-    // ========== BELANJAWAN ==========
+    // ========== BELANJAWAN PRO ==========
     function getIkon(kat) {
       var k = (kat || '').toLowerCase();
-      if (k.includes('makan')) return { emoji: '☕', cls: 'cat-makan' };
-      if (k.includes('pengangkutan')) return { emoji: '🚗', cls: 'cat-transport' };
-      if (k.includes('runcit')) return { emoji: '🛒', cls: 'cat-runcit' };
-      if (k.includes('bil') || k.includes('utiliti')) return { emoji: '💡', cls: 'cat-bil' };
-      if (k.includes('beli')) return { emoji: '🛍️', cls: 'cat-beli' };
-      if (k.includes('kesihatan')) return { emoji: '💊', cls: 'cat-sihat' };
-      if (k.includes('hiburan')) return { emoji: '🎬', cls: 'cat-hibur' };
-      return { emoji: '🧾', cls: 'cat-lain' };
+      if (k.includes('makan')) return { emoji: '☕', cls: 'cat-makan', color: '#f59e0b' };
+      if (k.includes('pengangkutan')) return { emoji: '🚗', cls: 'cat-transport', color: '#3b82f6' };
+      if (k.includes('runcit')) return { emoji: '🛒', cls: 'cat-runcit', color: '#22c55e' };
+      if (k.includes('bil') || k.includes('utiliti')) return { emoji: '💡', cls: 'cat-bil', color: '#a855f7' };
+      if (k.includes('beli')) return { emoji: '🛍️', cls: 'cat-beli', color: '#ec4899' };
+      if (k.includes('kesihatan')) return { emoji: '💊', cls: 'cat-sihat', color: '#ef4444' };
+      if (k.includes('hiburan')) return { emoji: '🎬', cls: 'cat-hibur', color: '#f97316' };
+      return { emoji: '🧾', cls: 'cat-lain', color: '#9ca3af' };
     }
 
     function ubahBajet() {
       let b = db.bulanan || {};
       let cur = parseFloat(b.bajetBulanan) || bajetBulanan;
-      var val = parseFloat(prompt("Bajet belanjawan bulanan (RM):", cur));
-      if (!isNaN(val) && val > 0) {
+      openSheet("Bajet Belanjawan Bulanan", "Disimpan terus ke Google Sheets", `
+        <div class="sheet-field">
+          <label class="sheet-label">Had Bajet (RM)</label>
+          <input type="number" step="10" id="shBajet" class="sheet-input" value="${cur}">
+        </div>
+        <button class="sheet-submit" onclick="submitSheet()">Simpan Bajet</button>
+      `, () => {
+        let val = parseFloat(document.getElementById('shBajet').value);
+        if (isNaN(val) || val <= 0) return;
         bajetBulanan = val;
         localStorage.setItem('duit_bajet', val);
         b.bajetBulanan = val;
+        closeSheet();
         renderBelanjawan();
         postAPI('save_bulanan', { payload: b });
-      }
+      });
     }
 
     function renderGrafHarian(senaraiPenuh) {
@@ -1772,12 +2144,12 @@
 
       var maxVal = Math.max.apply(null, days.map(x => x.total).concat([1]));
       var sum7 = days.reduce((s, x) => s + x.total, 0);
-      document.getElementById('grafPurata').innerText = "Purata: RM " + (sum7 / 7).toFixed(0) + " / hari";
+      document.getElementById('grafPurata').innerText = privacyMode ? "Purata: RM •••" : "Purata: RM " + (sum7 / 7).toFixed(0) + " / hari";
       document.getElementById('grafSub').innerText = "Trend 7 Hari (" + days[0].label + " – " + days[6].label + ")";
 
       document.getElementById('dailyBarChart').innerHTML = days.map(d => {
         var hPct = d.total > 0 ? Math.max(8, Math.round((d.total / maxVal) * 100)) : 4;
-        var valTxt = d.total > 0 ? "RM" + Math.round(d.total) : "0";
+        var valTxt = privacyMode ? "•" : (d.total > 0 ? "RM" + Math.round(d.total) : "0");
         return `
           <div class="bar-col">
             <div class="bar-val">${valTxt}</div>
@@ -1789,21 +2161,16 @@
 
     function renderBelanjawan() {
       let b = db.bulanan || {};
-      if (b.bajetBulanan && parseFloat(b.bajetBulanan) > 0) {
-        bajetBulanan = parseFloat(b.bajetBulanan);
-      }
+      if (b.bajetBulanan && parseFloat(b.bajetBulanan) > 0) bajetBulanan = parseFloat(b.bajetBulanan);
 
       var senaraiPenuh = db.senarai || [];
       var totalNum = parseFloat(db.total) || 0;
-
       var hariIniPrefix = getDDMM(new Date());
-      var totalHariIni = senaraiPenuh.reduce((sum, item) => {
-        return String(item.tarikh || '').startsWith(hariIniPrefix) ? sum + (parseFloat(item.jumlah) || 0) : sum;
-      }, 0);
+      var totalHariIni = senaraiPenuh.reduce((sum, item) => String(item.tarikh || '').startsWith(hariIniPrefix) ? sum + (parseFloat(item.jumlah) || 0) : sum, 0);
 
       document.getElementById('totalBelanjawan').innerText = fmt(totalNum);
       document.getElementById('totalHariIni').innerText = "Hari Ini (" + hariIniPrefix + "): " + fmt(totalHariIni);
-      document.getElementById('btnBajet').innerText = 'Bajet: RM ' + bajetBulanan.toLocaleString('en-MY');
+      document.getElementById('btnBajet').innerText = privacyMode ? 'Bajet: RM ••••' : 'Bajet: RM ' + bajetBulanan.toLocaleString('en-MY');
 
       var pct = Math.min((totalNum / bajetBulanan) * 100, 100);
       var realPct = Math.round((totalNum / bajetBulanan) * 100);
@@ -1813,6 +2180,24 @@
       document.getElementById('budgetPct').innerText = realPct + '% digunakan';
       var baki = bajetBulanan - totalNum;
       document.getElementById('budgetBaki').innerText = baki >= 0 ? 'Baki ' + fmt(baki) : 'Lebih ' + fmt(Math.abs(baki));
+
+      // Bar Pecahan Kategori
+      var allKatMap = {};
+      senaraiPenuh.forEach(item => { var k = item.kategori || 'Lain-lain'; allKatMap[k] = (allKatMap[k] || 0) + (parseFloat(item.jumlah) || 0); });
+      var sortedKat = Object.keys(allKatMap).sort((a, b) => allKatMap[b] - allKatMap[a]);
+      if (totalNum > 0 && sortedKat.length) {
+        document.getElementById('catStackBar').innerHTML = sortedKat.map(k => {
+          var w = (allKatMap[k] / totalNum) * 100;
+          return `<div class="cat-stack-seg" style="width:${w}%; background:${getIkon(k).color};"></div>`;
+        }).join('');
+        document.getElementById('catLegend').innerHTML = sortedKat.slice(0, 4).map(k => {
+          var p = Math.round((allKatMap[k] / totalNum) * 100);
+          return `<div class="cat-leg-item"><span class="cat-leg-dot" style="background:${getIkon(k).color};"></span><span>${esc(k)} ${p}%</span></div>`;
+        }).join('');
+      } else {
+        document.getElementById('catStackBar').innerHTML = '';
+        document.getElementById('catLegend').innerHTML = '';
+      }
 
       renderGrafHarian(senaraiPenuh);
 
@@ -1825,7 +2210,8 @@
       var ccHtml = `<div class="chip ${tapisanKaedah === 'Semua' ? 'cc-active' : ''}" onclick="tapisanKaedah='Semua';renderBelanjawan()">💳 Semua</div>`;
       ['CC HSBC', 'CC Maybank', 'Cash/Debit'].forEach(m => {
         var ikon = m === 'Cash/Debit' ? '💵' : '💳';
-        ccHtml += `<div class="chip ${tapisanKaedah === m ? 'cc-active' : ''}" onclick="tapisanKaedah='${m}';renderBelanjawan()">${ikon} ${m} RM${ccMap[m].toFixed(0)}</div>`;
+        var valStr = privacyMode ? '••' : 'RM' + ccMap[m].toFixed(0);
+        ccHtml += `<div class="chip ${tapisanKaedah === m ? 'cc-active' : ''}" onclick="tapisanKaedah='${m}';renderBelanjawan()">${ikon} ${m} ${valStr}</div>`;
       });
       document.getElementById('ccChipsContainer').innerHTML = ccHtml;
 
@@ -1836,11 +2222,21 @@
       var chipsHtml = `<div class="chip ${tapisanKategori === 'Semua' ? 'active' : ''}" onclick="tapisanKategori='Semua';renderBelanjawan()">Semua</div>`;
       Object.keys(katMap).sort((a,b) => katMap[b] - katMap[a]).forEach(kat => {
         var ik = getIkon(kat);
-        chipsHtml += `<div class="chip ${tapisanKategori === kat ? 'active' : ''}" onclick="tapisanKategori='${esc(kat)}';renderBelanjawan()">${ik.emoji} ${esc(kat)} RM${katMap[kat].toFixed(0)}</div>`;
+        var valStr = privacyMode ? '••' : 'RM' + katMap[kat].toFixed(0);
+        chipsHtml += `<div class="chip ${tapisanKategori === kat ? 'active' : ''}" onclick="tapisanKategori='${esc(kat)}';renderBelanjawan()">${ik.emoji} ${esc(kat)} ${valStr}</div>`;
       });
       document.getElementById('chipsContainer').innerHTML = chipsHtml;
 
+      var q = (document.getElementById('searchTx') ? document.getElementById('searchTx').value : '').trim().toLowerCase();
       var ditapis = tapisanKategori === 'Semua' ? selepasCC : selepasCC.filter(i => (i.kategori || 'Lain-lain') === tapisanKategori);
+      if (q) {
+        ditapis = ditapis.filter(i =>
+          String(i.keterangan || '').toLowerCase().includes(q) ||
+          String(i.kategori || '').toLowerCase().includes(q) ||
+          String(i.kaedah || '').toLowerCase().includes(q)
+        );
+      }
+
       document.getElementById('senaraiBelanjawan').innerHTML = ditapis.length ? ditapis.map(item => {
         var ik = getIkon(item.kategori);
         return `
@@ -1851,7 +2247,7 @@
                 <div class="row-title">${esc(item.keterangan)}</div>
                 <div class="row-sub">${esc(item.kategori)} · ${esc(item.kaedah || 'Cash/Debit')} · ${esc(item.tarikh)}</div>
               </div>
-              <div class="row-amt">-RM ${item.jumlah}</div>
+              <div class="row-amt">-${privacyMode ? 'RM ••••' : 'RM ' + item.jumlah}</div>
             </div>
             <button class="swipe-del" onclick="padamRekod(${item.row})">
               <span>🗑️</span><span>Padam</span>
