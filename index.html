@@ -445,11 +445,13 @@
     .subtab-carousel {
       display: flex;
       overflow-x: auto;
+      overflow-y: hidden;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
       gap: 16px;
       align-items: flex-start;
+      transition: height 0.25s ease;
     }
     .subtab-carousel::-webkit-scrollbar { display: none; }
     .subtab-pane {
@@ -1307,23 +1309,43 @@
     }
 
     // ========== SMOOTH SUBTAB CAROUSEL ==========
+    let currentSubtabIdx = 0;
+
+    function larasTinggiSubtab(idx) {
+      var el = document.getElementById('subtabCarousel');
+      if (!el) return;
+      var panes = el.querySelectorAll('.subtab-pane');
+      var active = panes[idx !== undefined ? idx : currentSubtabIdx];
+      if (active) {
+        el.style.height = (active.scrollHeight + 12) + 'px';
+      }
+    }
+
     function tukarSubtab(idx) {
+      currentSubtabIdx = idx;
       var el = document.getElementById('subtabCarousel');
       if (el) el.scrollTo({ left: idx * (el.offsetWidth + 16), behavior: 'smooth' });
       for (var i = 0; i < 4; i++) {
         var btn = document.getElementById('tabBtn_' + i);
         if (btn) btn.classList.toggle('active', i === idx);
       }
+      larasTinggiSubtab(idx);
     }
+
     function syncSubtabFromScroll() {
       var el = document.getElementById('subtabCarousel');
       if (!el || !el.offsetWidth) return;
       var idx = Math.round(el.scrollLeft / (el.offsetWidth + 16));
-      for (var i = 0; i < 4; i++) {
-        var btn = document.getElementById('tabBtn_' + i);
-        if (btn) btn.classList.toggle('active', i === idx);
+      if (idx !== currentSubtabIdx) {
+        currentSubtabIdx = idx;
+        for (var i = 0; i < 4; i++) {
+          var btn = document.getElementById('tabBtn_' + i);
+          if (btn) btn.classList.toggle('active', i === idx);
+        }
+        larasTinggiSubtab(idx);
       }
     }
+
 
     // ========== TARIKH CC & DEBIT (SHEETS) ==========
     function getCCDates() {
@@ -1485,7 +1507,9 @@
       renderPinjam();
       renderSimpanan();
       kiraBulanan();
+      setTimeout(() => larasTinggiSubtab(), 50);
     }
+
 
     // ========== BULANAN & DUE CC ==========
     function getBulanSemasaYYYYMM() {
