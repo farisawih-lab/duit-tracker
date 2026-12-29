@@ -1312,6 +1312,7 @@
 
     // ========== SMOOTH SUBTAB CAROUSEL ==========
     let currentSubtabIdx = 0;
+    let subtabScrollTimer = null;
 
     function larasTinggiSubtab(idx) {
       var el = document.getElementById('subtabCarousel');
@@ -1326,7 +1327,7 @@
     function tukarSubtab(idx) {
       currentSubtabIdx = idx;
       var el = document.getElementById('subtabCarousel');
-      if (el) el.scrollTo({ left: idx * (el.offsetWidth + 16), behavior: 'smooth' });
+      if (el) el.scrollTo({ left: idx * el.offsetWidth, behavior: 'smooth' });
       for (var i = 0; i < 4; i++) {
         var btn = document.getElementById('tabBtn_' + i);
         if (btn) btn.classList.toggle('active', i === idx);
@@ -1337,16 +1338,18 @@
     function syncSubtabFromScroll() {
       var el = document.getElementById('subtabCarousel');
       if (!el || !el.offsetWidth) return;
-      var idx = Math.round(el.scrollLeft / (el.offsetWidth + 16));
+      var idx = Math.round(el.scrollLeft / el.offsetWidth);
       if (idx !== currentSubtabIdx) {
         currentSubtabIdx = idx;
         for (var i = 0; i < 4; i++) {
           var btn = document.getElementById('tabBtn_' + i);
           if (btn) btn.classList.toggle('active', i === idx);
         }
-        larasTinggiSubtab(idx);
       }
+      clearTimeout(subtabScrollTimer);
+      subtabScrollTimer = setTimeout(() => larasTinggiSubtab(currentSubtabIdx), 120);
     }
+
 
 
     // ========== TARIKH CC & DEBIT (SHEETS) ==========
