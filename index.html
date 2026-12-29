@@ -1417,24 +1417,37 @@
       if (!appPin) { document.getElementById('pinScreen').classList.remove('hidden'); return; }
       document.getElementById('btnRefresh').classList.add('spin');
       try {
-        const res = await fetch(API_URL + "?pin=" + encodeURIComponent(appPin));
-        const data = await res.json();
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ pin: appPin, action: 'get_data' })
+        });
+        const out = await res.json();
         document.getElementById('btnRefresh').classList.remove('spin');
-        if (data.status === "unauthorized") {
+        if (out.status === "locked") {
+          document.getElementById('pinErr').innerText = out.mesej || "App dikunci sementara (15 minit).";
+          document.getElementById('pinScreen').classList.remove('hidden');
+          return;
+        }
+        if (out.status === "unauthorized") {
           localStorage.removeItem('duit_pin');
           appPin = "";
-          document.getElementById('pinErr').innerText = "PIN salah. Sila cuba lagi.";
+          document.getElementById('pinErr').innerText = out.mesej || "PIN salah. Sila cuba lagi.";
           document.getElementById('pinScreen').classList.remove('hidden');
           return;
         }
         document.getElementById('pinScreen').classList.add('hidden');
-        db = data;
-        renderSemua();
+        if (out.data) {
+          db = out.data;
+          renderSemua();
+        }
       } catch (e) {
         document.getElementById('btnRefresh').classList.remove('spin');
         document.getElementById('pinErr').innerText = "Ralat sambungan. Cuba lagi.";
       }
     }
+
+
 
     async function postAPI(action, extra) {
       document.getElementById('btnRefresh').classList.add('spin');
