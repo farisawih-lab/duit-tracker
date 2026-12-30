@@ -720,6 +720,7 @@
       color: var(--muted);
       cursor: pointer;
       transition: all 0.2s ease;
+      touch-action: manipulation;
     }
     .nav-btn svg {
       width: 21px;
@@ -1509,7 +1510,10 @@
       document.getElementById('viewBelanjawan').classList.toggle('hidden', tab !== 'belanjawan');
       document.getElementById('navBulanan').classList.toggle('active', tab === 'bulanan');
       document.getElementById('navBelanjawan').classList.toggle('active', tab === 'belanjawan');
-      window.scrollTo({ top: 0, behavior: isDoubleTap ? 'smooth' : 'instant' });
+      if (window.scrollY > 0) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
 
       if (isDoubleTap) {
         lastTabTapTime = 0; // Prevent triple-tap from firing twice
