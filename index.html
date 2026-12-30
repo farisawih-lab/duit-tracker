@@ -855,9 +855,116 @@
       transition: opacity 0.25s ease;
     }
     .save-toast.show { opacity: 1; }
+
+    /* ========== DYNAMIC ISLAND SYNC PILL ========== */
+    .sync-pill {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 12px) + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px) scale(0.92);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(24, 24, 27, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      color: #f4f4f5;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .sync-pill.show {
+      transform: translateX(-50%) translateY(0) scale(1);
+      opacity: 1;
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #30d158;
+      box-shadow: 0 0 8px rgba(48, 209, 88, 0.8);
+      animation: syncPulse 1.4s ease-in-out infinite;
+    }
+    .sync-spinner {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      border-top-color: #ffffff;
+      animation: syncSpin 0.8s linear infinite;
+    }
+    .sync-pill.done .sync-spinner { display: none; }
+    .sync-pill.done .sync-dot { animation: none; }
+
+    @keyframes syncSpin { to { transform: rotate(360deg); } }
+    @keyframes syncPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* ========== SHIMMER SKELETON ========== */
+    .skel-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 4px 0 90px;
+    }
+    .skel-card {
+      background: var(--card, #1c1c1e);
+      border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .skel-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .skel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      background: rgba(128, 128, 138, 0.22);
+    }
+    .skel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(
+        105deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.18) 50%,
+        transparent 80%
+      );
+      animation: skelShimmer 1.35s ease-in-out infinite;
+    }
+    @keyframes skelShimmer {
+      100% { transform: translateX(100%); }
+    }
+
   </style>
 </head>
 <body>
+
+  <div id="syncPill" class="sync-pill">
+    <span class="sync-dot"></span>
+    <span id="syncPillText">Menyegar data...</span>
+    <span class="sync-spinner"></span>
+  </div>
+
 
   <div id="saveToast" class="save-toast">Disimpan ke Sheets ✓</div>
 
@@ -880,6 +987,56 @@
       <button class="icon-btn" id="btnTheme" onclick="toggleTheme()" title="Tukar Tema">🌙</button>
       <button class="icon-btn" onclick="kunciApp()" title="Kunci App">🔒</button>
       <button class="icon-btn" id="btnRefresh" onclick="muatData()" aria-label="Segar Semula">↻</button>
+    </div>
+  </div>
+
+  <div id="skeletonView" class="skel-wrap hidden">
+    <!-- Hero Card -->
+    <div class="skel-card">
+      <div class="skel-row">
+        <div class="skel" style="width:44%; height:13px;"></div>
+        <div class="skel" style="width:28%; height:22px; border-radius:999px;"></div>
+      </div>
+      <div class="skel" style="width:58%; height:36px; border-radius:12px;"></div>
+      <div class="skel-row" style="margin-top:4px;">
+        <div class="skel" style="width:36%; height:12px;"></div>
+        <div class="skel" style="width:32%; height:12px;"></div>
+      </div>
+    </div>
+
+    <!-- Kad Kredit -->
+    <div class="skel-card" style="min-height:155px; justify-content:space-between;">
+      <div class="skel-row">
+        <div class="skel" style="width:42%; height:16px;"></div>
+        <div class="skel" style="width:24%; height:14px;"></div>
+      </div>
+      <div class="skel" style="width:50%; height:28px;"></div>
+      <div class="skel-row">
+        <div class="skel" style="width:26%; height:22px; border-radius:999px;"></div>
+        <div class="skel" style="width:26%; height:22px; border-radius:999px;"></div>
+      </div>
+    </div>
+
+    <!-- Senarai -->
+    <div class="skel-card">
+      <div class="skel-row">
+        <div class="skel" style="width:45%; height:16px;"></div>
+        <div class="skel" style="width:18%; height:26px; border-radius:10px;"></div>
+      </div>
+      <div class="skel-row" style="margin-top:6px;">
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="skel" style="width:72%; height:14px;"></div>
+          <div class="skel" style="width:48%; height:11px;"></div>
+        </div>
+        <div class="skel" style="width:92px; height:32px;"></div>
+      </div>
+      <div class="skel-row" style="margin-top:4px;">
+        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div class="skel" style="width:64%; height:14px;"></div>
+          <div class="skel" style="width:44%; height:11px;"></div>
+        </div>
+        <div class="skel" style="width:92px; height:32px;"></div>
+      </div>
     </div>
   </div>
 
@@ -1441,9 +1598,66 @@
       document.getElementById('pinScreen').classList.remove('hidden');
     }
 
+    let syncPillTimer = null;
+
+    function setSyncPill(mode, teks) {
+      const pill = document.getElementById('syncPill');
+      const txt = document.getElementById('syncPillText');
+      if (!pill || !txt) return;
+      clearTimeout(syncPillTimer);
+      if (mode === 'hide') {
+        pill.classList.remove('show', 'done');
+        return;
+      }
+      txt.innerText = teks;
+      pill.classList.toggle('done', mode === 'done');
+      pill.classList.add('show');
+      if (mode === 'done') {
+        syncPillTimer = setTimeout(() => pill.classList.remove('show', 'done'), 1500);
+      }
+    }
+
+    function toggleSkeleton(show) {
+      const skel = document.getElementById('skeletonView');
+      const vBul = document.getElementById('viewBulanan');
+      const vBel = document.getElementById('viewBelanjawan');
+      if (!skel) return;
+      if (show) {
+        skel.classList.remove('hidden');
+        if (vBul) vBul.classList.add('hidden');
+        if (vBel) vBel.classList.add('hidden');
+      } else {
+        const isBelanja = document.getElementById('navBelanjawan')?.classList.contains('active');
+        skel.classList.add('hidden');
+        if (vBul) vBul.classList.toggle('hidden', isBelanja);
+        if (vBel) vBel.classList.toggle('hidden', !isBelanja);
+      }
+    }
+
     async function muatData() {
       if (!appPin) { document.getElementById('pinScreen').classList.remove('hidden'); return; }
+
+      // Instant Load: papar cache terakhir dulu jika ada, jika tiada papar Shimmer Skeleton
+      const hasData = db && (db.senarai || db.komitmen);
+      if (!hasData) {
+        try {
+          const cached = localStorage.getItem('awih_cache_db');
+          if (cached) {
+            db = JSON.parse(cached);
+            document.getElementById('pinScreen').classList.add('hidden');
+            renderSemua();
+          } else {
+            document.getElementById('pinScreen').classList.add('hidden');
+            toggleSkeleton(true);
+          }
+        } catch (e) {
+          toggleSkeleton(true);
+        }
+      }
+
       document.getElementById('btnRefresh').classList.add('spin');
+      setSyncPill('loading', 'Menyegar data...');
+
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
@@ -1452,28 +1666,41 @@
         });
         const out = await res.json();
         document.getElementById('btnRefresh').classList.remove('spin');
+
         if (out.status === "locked") {
+          toggleSkeleton(false);
+          setSyncPill('hide');
           document.getElementById('pinErr').innerText = out.mesej || "App dikunci sementara (15 minit).";
           document.getElementById('pinScreen').classList.remove('hidden');
           return;
         }
         if (out.status === "unauthorized") {
+          toggleSkeleton(false);
+          setSyncPill('hide');
           localStorage.removeItem('duit_pin');
+          localStorage.removeItem('awih_cache_db');
           appPin = "";
           document.getElementById('pinErr').innerText = out.mesej || "PIN salah. Sila cuba lagi.";
           document.getElementById('pinScreen').classList.remove('hidden');
           return;
         }
+
         document.getElementById('pinScreen').classList.add('hidden');
+        toggleSkeleton(false);
         if (out.data) {
           db = out.data;
+          try { localStorage.setItem('awih_cache_db', JSON.stringify(out.data)); } catch (e) {}
           renderSemua();
         }
+        setSyncPill('done', 'Dikemas kini');
       } catch (e) {
         document.getElementById('btnRefresh').classList.remove('spin');
+        toggleSkeleton(false);
+        setSyncPill('hide');
         document.getElementById('pinErr').innerText = "Ralat sambungan. Cuba lagi.";
       }
     }
+
 
 
 
@@ -1518,7 +1745,7 @@
       if (isDoubleTap) {
         lastTabTapTime = 0; // Prevent triple-tap from firing twice
         muatData();
-        showToast("Menyegar data...");
+        //showToast("Menyegar data...");
       }
     }
 
