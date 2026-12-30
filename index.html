@@ -1496,13 +1496,28 @@
       }
     }
 
+    let lastTabTapped = 'bulanan';
+    let lastTabTapTime = 0;
+
     function tukarTabUtama(tab) {
+      const now = Date.now();
+      const isDoubleTap = (tab === lastTabTapped) && (now - lastTabTapTime < 400);
+      lastTabTapped = tab;
+      lastTabTapTime = now;
+
       document.getElementById('viewBulanan').classList.toggle('hidden', tab !== 'bulanan');
       document.getElementById('viewBelanjawan').classList.toggle('hidden', tab !== 'belanjawan');
       document.getElementById('navBulanan').classList.toggle('active', tab === 'bulanan');
       document.getElementById('navBelanjawan').classList.toggle('active', tab === 'belanjawan');
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: 0, behavior: isDoubleTap ? 'smooth' : 'instant' });
+
+      if (isDoubleTap) {
+        lastTabTapTime = 0; // Prevent triple-tap from firing twice
+        muatData();
+        showToast("Menyegar data...");
+      }
     }
+
 
     function renderSemua() {
       renderBelanjawan();
