@@ -956,22 +956,32 @@
     }
 
     .gaji-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       width: 100%;
-      margin-top: 12px;
-      padding: 10px 14px;
+      margin-top: 16px;
+      padding: 11px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(48, 209, 88, 0.35);
-      background: rgba(48, 209, 88, 0.14);
-      color: #30d158;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f5f5f7;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
+      letter-spacing: 0.1px;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .gaji-btn .gaji-arrow {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 15px;
+      font-weight: 500;
     }
     .gaji-btn:active {
-      transform: scale(0.98);
-      background: rgba(48, 209, 88, 0.24);
+      transform: scale(0.985);
+      background: rgba(255, 255, 255, 0.1);
     }
+
 
     
   </style>
@@ -1068,12 +1078,17 @@
         <div class="hero-pill" id="badgeKitaran">Kitaran: -</div>
       </div>
       <div class="hero-amount" id="heroNewBal">RM 0.00</div>
-      <div class="hero-sub">
+      <!-- Baris Asas & Extra CC (biarkan sebaris penuh & lapang) -->
+      <div class="hero-sub"> <!-- atau nama class div sedia ada anda -->
         <span id="heroBaseBal">Asas: RM 0.00</span>
         <span id="heroExtraCC">Extra CC: -RM 0.00</span>
-        <button id="btnGajiDepan" class="gaji-btn" onclick="bukaSheetGaji()">
-          💰 Gaji Bulan Depan
-        </button>
+      </div>
+
+      <!-- 👇 LETAK DI LUAR DIV DI ATAS -->
+      <button id="btnGajiDepan" class="gaji-btn" onclick="bukaSheetGaji()">
+        <span>Rekod Gaji Bulan Depan</span>
+        <span class="gaji-arrow">→</span>
+      </button>
       </div>
     </div>
 
@@ -2621,7 +2636,7 @@
       const btn = document.getElementById('btnGajiDepan');
       if (!btn || !db) return;
       const kitaran = db.kitaran || "";
-      btn.innerText = `💰 Gaji ${namaBulanDepan(kitaran)}`;
+      btn.innerHTML = `<span>Rekod Gaji ${namaBulanDepan(kitaran)}</span><span class="gaji-arrow">→</span>`;
     }
 
     function bukaSheetGaji() {
