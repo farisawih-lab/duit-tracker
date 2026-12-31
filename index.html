@@ -2370,7 +2370,7 @@
         if (expired && !editMode.pin) return;
         let isMB = String(p.kad || '').toUpperCase().indexOf('MB') > -1;
         let tagHtml = p.sudahBayar
-          ? (isMB ? '<span class="tag-mb">CC MB · +New Balance</span>' : '<span class="tag-hsbc">CC HSBC · -Bil HSBC</span>')
+          ? (isMB ? '<span class="tag-mb">CC MB · +Baki Debit</span>' : '<span class="tag-hsbc">CC HSBC · -Bil HSBC</span>')
           : `<span class="tag-gray">CC ${esc(p.kad || '')}</span>`;
         html += `
           <div class="row">
