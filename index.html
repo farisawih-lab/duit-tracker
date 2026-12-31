@@ -125,7 +125,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding: 0 2px;
     }
     .app-title { font-size: 19px; font-weight: 700; letter-spacing: -0.4px; }
@@ -147,7 +147,7 @@
     .spin { animation: spin 0.7s linear infinite; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
 
-    /* Hero Card & Carousel */
+    /* Hero Card & Compact Variant */
     .hero {
       background: linear-gradient(135deg, #18181b 0%, #27272a 100%);
       color: #ffffff;
@@ -161,6 +161,21 @@
       background: linear-gradient(135deg, #242426 0%, #2c2c2e 100%);
       border-color: #38383a;
     }
+    .hero.hero-compact {
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .hero.hero-compact .hero-amount {
+      font-size: 27px;
+      margin-top: 4px;
+    }
+    .hero.hero-compact .gaji-btn {
+      margin-top: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+    }
+
     .hero-carousel {
       display: flex;
       overflow-x: auto;
@@ -384,7 +399,7 @@
     .cat-leg-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .hero-label { font-size: 11px; font-weight: 600; color: #a1a1aa; letter-spacing: 0.6px; text-transform: uppercase; }
+    .hero-label { font-size: 11px; font-weight: 600; color: #a1a1aa; letter-spacing: 0.4px; text-transform: uppercase; }
     .hero-pill {
       background: rgba(255,255,255,0.12);
       color: #e4e4e7;
@@ -463,7 +478,6 @@
       padding: 0 2px;
     }
 
-
     /* Due Alert Banner */
     .due-banner {
       display: flex;
@@ -496,10 +510,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 12px;
     }
     .card-title { font-size: 14px; font-weight: 700; }
-    .card-badge { font-size: 11px; color: var(--muted); background: var(--surface); padding: 3px 8px; border-radius: 6px; font-weight: 600; display: inline-block; }
+    .card-badge { font-size: 11px; color: var(--muted); background: var(--surface); padding: 3px 8px; border-radius: 6px; font-weight: 600; display: inline-block; white-space: nowrap; }
 
     .row {
       display: flex;
@@ -622,6 +637,7 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
     .btn-sm.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
     .btn-sm.danger { background: rgba(220,38,38,0.14); color: var(--red); border-color: rgba(220,38,38,0.28); }
@@ -960,11 +976,11 @@
       align-items: center;
       justify-content: space-between;
       width: 100%;
-      margin-top: 16px;
-      padding: 11px 14px;
+      margin-top: 12px;
+      padding: 10px 13px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       color: #f5f5f7;
       font-size: 13px;
       font-weight: 600;
@@ -979,11 +995,8 @@
     }
     .gaji-btn:active {
       transform: scale(0.985);
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.12);
     }
-
-
-    
   </style>
 </head>
 <body>
@@ -993,7 +1006,6 @@
     <span id="syncPillText">Menyegar data...</span>
     <span class="sync-spinner"></span>
   </div>
-
 
   <div id="saveToast" class="save-toast">Disimpan ke Sheets ✓</div>
 
@@ -1020,20 +1032,13 @@
   </div>
 
   <div id="skeletonView" class="skel-wrap hidden">
-    <!-- Hero Card -->
     <div class="skel-card">
       <div class="skel-row">
-        <div class="skel" style="width:44%; height:13px;"></div>
-        <div class="skel" style="width:28%; height:22px; border-radius:999px;"></div>
+        <div class="skel" style="width:52%; height:13px;"></div>
+        <div class="skel" style="width:24%; height:20px; border-radius:999px;"></div>
       </div>
-      <div class="skel" style="width:58%; height:36px; border-radius:12px;"></div>
-      <div class="skel-row" style="margin-top:4px;">
-        <div class="skel" style="width:36%; height:12px;"></div>
-        <div class="skel" style="width:32%; height:12px;"></div>
-      </div>
+      <div class="skel" style="width:55%; height:32px; border-radius:12px;"></div>
     </div>
-
-    <!-- Kad Kredit -->
     <div class="skel-card" style="min-height:155px; justify-content:space-between;">
       <div class="skel-row">
         <div class="skel" style="width:42%; height:16px;"></div>
@@ -1045,8 +1050,6 @@
         <div class="skel" style="width:26%; height:22px; border-radius:999px;"></div>
       </div>
     </div>
-
-    <!-- Senarai -->
     <div class="skel-card">
       <div class="skel-row">
         <div class="skel" style="width:45%; height:16px;"></div>
@@ -1059,37 +1062,23 @@
         </div>
         <div class="skel" style="width:92px; height:32px;"></div>
       </div>
-      <div class="skel-row" style="margin-top:4px;">
-        <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
-          <div class="skel" style="width:64%; height:14px;"></div>
-          <div class="skel" style="width:44%; height:11px;"></div>
-        </div>
-        <div class="skel" style="width:92px; height:32px;"></div>
-      </div>
     </div>
   </div>
 
   <!-- ================= TAB BULANAN ================= -->
   <div id="viewBulanan">
-    <!-- 1. KAD HITAM NEW BALANCE -->
-    <div class="hero">
+    <!-- 1. KAD HITAM KOMPAK: JANGKAAN BAKI GAJI -->
+    <div class="hero hero-compact">
       <div class="hero-top">
-        <div class="hero-label">NEW Balance / Month</div>
+        <div class="hero-label" id="heroLabelBulan">Jangkaan Baki Gaji</div>
         <div class="hero-pill" id="badgeKitaran">Kitaran: -</div>
       </div>
       <div class="hero-amount" id="heroNewBal">RM 0.00</div>
-      <!-- Baris Asas & Extra CC (biarkan sebaris penuh & lapang) -->
-      <div class="hero-sub"> <!-- atau nama class div sedia ada anda -->
-        <span id="heroBaseBal">Asas: RM 0.00</span>
-        <span id="heroExtraCC">Extra CC: -RM 0.00</span>
-      </div>
-
-      <!-- 👇 LETAK DI LUAR DIV DI ATAS -->
       <button id="btnGajiDepan" class="gaji-btn" onclick="bukaSheetGaji()">
-        <span>Rekod Gaji Bulan Depan</span>
+        <span>💰 Rekod Gaji Bulan Depan</span>
         <span class="gaji-arrow">→</span>
       </button>
-      </div>
+    </div>
 
     <!-- 2. KARUSEL 3 KAD -->
     <div class="hero-carousel" id="ccCarousel" onscroll="updateDots('ccCarousel', 'ccdot')">
@@ -1114,6 +1103,7 @@
             <div class="cc-dates">
               <button class="cc-date-pill" id="hsbcStmtBtn" onclick="ubahTarikhCC('hsbc')">Stmt: 20hb</button>
               <button class="cc-date-pill" id="hsbcDueBtn" onclick="ubahTarikhCC('hsbc')">Due: 10hb</button>
+              <button class="cc-date-pill" onclick="ubahLiveCC('hsbc')">✎ Laras</button>
             </div>
             <div style="text-align:right;">
               <div class="cc-visa">VISA</div>
@@ -1139,8 +1129,9 @@
           </div>
           <div class="cc-bottom">
             <div class="cc-dates">
-              <button class="cc-date-pill" id="mbStmtBtn" onclick="ubahTarikhCC('mb')">Stmt: 15hb</button>
-              <button class="cc-date-pill" id="mbDueBtn" onclick="ubahTarikhCC('mb')">Due: 5hb</button>
+              <button class="cc-date-pill" id="mbStmtBtn" onclick="ubahTarikhCC('mb')">Stmt: 3hb</button>
+              <button class="cc-date-pill" id="mbDueBtn" onclick="ubahTarikhCC('mb')">Due: 23hb</button>
+              <button class="cc-date-pill" onclick="ubahLiveCC('mb')">✎ Laras</button>
             </div>
             <div class="cc-mc">
               <div class="cc-mc-r"></div>
@@ -1190,7 +1181,7 @@
       <button class="subtab" id="tabBtn_3" onclick="tukarSubtab(3)">Simpanan</button>
     </div>
 
-    <!-- 4. SMOOTH SUBTAB CAROUSEL (SCROLL-SNAP) -->
+    <!-- 4. SMOOTH SUBTAB CAROUSEL -->
     <div class="subtab-carousel" id="subtabCarousel" onscroll="syncSubtabFromScroll()">
       <!-- PANE 0: RINGKASAN -->
       <div class="subtab-pane" id="subRingkasan">
@@ -1250,33 +1241,25 @@
       <div class="subtab-pane" id="subTolakan">
         <div class="card">
           <div class="card-head">
-            <div class="card-title">Ringkasan Gaji & Komitmen</div>
+            <div class="card-title" id="titleRingkasanKom">Ringkasan Gaji & Komitmen</div>
             <div style="display:flex; gap:6px;">
               <button class="btn-sm" id="btnEditKom" onclick="toggleEdit('kom')">✎ Sunting</button>
-              <button class="btn-sm danger" onclick="resetManual()">Reset 23hb</button>
+              <button class="btn-sm danger" onclick="resetManual()">Reset</button>
             </div>
           </div>
-          <div class="row"><div class="row-left">Gaji Kasar (Base Pay)</div><div class="row-amt" id="komBasePay">RM 0.00</div></div>
+          <div class="row"><div class="row-left">Gaji Kasar (+Bonus)</div><div class="row-amt" id="komBasePay">RM 0.00</div></div>
           <div class="row"><div class="row-left">Potongan Slip Gaji</div><div class="row-amt neg" id="komSlip">-RM 0.00</div></div>
           <div class="row"><div class="row-left"><b>Gaji Bersih (Net Pay)</b></div><div class="row-amt" id="komNetPay">RM 0.00</div></div>
           <div class="row"><div class="row-left">Jumlah Komitmen</div><div class="row-amt neg" id="komTotalExp">-RM 0.00</div></div>
-          <div class="row"><div class="row-left"><b>Balance / Month (Asas)</b></div><div class="row-amt pos" id="komBalance">RM 0.00</div></div>
+          <div class="row"><div class="row-left"><b>Balance Asas</b></div><div class="row-amt pos" id="komBalance">RM 0.00</div></div>
         </div>
 
         <div class="card">
           <div class="card-head">
-            <div class="card-title">Bonus & Tolakan Sementara</div>
-            <button class="btn-sm primary" onclick="simpanBulananKeSheets()">Simpan</button>
-          </div>
-          <div class="row">
-            <div class="row-left">
-              <div class="row-title">Bonus Gaji (-11% EPF)</div>
-              <div class="row-sub" id="bonusBersihSub">Bersih: RM 0.00</div>
-            </div>
-            <input type="number" step="0.01" id="inBonusGaji" class="num-input" oninput="kiraBulanan()">
+            <div class="card-title" id="titlePelanExtra">Pelan Tambahan & Tolakan Gaji</div>
           </div>
           <div id="listExtraBonus"></div>
-          <button class="btn-full" onclick="tambahExtra('bonus')">+ Tambah Wang Extra (Tanpa EPF)</button>
+          <button class="btn-full" onclick="tambahExtra('bonus')">+ Tambah Wang Tambahan (+)</button>
           <div id="listExtraTolak" style="margin-top:8px;"></div>
           <button class="btn-full" onclick="tambahExtra('tolak')">+ Tambah Tolakan Manual (-)</button>
         </div>
@@ -1342,7 +1325,6 @@
             <span id="budgetBaki">Baki RM 1,500.00</span>
           </div>
         </div>
-        <!-- BAR PECAHAN KATEGORI -->
         <div class="cat-stack-bar" id="catStackBar"></div>
         <div class="cat-legend" id="catLegend"></div>
       </div>
@@ -1369,7 +1351,6 @@
       <button id="btnHantar" onclick="hantarUjian()">Tambah</button>
     </div>
 
-    <!-- BAR CARIAN PANTAS -->
     <div class="search-bar">
       <span style="font-size:14px; opacity:0.6;">🔍</span>
       <input type="text" id="searchTx" placeholder="Cari transaksi (cth: Kopi, Petronas)..." oninput="renderBelanjawan()">
@@ -1470,6 +1451,31 @@
       setTimeout(() => t.classList.remove('show'), 2000);
     }
 
+    // ========== HELPER BULAN ==========
+    const BULAN_ARR = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
+
+    function formatNamaBulan(ym) {
+      if (!ym || !String(ym).includes("-")) return "";
+      let [thn, bln] = String(ym).split("-").map(Number);
+      if (isNaN(thn) || isNaN(bln) || bln < 1 || bln > 12) return "";
+      return `${BULAN_ARR[bln - 1]} ${thn}`;
+    }
+
+    function namaBulanDepan(kitaran) {
+      if (!kitaran || !kitaran.includes("-")) return "Bulan Depan";
+      let [thn, bln] = kitaran.split("-").map(Number);
+      bln += 1;
+      if (bln > 12) { bln = 1; thn += 1; }
+      return `${BULAN_ARR[bln - 1]} ${thn}`;
+    }
+
+    function getKitaranYM() {
+      if (db && db.kitaran && String(db.kitaran).includes("-")) return String(db.kitaran).trim();
+      var d = new Date();
+      var m = d.getMonth() + 1;
+      return d.getFullYear() + "-" + (m < 10 ? "0" + m : m);
+    }
+
     // ========== BOTTOM SHEET ENGINE ==========
     let sheetSubmitCb = null;
     function openSheet(title, sub, bodyHtml, onSubmit) {
@@ -1547,13 +1553,11 @@
       subtabScrollTimer = setTimeout(() => larasTinggiSubtab(currentSubtabIdx), 120);
     }
 
-
-
-    // ========== TARIKH CC & DEBIT (SHEETS) ==========
+    // ========== TARIKH CC, LIVE CC & DEBIT ==========
     function getCCDates() {
       let b = db.bulanan || {};
       let local = JSON.parse(localStorage.getItem('duit_cc_dates') || 'null') || {};
-      return Object.assign({ hsbcStmt: "20hb", hsbcDue: "10hb", mbStmt: "15hb", mbDue: "5hb" }, local, b.ccDates || {});
+      return Object.assign({ hsbcStmt: "20hb", hsbcDue: "10hb", mbStmt: "3hb", mbDue: "23hb" }, local, b.ccDates || {});
     }
 
     function ubahBakiDebit() {
@@ -1568,7 +1572,30 @@
       `, () => {
         let val = parseFloat(document.getElementById('shDebit').value);
         if (isNaN(val)) return;
-        b.debitBalance = val;
+        b.debitBalance = Math.round(val * 100) / 100;
+        closeSheet();
+        postAPI('save_bulanan', { payload: b });
+      });
+    }
+
+    function ubahLiveCC(kad) {
+      let b = db.bulanan || {};
+      let a = kiraAsasKomitmen();
+      let isH = kad === 'hsbc';
+      let cur = isH
+        ? ((b.liveHSBC !== undefined && b.liveHSBC !== null) ? b.liveHSBC : (b.statementHSBC ?? a.baseHSBC))
+        : ((b.liveMB !== undefined && b.liveMB !== null) ? b.liveMB : (b.outstandingMB ?? a.baseMB));
+      openSheet(isH ? "Laras Current Usage HSBC" : "Laras Current Usage Maybank", "Selaraskan baki kad semasa (tidak ubah Jangkaan Baki Gaji)", `
+        <div class="sheet-field">
+          <label class="sheet-label">Current Usage Sebenar (RM)</label>
+          <input type="number" step="0.01" id="shLiveCC" class="sheet-input" value="${(parseFloat(cur) || 0).toFixed(2)}">
+        </div>
+        <button class="sheet-submit" onclick="submitSheet()">Simpan</button>
+      `, () => {
+        let val = parseFloat(document.getElementById('shLiveCC').value);
+        if (isNaN(val)) return;
+        if (isH) b.liveHSBC = Math.round(val * 100) / 100;
+        else b.liveMB = Math.round(val * 100) / 100;
         closeSheet();
         postAPI('save_bulanan', { payload: b });
       });
@@ -1606,13 +1633,13 @@
       let a = kiraAsasKomitmen();
       let b = db.bulanan || {};
       let d = getCCDates();
-      let usageHSBC = Math.max(a.baseHSBC, b.statementHSBC ?? a.baseHSBC);
-      let usageMB = Math.max(a.baseMB, b.outstandingMB ?? a.baseMB);
+      let liveHSBC = (b.liveHSBC !== undefined && b.liveHSBC !== null) ? parseFloat(b.liveHSBC) : Math.max(a.baseHSBC, b.statementHSBC ?? a.baseHSBC);
+      let liveMB = (b.liveMB !== undefined && b.liveMB !== null) ? parseFloat(b.liveMB) : Math.max(a.baseMB, b.outstandingMB ?? a.baseMB);
       let bakiDebit = (b.debitBalance !== undefined && b.debitBalance !== null) ? parseFloat(b.debitBalance) : 5.99;
 
       document.getElementById('cardUsageDebit').innerText = fmt(bakiDebit);
-      document.getElementById('cardUsageHSBC').innerText = fmt(usageHSBC);
-      document.getElementById('cardUsageMB').innerText = fmt(usageMB);
+      document.getElementById('cardUsageHSBC').innerText = fmt(liveHSBC);
+      document.getElementById('cardUsageMB').innerText = fmt(liveMB);
       document.getElementById('hsbcStmtBtn').innerText = "Stmt: " + d.hsbcStmt;
       document.getElementById('hsbcDueBtn').innerText = "Due: " + d.hsbcDue;
       document.getElementById('mbStmtBtn').innerText = "Stmt: " + d.mbStmt;
@@ -1638,7 +1665,6 @@
     }
 
     let syncPillTimer = null;
-
     function setSyncPill(mode, teks) {
       const pill = document.getElementById('syncPill');
       const txt = document.getElementById('syncPillText');
@@ -1724,7 +1750,6 @@
       }
     }
 
-
     async function postAPI(action, extra) {
       document.getElementById('btnRefresh').classList.add('spin');
       try {
@@ -1758,18 +1783,13 @@
       document.getElementById('viewBelanjawan').classList.toggle('hidden', tab !== 'belanjawan');
       document.getElementById('navBulanan').classList.toggle('active', tab === 'bulanan');
       document.getElementById('navBelanjawan').classList.toggle('active', tab === 'belanjawan');
-      if (window.scrollY > 0) {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
-
+      if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' });
 
       if (isDoubleTap) {
-        lastTabTapTime = 0; // Prevent triple-tap from firing twice
+        lastTabTapTime = 0;
         muatData();
-        //showToast("Menyegar data...");
       }
     }
-
 
     function renderSemua() {
       renderBelanjawan();
@@ -1779,18 +1799,11 @@
       renderPinjam();
       renderSimpanan();
       kiraBulanan();
-      setTimeout(() => larasTinggiSubtab(), 50);
       kemaskiniLabelGaji();
+      setTimeout(() => larasTinggiSubtab(), 50);
     }
-
 
     // ========== BULANAN & DUE CC ==========
-    function getBulanSemasaYYYYMM() {
-      var d = new Date();
-      var m = d.getMonth() + 1;
-      return d.getFullYear() + "-" + (m < 10 ? "0" + m : m);
-    }
-
     function normYM(s) {
       var m = String(s || '').trim().match(/^(\d{4})[-\/](\d{1,2})$/);
       if (!m) return String(s || '').trim();
@@ -1827,32 +1840,84 @@
       return { dueDay: dueDay, diffDays: diffDays };
     }
 
+    function getBonusKasar() {
+      let el = document.getElementById('inBonusGaji');
+      if (el) return parseFloat(el.value) || 0;
+      let b = db.bulanan || {};
+      return (b.bonusGaji && parseFloat(b.bonusGaji.amount)) || 0;
+    }
+
     function kiraAsasKomitmen() {
-      let nowYM = getBulanSemasaYYYYMM();
-      let basePay = 0, slip = 0, exp = 0, ccMB = 0, ccHSBC = 0;
+      let kitaranYM = getKitaranYM();
+      let bonusKasar = getBonusKasar();
+      let basePayOnly = 0, slip = 0, exp = 0, expAuto = 0, ccMB = 0, ccHSBC = 0;
+
+      // Pass 1: jumlah gaji pokok
       (db.komitmen || []).forEach(k => {
-        if (k.tamat && k.tamat < nowYM) return;
-        let j = parseFloat(k.jumlah) || 0;
-        let kat = (k.kategori || '').toLowerCase();
-        let kaedah = (k.kaedah || '').toLowerCase();
-        if (kat === 'gaji') basePay += j;
-        else if (kat.includes('slip')) slip += j;
-        else {
-          exp += j;
-          if (kaedah.includes('cc mb')) ccMB += j;
-          if (kaedah.includes('cc hsbc')) ccHSBC += j;
+        if (k.tamat && k.tamat < kitaranYM) return;
+        if ((k.kategori || '').toLowerCase() === 'gaji') {
+          basePayOnly += parseFloat(k.jumlah) || 0;
         }
       });
+
+      let totalGaji = basePayOnly + bonusKasar;
+      let epfAuto = Math.round(totalGaji * 0.11 * 100) / 100;
+      let hasEpfRow = false;
+
+      // Pass 2: potongan slip & komitmen
+      (db.komitmen || []).forEach(k => {
+        if (k.tamat && k.tamat < kitaranYM) return;
+        let j = parseFloat(k.jumlah) || 0;
+        let kat = (k.kategori || '').toLowerCase();
+        let itemLow = (k.item || '').toLowerCase();
+        let kaedah = (k.kaedah || '').toLowerCase();
+        if (kat === 'gaji') return;
+        else if (kat.includes('slip')) {
+          if (itemLow.includes('epf') || itemLow.includes('kwsp')) {
+            hasEpfRow = true;
+            slip += epfAuto;
+          } else {
+            slip += j;
+          }
+        } else {
+          exp += j;
+          let isManual = kaedah.includes('manual');
+          let isCCMB = kaedah.includes('cc mb');
+          let isCCHSBC = kaedah.includes('cc hsbc');
+          if (isCCMB) ccMB += j;
+          if (isCCHSBC) ccHSBC += j;
+          if (!isManual && !isCCMB && !isCCHSBC) expAuto += j;
+        }
+      });
+
+      if (!hasEpfRow && bonusKasar > 0) {
+        slip += Math.round(bonusKasar * 0.11 * 100) / 100;
+      }
+
       let pinMB = 0, pinHSBC = 0;
       (db.pinjam || []).forEach(p => {
-        if (!p.tamat || p.tamat >= nowYM) {
+        if (!p.tamat || p.tamat >= kitaranYM) {
           if (String(p.kad).toUpperCase().includes('MB')) pinMB += parseFloat(p.jumlah) || 0;
           else pinHSBC += parseFloat(p.jumlah) || 0;
         }
       });
-      let netPay = basePay - slip;
+
+      let netPay = totalGaji - slip;
       let balAsas = netPay - exp;
-      return { basePay, slip, netPay, exp, balAsas, baseMB: ccMB + pinMB, baseHSBC: ccHSBC + pinHSBC };
+      return {
+        basePayOnly,
+        bonusKasar,
+        basePay: totalGaji,
+        epfAuto,
+        slip,
+        netPay,
+        exp,
+        expAuto,
+        balAsas,
+        baseMB: ccMB + pinMB,
+        baseHSBC: ccHSBC + pinHSBC,
+        pinMB
+      };
     }
 
     function kiraPinjamHSBC() {
@@ -1861,8 +1926,41 @@
         .reduce((s, x) => s + (parseFloat(x.jumlah) || 0), 0);
     }
 
+    function syncManualChecklist(b) {
+      b.checklist = b.checklist || [];
+      let kitaranYM = getKitaranYM();
+      let manualKom = (db.komitmen || []).filter(k => {
+        if (k.tamat && k.tamat < kitaranYM) return false;
+        let kat = (k.kategori || '').toLowerCase();
+        if (kat === 'gaji' || kat.includes('slip')) return false;
+        return (k.kaedah || '').toLowerCase().includes('manual');
+      });
+
+      manualKom.forEach(m => {
+        let mLow = String(m.item || '').toLowerCase();
+        let found = b.checklist.find(c =>
+          (c.komKey && c.komKey.toLowerCase() === mLow) ||
+          String(c.label || '').toLowerCase().includes(mLow)
+        );
+        if (!found) {
+          b.checklist.push({
+            label: "Bayar " + m.item,
+            amount: parseFloat(m.jumlah) || 0,
+            paid: 0,
+            actualPaid: 0,
+            done: false,
+            isManualAuto: true,
+            komKey: m.item
+          });
+        } else if (found.isManualAuto) {
+          found.amount = parseFloat(m.jumlah) || 0;
+        }
+      });
+    }
+
     function renderChecklist() {
       let b = db.bulanan || {};
+      syncManualChecklist(b);
       let list = b.checklist || [];
       let isEdit = editMode.chk;
       let pinjamHSBC = kiraPinjamHSBC();
@@ -1914,6 +2012,11 @@
           if (dibayar > 0) parts.push(`Dibayar ${fmt(dibayar)} / ${fmt(asal)}`);
           if (tolakPinjam > 0) parts.push(`Pinjam HSBC: -${fmt(tolakPinjam)}`);
           if (parts.length) subInfo = `<div class="row-sub">${parts.join(' · ')}</div>`;
+        } else {
+          let parts = [];
+          if (item.isManualAuto) parts.push('Auto (Tolakan Manual)');
+          if (selesai && item.actualPaid > 0) parts.push(`Dibayar: ${fmt(item.actualPaid)}`);
+          if (parts.length) subInfo = `<div class="row-sub">${parts.join(' · ')}</div>`;
         }
 
         if (isEdit) {
@@ -1930,6 +2033,7 @@
             </div>`;
         }
 
+        let displayAmt = isCC ? baki : (selesai && item.actualPaid > 0 ? item.actualPaid : asal);
         return `
           <div class="row ${rowClass}">
             <div class="row-left" style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;" onclick="${isCC ? `bayarSeparaCC(${idx})` : `toggleChecklist(${idx})`}">
@@ -1941,7 +2045,7 @@
               </div>
             </div>
             <div style="text-align:right;">
-              <div class="row-amt ${selesai ? 'chk-done' : ''}">${fmt(isCC ? baki : asal)}</div>
+              <div class="row-amt ${selesai ? 'chk-done' : ''}">${fmt(displayAmt)}</div>
               ${isCC && !selesai ? `<button class="btn-pay-sm" onclick="bayarSeparaCC(${idx})">+ Bayar</button>` : ''}
             </div>
           </div>`;
@@ -1965,9 +2069,10 @@
       let item = b.checklist[idx];
       if (!item) return;
       let isHSBC = String(item.label || '').toLowerCase().indexOf('cc hsbc') > -1;
-      let baki = Math.max(0, (parseFloat(item.amount) || 0) - (parseFloat(item.paid) || 0) - (isHSBC ? kiraPinjamHSBC() : 0));
+      let prevPaid = parseFloat(item.paid) || 0;
+      let baki = Math.max(0, (parseFloat(item.amount) || 0) - prevPaid - (isHSBC ? kiraPinjamHSBC() : 0));
 
-      openSheet(item.label, "Baki semasa: " + fmtRaw(baki), `
+      openSheet(item.label, "Baki bil: " + fmtRaw(baki) + " · Akan tolak Baki Debit & Current Usage CC", `
         <div class="sheet-field">
           <label class="sheet-label">Jumlah Bayaran (RM)</label>
           <input type="number" step="0.01" id="shPayAmt" class="sheet-input" value="${baki.toFixed(2)}">
@@ -1980,16 +2085,78 @@
       `, () => {
         let num = parseFloat(document.getElementById('shPayAmt').value);
         if (isNaN(num) || num < 0) return;
-        if (num === 0) { item.paid = 0; item.done = false; }
-        else {
-          item.paid = Math.round(((parseFloat(item.paid) || 0) + num) * 100) / 100;
+
+        let deltaPaid = 0;
+        if (num === 0) {
+          deltaPaid = -prevPaid;
+          item.paid = 0;
+          item.done = false;
+        } else {
+          deltaPaid = num;
+          item.paid = Math.round((prevPaid + num) * 100) / 100;
           let bakiBaru = (parseFloat(item.amount) || 0) - item.paid - (isHSBC ? kiraPinjamHSBC() : 0);
           item.done = bakiBaru <= 0;
         }
+
+        // Tolak Baki Debit & Current Usage (Live CC) mengikut delta bayaran
+        if (deltaPaid !== 0) {
+          let curDebit = (b.debitBalance !== undefined && b.debitBalance !== null) ? parseFloat(b.debitBalance) : 0;
+          b.debitBalance = Math.round((curDebit - deltaPaid) * 100) / 100;
+
+          if (isHSBC) {
+            let curLiveH = (b.liveHSBC !== undefined && b.liveHSBC !== null) ? parseFloat(b.liveHSBC) : (parseFloat(b.statementHSBC) || 0);
+            b.liveHSBC = Math.round((curLiveH - deltaPaid) * 100) / 100;
+          } else {
+            let curLiveM = (b.liveMB !== undefined && b.liveMB !== null) ? parseFloat(b.liveMB) : (parseFloat(b.outstandingMB) || 0);
+            b.liveMB = Math.round((curLiveM - deltaPaid) * 100) / 100;
+          }
+        }
+
         closeSheet();
+        renderKadKredit();
         renderChecklist();
         postAPI('save_bulanan', { payload: b });
       });
+    }
+
+    function toggleChecklist(idx) {
+      let b = db.bulanan || {};
+      let item = b.checklist[idx];
+      if (!item) return;
+
+      if (!item.done) {
+        let anggaran = parseFloat(item.amount) || 0;
+        openSheet(item.label, "Anggaran: " + fmtRaw(anggaran) + " · Akan tolak Baki Debit", `
+          <div class="sheet-field">
+            <label class="sheet-label">Jumlah Sebenar Dibayar (RM)</label>
+            <input type="number" step="0.01" id="shManAmt" class="sheet-input" value="${anggaran.toFixed(2)}">
+          </div>
+          <button class="sheet-submit" onclick="submitSheet()">Sahkan Bayaran</button>
+        `, () => {
+          let actual = parseFloat(document.getElementById('shManAmt').value);
+          if (isNaN(actual) || actual < 0) return;
+          item.done = true;
+          item.actualPaid = Math.round(actual * 100) / 100;
+          let curDebit = (b.debitBalance !== undefined && b.debitBalance !== null) ? parseFloat(b.debitBalance) : 0;
+          b.debitBalance = Math.round((curDebit - item.actualPaid) * 100) / 100;
+          closeSheet();
+          renderKadKredit();
+          renderChecklist();
+          postAPI('save_bulanan', { payload: b });
+        });
+      } else {
+        let refund = (item.actualPaid !== undefined && item.actualPaid !== null && item.actualPaid > 0)
+          ? parseFloat(item.actualPaid)
+          : (parseFloat(item.amount) || 0);
+        if (!confirm(`Batal tanda bayar "${item.label}" dan pulangkan ${fmtRaw(refund)} ke Baki Debit?`)) return;
+        let curDebit = (b.debitBalance !== undefined && b.debitBalance !== null) ? parseFloat(b.debitBalance) : 0;
+        b.debitBalance = Math.round((curDebit + refund) * 100) / 100;
+        item.done = false;
+        item.actualPaid = 0;
+        renderKadKredit();
+        renderChecklist();
+        postAPI('save_bulanan', { payload: b });
+      }
     }
 
     function tambahChecklist() {
@@ -2009,7 +2176,7 @@
         if (!label || isNaN(amount) || amount < 0) return;
         let b = db.bulanan || {};
         b.checklist = b.checklist || [];
-        b.checklist.push({ label, amount, paid: 0, done: false });
+        b.checklist.push({ label, amount, paid: 0, actualPaid: 0, done: false });
         closeSheet();
         postAPI('save_bulanan', { payload: b });
       });
@@ -2050,10 +2217,15 @@
     function renderBulananInputs() {
       let b = db.bulanan || {};
       let a = kiraAsasKomitmen();
+      let namaBln = formatNamaBulan(getKitaranYM());
+
+      document.getElementById('heroLabelBulan').innerText = namaBln ? `Jangkaan Baki Gaji ${namaBln}` : 'Jangkaan Baki Gaji';
       document.getElementById('badgeKitaran').innerText = "Kitaran: " + (db.kitaran || "-");
+      document.getElementById('titleRingkasanKom').innerText = namaBln ? `Ringkasan Gaji & Komitmen (${namaBln})` : 'Ringkasan Gaji & Komitmen';
+      document.getElementById('titlePelanExtra').innerText = namaBln ? `Pelan Tambahan & Tolakan Gaji (${namaBln})` : 'Pelan Tambahan & Tolakan Gaji';
+
       document.getElementById('inHSBC').value = Math.max(a.baseHSBC, b.statementHSBC ?? a.baseHSBC).toFixed(2);
       document.getElementById('inMB').value = Math.max(a.baseMB, b.outstandingMB ?? a.baseMB).toFixed(2);
-      document.getElementById('inBonusGaji').value = (b.bonusGaji && b.bonusGaji.amount) ? b.bonusGaji.amount : 0;
 
       document.getElementById('listExtraBonus').innerHTML = (b.extraBonus || []).map((x, idx) => `
         <div class="swipe-row">
@@ -2095,37 +2267,45 @@
       let hsbcUntukNB = cs.hsbcLocked ? (parseFloat(cs.pendingHsbc) || a.baseHSBC) : stHSBC;
       let exHSBC = Math.max(0, hsbcUntukNB - a.baseHSBC);
 
-      // 2. Maybank: Sebelum 3hb tidak tolak New Balance; selepas 3hb baru mula tolak
+      // 2. Maybank: Sebelum 3hb tidak tolak Jangkaan Baki Gaji; selepas 3hb baru mula tolak
       let exMB = cs.mbStatementClosed ? Math.max(0, stMB - a.baseMB) : 0;
-
-      let bonusKasar = parseFloat(document.getElementById('inBonusGaji').value) || 0;
-      let bonusBersih = bonusKasar * 0.89;
 
       let b = db.bulanan || {};
       let sumExBonus = (b.extraBonus || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
       let sumExTolak = (b.extraTolak || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
-      let newBal = a.balAsas + bonusBersih + sumExBonus - exHSBC - exMB - sumExTolak;
 
-      // Jumlah semua Pinjam CC Maybank aktif untuk kitaran akan datang (abaikan status tick bulan semasa)
-      let now = new Date();
-      let kitaranYM = db.kitaran || (now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, '0'));
-      let totalPinjamMB = (db.pinjam || [])
-        .filter(x => (!x.tamat || x.tamat >= kitaranYM) && String(x.kad || '').toUpperCase().indexOf('MB') > -1)
-        .reduce((s, x) => s + (parseFloat(x.jumlah) || 0), 0);
+      // Nota: Bonus Gaji & EPF 11% sudah termasuk dalam a.balAsas
+      let newBal = a.balAsas + sumExBonus - exHSBC - exMB - sumExTolak;
+      let jangkaanTotal = newBal + a.pinMB;
 
-      document.getElementById('heroNewBal').innerText = fmt(newBal);
-      document.getElementById('heroBaseBal').innerText = "Pinjam MB: +" + fmt(totalPinjamMB);
-      document.getElementById('heroExtraCC').innerText = "Anggaran (+Pinjam MB): " + fmt(newBal + totalPinjamMB);
-
+      document.getElementById('heroNewBal').innerText = fmt(jangkaanTotal);
       document.getElementById('baseHSBCSub').innerText = "Baseline: " + fmt(a.baseHSBC);
       document.getElementById('baseMBSub').innerText = "Baseline: " + fmt(a.baseMB);
       document.getElementById('outExtraHSBC').innerText = fmt(exHSBC);
       document.getElementById('outExtraMB').innerText = fmt(exMB);
-      document.getElementById('bonusBersihSub').innerText = "Bersih (-11% EPF): " + fmt(bonusBersih);
     }
 
+    function onBonusInput() {
+      let val = parseFloat(document.getElementById('inBonusGaji').value) || 0;
+      db.bulanan = db.bulanan || {};
+      db.bulanan.bonusGaji = { desc: "Bonus Gaji", amount: val };
 
+      let a = kiraAsasKomitmen();
+      document.getElementById('komBasePay').innerText = fmt(a.basePay);
+      document.getElementById('komSlip').innerText = "-" + fmt(a.slip);
+      document.getElementById('komNetPay').innerText = fmt(a.netPay);
+      document.getElementById('komTotalExp').innerText = "-" + fmt(a.exp);
+      document.getElementById('komBalance').innerText = fmt(a.balAsas);
 
+      let bGaji = document.getElementById('badgeGajiTotal');
+      if (bGaji) bGaji.innerText = fmt(a.basePay);
+      let bSlip = document.getElementById('badgeSlipTotal');
+      if (bSlip) bSlip.innerText = fmt(a.slip);
+      let epfEl = document.getElementById('epfLiveAmt');
+      if (epfEl) epfEl.innerText = fmt(a.epfAuto);
+
+      kiraBulanan();
+    }
 
     function semakMinCC() {
       let a = kiraAsasKomitmen();
@@ -2141,16 +2321,16 @@
       let b = db.bulanan || {};
       b.statementHSBC = parseFloat(document.getElementById('inHSBC').value) || 0;
       b.outstandingMB = parseFloat(document.getElementById('inMB').value) || 0;
-      b.bonusGaji = { desc: "Bonus Gaji", amount: parseFloat(document.getElementById('inBonusGaji').value) || 0 };
+      b.bonusGaji = { desc: "Bonus Gaji", amount: getBonusKasar() };
       postAPI('save_bulanan', { payload: b });
     }
 
     function tambahExtra(jenis) {
       let isB = jenis === 'bonus';
-      openSheet(isB ? "Tambah Wang Extra" : "Tambah Tolakan Manual", isB ? "Tanpa potongan EPF" : "Ditolak daripada NEW Balance", `
+      openSheet(isB ? "Tambah Wang Tambahan" : "Tambah Tolakan Manual", isB ? "Ditambah ke Jangkaan Baki Gaji" : "Ditolak daripada Jangkaan Baki Gaji", `
         <div class="sheet-field">
           <label class="sheet-label">Keterangan</label>
-          <input type="text" id="shExDesc" class="sheet-input" placeholder="cth: Claim / Duit Raya">
+          <input type="text" id="shExDesc" class="sheet-input" placeholder="cth: Claim / Cukai Tambahan">
         </div>
         <div class="sheet-field">
           <label class="sheet-label">Jumlah (RM)</label>
@@ -2173,13 +2353,6 @@
       let b = db.bulanan || {};
       if (jenis === 'bonus') b.extraBonus.splice(idx, 1);
       else b.extraTolak.splice(idx, 1);
-      postAPI('save_bulanan', { payload: b });
-    }
-
-    function toggleChecklist(idx) {
-      let b = db.bulanan || {};
-      b.checklist[idx].done = !b.checklist[idx].done;
-      renderChecklist();
       postAPI('save_bulanan', { payload: b });
     }
 
@@ -2259,7 +2432,10 @@
 
     function renderKomitmen() {
       let a = kiraAsasKomitmen();
-      let nowYM = getBulanSemasaYYYYMM();
+      let kitaranYM = getKitaranYM();
+      let namaBln = formatNamaBulan(kitaranYM);
+      let bonusVal = (db.bulanan && db.bulanan.bonusGaji && parseFloat(db.bulanan.bonusGaji.amount)) || 0;
+
       document.getElementById('komBasePay').innerText = fmt(a.basePay);
       document.getElementById('komSlip').innerText = "-" + fmt(a.slip);
       document.getElementById('komNetPay').innerText = fmt(a.netPay);
@@ -2268,7 +2444,7 @@
 
       let groups = {};
       (db.komitmen || []).forEach((k, idx) => {
-        let expired = Boolean(k.tamat && k.tamat < nowYM);
+        let expired = Boolean(k.tamat && k.tamat < kitaranYM);
         if (expired && !editMode.kom) return;
         if (!groups[k.kategori]) groups[k.kategori] = [];
         groups[k.kategori].push({ ...k, idx, expired });
@@ -2276,26 +2452,58 @@
 
       let html = '';
       Object.keys(groups).forEach(kat => {
-        let sum = groups[kat].reduce((s, x) => x.expired ? s : s + (parseFloat(x.jumlah) || 0), 0);
-        html += `<div class="card"><div class="card-head"><div class="card-title">${esc(kat)}</div><div class="card-badge">${fmt(sum)}</div></div>`;
+        let katLow = kat.toLowerCase();
+        let isGaji = katLow === 'gaji';
+        let isSlip = katLow.includes('slip');
+        let tajukKat = namaBln ? `${kat} (${namaBln})` : kat;
+
+        let sum = isGaji ? a.basePay
+                : isSlip ? a.slip
+                : groups[kat].reduce((s, x) => x.expired ? s : s + (parseFloat(x.jumlah) || 0), 0);
+
+        let badgeId = isGaji ? ' id="badgeGajiTotal"' : (isSlip ? ' id="badgeSlipTotal"' : '');
+        let headRight = isGaji
+          ? `<div style="display:flex; align-items:center; gap:6px;"><div class="card-badge"${badgeId}>${fmt(sum)}</div><button class="btn-sm primary" onclick="simpanBulananKeSheets()">Simpan</button></div>`
+          : `<div class="card-badge"${badgeId}>${fmt(sum)}</div>`;
+
+        html += `<div class="card"><div class="card-head"><div class="card-title">${esc(tajukKat)}</div>${headRight}</div>`;
+
         groups[kat].forEach(x => {
+          let isEpf = isSlip && ((x.item || '').toLowerCase().includes('epf') || (x.item || '').toLowerCase().includes('kwsp'));
+          let displayVal = isEpf ? a.epfAuto : x.jumlah;
+          let amtId = isEpf ? ' id="epfLiveAmt"' : '';
+          let subTxt = isEpf ? `${esc(x.kaedah)} · Auto 11% (Gaji + Bonus)` : esc(x.kaedah);
+
           html += `
             <div class="row">
               <div class="row-left">
                 <div class="row-title">${esc(x.item)} ${x.expired ? '<span class="card-badge">Tamat</span>' : ''}</div>
-                <div class="row-sub">${esc(x.kaedah)}</div>
+                <div class="row-sub">${subTxt}</div>
                 ${x.tamat ? formatDueDesc(x.tamat) : ''}
               </div>
-              <div class="row-amt">${fmt(x.jumlah)}</div>
+              <div class="row-amt"${amtId}>${fmt(displayVal)}</div>
               ${editMode.kom ? `<button class="btn-sm" onclick="editKomitmen(${x.idx})">✎</button><button class="del-btn" onclick="padamKomitmen(${x.idx})">✕</button>` : ''}
             </div>`;
         });
+
+        // Input Bonus Gaji di dalam kotak Gaji
+        if (isGaji) {
+          html += `
+            <div class="row">
+              <div class="row-left">
+                <div class="row-title">Bonus Gaji</div>
+                <div class="row-sub">Auto masuk kiraan EPF 11%</div>
+              </div>
+              <input type="number" step="0.01" id="inBonusGaji" class="num-input" value="${bonusVal}" oninput="onBonusInput()">
+            </div>`;
+        }
+
         html += `</div>`;
       });
       document.getElementById('listKomitmen').innerHTML = html;
     }
 
-     function editKomitmen(idx) {
+    function editKomitmen(idx) {
       let k = db.komitmen[idx];
       let katList = [...new Set((db.komitmen || []).map(x => x.kategori).filter(Boolean))];
       let datalistHtml = `<datalist id="shKatOpts">${katList.map(c => `<option value="${esc(c)}">`).join('')}</datalist>`;
@@ -2341,7 +2549,6 @@
       });
     }
 
-
     function tambahKomitmen() {
       let kategori = prompt("Kategori (cth: Home, Services, Akhirat, Kenderaan, Saving & Insurance, Belanja / Installment):");
       if (!kategori) return;
@@ -2362,19 +2569,18 @@
     }
 
     function resetManual() {
-      if (!confirm("Reset semua checklist & bonus/tolakan sementara untuk kitaran baharu?")) return;
-      postAPI('reset_bulanan', {});
+      bukaSheetGaji();
     }
 
     function renderPinjam() {
-      let nowYM = getBulanSemasaYYYYMM();
+      let kitaranYM = getKitaranYM();
       let html = '';
       (db.pinjam || []).forEach((p, idx) => {
-        let expired = Boolean(p.tamat && p.tamat < nowYM);
+        let expired = Boolean(p.tamat && p.tamat < kitaranYM);
         if (expired && !editMode.pin) return;
         let isMB = String(p.kad || '').toUpperCase().indexOf('MB') > -1;
         let tagHtml = p.sudahBayar
-          ? (isMB ? '<span class="tag-mb">CC MB · +Baki Debit</span>' : '<span class="tag-hsbc">CC HSBC · -Bil HSBC</span>')
+          ? (isMB ? '<span class="tag-mb">CC MB · +Baki Debit</span>' : '<span class="tag-hsbc">CC HSBC · -Bil & Kad HSBC</span>')
           : `<span class="tag-gray">CC ${esc(p.kad || '')}</span>`;
         html += `
           <div class="row">
@@ -2414,7 +2620,7 @@
 
     function tambahPinjam() {
       selectedPinKad = 'MB';
-      openSheet("Tambah Peminjam CC", "Auto-link ke NEW Balance (MB) atau Bil HSBC", `
+      openSheet("Tambah Peminjam CC", "MB (+Baki Debit) atau HSBC (-Bil & Kad HSBC)", `
         <div class="sheet-field"><label class="sheet-label">Nama & Item</label><input type="text" id="shPNama" class="sheet-input" placeholder="cth: Takaful Anis"></div>
         <div class="sheet-field"><label class="sheet-label">Jumlah Bulanan (RM)</label><input type="number" step="0.01" id="shPJum" class="sheet-input" placeholder="0.00"></div>
         <label class="sheet-label">Kad Digunakan</label>
@@ -2536,7 +2742,6 @@
       var baki = bajetBulanan - totalNum;
       document.getElementById('budgetBaki').innerText = baki >= 0 ? 'Baki ' + fmt(baki) : 'Lebih ' + fmt(Math.abs(baki));
 
-      // Bar Pecahan Kategori
       var allKatMap = {};
       senaraiPenuh.forEach(item => { var k = item.kategori || 'Lain-lain'; allKatMap[k] = (allKatMap[k] || 0) + (parseFloat(item.jumlah) || 0); });
       var sortedKat = Object.keys(allKatMap).sort((a, b) => allKatMap[b] - allKatMap[a]);
@@ -2626,78 +2831,37 @@
       postAPI('delete', { row: rowNum });
     }
 
-        function namaBulanDepan(kitaran) {
-      const bulanArr = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
-      if (!kitaran || !kitaran.includes("-")) return "Bulan Depan";
-      let [thn, bln] = kitaran.split("-").map(Number);
-      bln += 1;
-      if (bln > 12) { bln = 1; thn += 1; }
-      return `${bulanArr[bln - 1]} ${thn}`;
-    }
-
+    // ========== REKOD GAJI MASUK & ARKIB ==========
     function kemaskiniLabelGaji() {
       const btn = document.getElementById('btnGajiDepan');
       if (!btn || !db) return;
-      const kitaran = db.kitaran || "";
-      btn.innerHTML = `<span>Rekod Gaji ${namaBulanDepan(kitaran)}</span><span class="gaji-arrow">→</span>`;
+      const label = formatNamaBulan(getKitaranYM()) || "Bulan Ini";
+      btn.innerHTML = `<span>💰 Rekod Gaji ${label} Masuk</span><span class="gaji-arrow">→</span>`;
     }
 
     function bukaSheetGaji() {
       const cs = db.cycleState || {};
       const bul = db.bulanan || {};
-      const labelBaru = namaBulanDepan(db.kitaran || "");
-      const bakiDebit = parseFloat(bul.debitBalance) || 0;
+      const a = kiraAsasKomitmen();
+      const labelMasuk = formatNamaBulan(getKitaranYM()) || "Bulan Ini";
+      const labelDepan = namaBulanDepan(getKitaranYM());
+
+      const sumExBonus = (bul.extraBonus || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+      const sumExTolak = (bul.extraTolak || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
+      const duitMasukDebit = a.netPay - a.expAuto + sumExBonus - sumExTolak;
+      const bakiDebitSemasa = parseFloat(bul.debitBalance) || 0;
+      const bakiDebitBaru = bakiDebitSemasa + duitMasukDebit;
+
       const hsbcMasuk = (cs.hsbcLocked && cs.pendingHsbc > 0)
         ? cs.pendingHsbc
         : (parseFloat(bul.statementHSBC) || 0);
 
-      openSheet(`Gaji ${labelBaru}`, "Pengesahan Reset Kitaran Baharu", `
-        <div style="font-size:13px; line-height:1.6; color:var(--muted); margin-bottom:14px;">
-          Tindakan ini akan memulakan kitaran <b>${labelBaru}</b>:<br>
-          • Semua tick checklist, <b>Bonus Gaji</b> & <b>Tolakan Manual</b> di-reset ke RM 0.<br>
-          • Bayaran <b>HSBC</b> masuk checklist: <b>RM ${hsbcMasuk.toFixed(2)}</b><br>
-          • Baki kad <b>Debit</b> ditambah ke New Balance: <b>+RM ${bakiDebit.toFixed(2)}</b>
-        </div>
-        <button class="sheet-submit" onclick="submitSheet()">Sahkan Gaji Masuk</button>
-      `, () => {
-        closeSheet();
-        // Reset filter/sorting tab Belanjawan ke asal (jika wujud)
-        document.querySelectorAll('#viewBelanjawan select').forEach(el => el.selectedIndex = 0);
-        postAPI('gaji_masuk', {});
-      });
-    }
-
-    function namaBulanDepan(kitaran) {
-      const bulanArr = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
-      if (!kitaran || !kitaran.includes("-")) return "Bulan Depan";
-      let [thn, bln] = kitaran.split("-").map(Number);
-      bln += 1;
-      if (bln > 12) { bln = 1; thn += 1; }
-      return `${bulanArr[bln - 1]} ${thn}`;
-    }
-
-    function kemaskiniLabelGaji() {
-      const btn = document.getElementById('btnGajiDepan');
-      if (!btn || !db) return;
-      const kitaran = db.kitaran || "";
-      btn.innerText = `💰 Gaji ${namaBulanDepan(kitaran)}`;
-    }
-
-    function bukaSheetGaji() {
-      const cs = db.cycleState || {};
-      const bul = db.bulanan || {};
-      const labelBaru = namaBulanDepan(db.kitaran || "");
-      const bakiDebit = parseFloat(bul.debitBalance) || 0;
-      const hsbcMasuk = (cs.hsbcLocked && cs.pendingHsbc > 0)
-        ? cs.pendingHsbc
-        : (parseFloat(bul.statementHSBC) || 0);
-
-      openSheet(`Gaji ${labelBaru}`, "Pengesahan Reset Kitaran Baharu", `
-        <div style="font-size:13px; line-height:1.6; color:var(--muted); margin-bottom:14px;">
-          Tindakan ini akan memulakan kitaran <b>${labelBaru}</b>:<br>
-          • Semua tick checklist, <b>Bonus Gaji</b> & <b>Tolakan Manual</b> di-reset ke RM 0.<br>
-          • Bayaran <b>HSBC</b> masuk checklist: <b>RM ${hsbcMasuk.toFixed(2)}</b><br>
-          • Baki kad <b>Debit</b> ditambah ke New Balance: <b>+RM ${bakiDebit.toFixed(2)}</b>
+      openSheet(`Rekod Gaji ${labelMasuk}`, `Mulakan kitaran unjuran ${labelDepan}`, `
+        <div style="font-size:13px; line-height:1.65; color:var(--muted); margin-bottom:14px;">
+          • Duit masuk ke <b>Debit</b>: <b>+${fmtRaw(duitMasukDebit)}</b><br>
+          • Baki <b>Debit</b> baharu: <b>${fmtRaw(bakiDebitBaru)}</b><br>
+          • Bil <b>HSBC</b> masuk Senarai Bayar: <b>${fmtRaw(hsbcMasuk)}</b><br>
+          • Bonus Gaji, Pelan Tambahan/Tolakan, Checklist & Pinjam CC akan di-reset ke RM 0 untuk kitaran <b>${labelDepan}</b>.
         </div>
         <button class="sheet-submit" onclick="submitSheet()">Sahkan Gaji Masuk</button>
       `, () => {
@@ -2720,7 +2884,7 @@
       const html = senaraiArkib.map((a, idx) => `
         <div onclick="paparDetailArkib(${idx})" style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px; margin-bottom:8px; border-radius:12px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); cursor:pointer;">
           <div>
-            <div style="font-weight:700; font-size:14px;">📅 ${a.tempoh}</div>
+            <div style="font-weight:700; font-size:14px;">📅 ${esc(a.tempoh)}</div>
             <div style="font-size:12px; color:var(--muted); margin-top:2px;">${a.senarai.length} transaksi</div>
           </div>
           <div style="font-weight:700; font-size:14px; color:#30d158;">RM ${a.total} ›</div>
@@ -2737,8 +2901,8 @@
       const rows = a.senarai.map(tx => `
         <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.07);">
           <div style="min-width:0; padding-right:10px;">
-            <div style="font-weight:600; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${tx.keterangan}</div>
-            <div style="font-size:11px; color:var(--muted); margin-top:2px;">${tx.tarikh} • ${tx.kategori} • ${tx.kaedah}</div>
+            <div style="font-weight:600; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(tx.keterangan)}</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:2px;">${esc(tx.tarikh)} • ${esc(tx.kategori)} • ${esc(tx.kaedah)}</div>
           </div>
           <div style="font-weight:700; font-size:13px; white-space:nowrap;">RM ${tx.jumlah}</div>
         </div>
@@ -2749,7 +2913,6 @@
         <div style="max-height:55vh; overflow-y:auto;">${rows}</div>
       `, () => closeSheet());
     }
-
 
     muatData();
   </script>
