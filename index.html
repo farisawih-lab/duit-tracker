@@ -1176,7 +1176,7 @@
     <!-- 3. BAR SUBTAB -->
     <div class="subtabs">
       <button class="subtab active" id="tabBtn_0" onclick="tukarSubtab(0)">Ringkasan</button>
-      <button class="subtab" id="tabBtn_1" onclick="tukarSubtab(1)">Tolakan</button>
+      <button class="subtab" id="tabBtn_1" onclick="tukarSubtab(1)">Bajet</button>
       <button class="subtab" id="tabBtn_2" onclick="tukarSubtab(2)">Pinjam CC</button>
       <button class="subtab" id="tabBtn_3" onclick="tukarSubtab(3)">Simpanan</button>
     </div>
@@ -1185,35 +1185,6 @@
     <div class="subtab-carousel" id="subtabCarousel" onscroll="syncSubtabFromScroll()">
       <!-- PANE 0: RINGKASAN -->
       <div class="subtab-pane" id="subRingkasan">
-        <div class="card">
-          <div class="card-head">
-            <div class="card-title">Penggunaan CC Semasa</div>
-            <button class="btn-sm primary" onclick="simpanBulananKeSheets()">Simpan</button>
-          </div>
-          <div class="row">
-            <div class="row-left">
-              <div class="row-title">Statement 20hb HSBC</div>
-              <div class="row-sub" id="baseHSBCSub">Baseline: RM 0.00</div>
-            </div>
-            <input type="number" step="0.01" id="inHSBC" class="num-input" oninput="kiraBulanan()" onblur="semakMinCC()">
-          </div>
-          <div class="row">
-            <div class="row-left">
-              <div class="row-title">Outstanding MB CC</div>
-              <div class="row-sub" id="baseMBSub">Baseline: RM 0.00</div>
-            </div>
-            <input type="number" step="0.01" id="inMB" class="num-input" oninput="kiraBulanan()" onblur="semakMinCC()">
-          </div>
-          <div class="row">
-            <div class="row-left"><div class="row-title">Extra CC HSBC</div></div>
-            <div class="row-amt neg" id="outExtraHSBC">RM 0.00</div>
-          </div>
-          <div class="row">
-            <div class="row-left"><div class="row-title">Extra CC Maybank</div></div>
-            <div class="row-amt neg" id="outExtraMB">RM 0.00</div>
-          </div>
-        </div>
-
         <div id="ccDueAlertBanner"></div>
 
         <div class="card">
@@ -1252,6 +1223,35 @@
           <div class="row"><div class="row-left"><b>Gaji Bersih (Net Pay)</b></div><div class="row-amt" id="komNetPay">RM 0.00</div></div>
           <div class="row"><div class="row-left">Jumlah Komitmen</div><div class="row-amt neg" id="komTotalExp">-RM 0.00</div></div>
           <div class="row"><div class="row-left"><b>Balance Asas</b></div><div class="row-amt pos" id="komBalance">RM 0.00</div></div>
+        </div>
+
+          <div class="card">
+          <div class="card-head">
+            <div class="card-title" id="titlePenggunaanCC">Penggunaan CC</div>
+            <button class="btn-sm primary" onclick="simpanBulananKeSheets()">Simpan</button>
+          </div>
+          <div class="row">
+            <div class="row-left">
+              <div class="row-title" id="lblStmtHSBC">Statement 20hb · HSBC</div>
+              <div class="row-sub" id="baseHSBCSub">Baseline: RM 0.00</div>
+            </div>
+            <input type="number" step="0.01" id="inHSBC" class="num-input" oninput="kiraBulanan()" onblur="semakMinCC()">
+          </div>
+          <div class="row">
+            <div class="row-left">
+              <div class="row-title" id="lblStmtMB">Statement 3hb · Maybank</div>
+              <div class="row-sub" id="baseMBSub">Baseline: RM 0.00</div>
+            </div>
+            <input type="number" step="0.01" id="inMB" class="num-input" oninput="kiraBulanan()" onblur="semakMinCC()">
+          </div>
+          <div class="row">
+            <div class="row-left"><div class="row-title">Extra CC HSBC</div></div>
+            <div class="row-amt neg" id="outExtraHSBC">RM 0.00</div>
+          </div>
+          <div class="row">
+            <div class="row-left"><div class="row-title">Extra CC Maybank</div></div>
+            <div class="row-amt neg" id="outExtraMB">RM 0.00</div>
+          </div>
         </div>
 
         <div class="card">
@@ -2217,11 +2217,19 @@
     function renderBulananInputs() {
       let b = db.bulanan || {};
       let a = kiraAsasKomitmen();
-      let namaBln = formatNamaBulan(getKitaranYM());
+      let kitaranYM = getKitaranYM();
+      let namaBln = formatNamaBulan(kitaranYM);
+      let namaBlnDepan = namaBulanDepan(kitaranYM);
+      let dDates = getCCDates();
+      let hariH = (String(dDates.hsbcStmt || '20').match(/\d+/) || ['20'])[0];
+      let hariM = (String(dDates.mbStmt || '3').match(/\d+/) || ['3'])[0];
 
       document.getElementById('heroLabelBulan').innerText = namaBln ? `Jangkaan Baki Gaji ${namaBln}` : 'Jangkaan Baki Gaji';
       document.getElementById('badgeKitaran').innerText = "Kitaran: " + (db.kitaran || "-");
       document.getElementById('titleRingkasanKom').innerText = namaBln ? `Ringkasan Gaji & Komitmen (${namaBln})` : 'Ringkasan Gaji & Komitmen';
+      document.getElementById('titlePenggunaanCC').innerText = namaBln ? `Penggunaan CC (Gaji ${namaBln})` : 'Penggunaan CC';
+      document.getElementById('lblStmtHSBC').innerText = namaBln ? `Statement ${hariH} ${namaBln} · HSBC` : `Statement ${hariH}hb · HSBC`;
+      document.getElementById('lblStmtMB').innerText = namaBln ? `Statement ${hariM} ${namaBlnDepan} · Maybank` : `Statement ${hariM}hb · Maybank`;
       document.getElementById('titlePelanExtra').innerText = namaBln ? `Pelan Tambahan & Tolakan Gaji (${namaBln})` : 'Pelan Tambahan & Tolakan Gaji';
 
       document.getElementById('inHSBC').value = Math.max(a.baseHSBC, b.statementHSBC ?? a.baseHSBC).toFixed(2);
