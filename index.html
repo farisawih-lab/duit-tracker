@@ -2110,7 +2110,7 @@
       let sumPinjamMB = (db.pinjam || [])
         .filter(x => x.sudahBayar && String(x.kad || '').toUpperCase().indexOf('MB') > -1)
         .reduce((s, x) => s + (parseFloat(x.jumlah) || 0), 0);
-      let newBal = a.balAsas + bonusBersih + sumExBonus + sumPinjamMB + bakiDebitBawa - exHSBC - exMB - sumExTolak;
+      let newBal = a.balAsas + bonusBersih + sumExBonus - exHSBC - exMB - sumExTolak;
 
       document.getElementById('heroNewBal').innerText = fmt(newBal);
       document.getElementById('heroBaseBal').innerText = "Asas: " + fmt(a.balAsas);
