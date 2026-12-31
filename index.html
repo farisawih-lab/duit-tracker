@@ -2098,29 +2098,39 @@
       // 2. Maybank: Sebelum 3hb tidak tolak New Balance; selepas 3hb baru mula tolak
       let exMB = cs.mbStatementClosed ? Math.max(0, stMB - a.baseMB) : 0;
 
-      // 3. Baki kad Debit yang dibawa masuk semasa tekan butang Gaji
-      let bakiDebitBawa = parseFloat(cs.bakiDebitBawa) || 0;
-
       let bonusKasar = parseFloat(document.getElementById('inBonusGaji').value) || 0;
       let bonusBersih = bonusKasar * 0.89;
 
       let b = db.bulanan || {};
       let sumExBonus = (b.extraBonus || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
       let sumExTolak = (b.extraTolak || []).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
-      let sumPinjamMB = (db.pinjam || [])
-        .filter(x => x.sudahBayar && String(x.kad || '').toUpperCase().indexOf('MB') > -1)
-        .reduce((s, x) => s + (parseFloat(x.jumlah) || 0), 0);
       let newBal = a.balAsas + bonusBersih + sumExBonus - exHSBC - exMB - sumExTolak;
 
+      // Kira baki Pinjam CC Maybank yang belum dikutip (aktif bulan ini)
+      let now = new Date();
+      let nowYM = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, '0');
+      let pinjamMBBelum = (db.pinjam || [])
+        .filter(x => !x.sudahBayar && (!x.tamat || x.tamat >= nowYM) && String(x.kad || '').toUpperCase().indexOf('MB') > -1)
+        .reduce((s, x) => s + (parseFloat(x.jumlah) || 0), 0);
+
+      let bakiDebit = parseFloat(b.debitBalance) || 0;
+
       document.getElementById('heroNewBal').innerText = fmt(newBal);
-      document.getElementById('heroBaseBal').innerText = "Asas: " + fmt(a.balAsas);
-      document.getElementById('heroExtraCC').innerText = "Extra CC: -" + fmt(exHSBC + exMB);
+      if (pinjamMBBelum > 0) {
+        document.getElementById('heroBaseBal').innerText = "Pinjam MB belum kutip: " + fmt(pinjamMBBelum);
+        document.getElementById('heroExtraCC').innerText = "Jika tanggung: " + fmt(newBal - pinjamMBBelum);
+      } else {
+        document.getElementById('heroBaseBal').innerText = "Pinjam MB: Selesai ✓";
+        document.getElementById('heroExtraCC').innerText = "Anggaran (+Debit): " + fmt(newBal + bakiDebit);
+      }
+
       document.getElementById('baseHSBCSub').innerText = "Baseline: " + fmt(a.baseHSBC);
       document.getElementById('baseMBSub').innerText = "Baseline: " + fmt(a.baseMB);
       document.getElementById('outExtraHSBC').innerText = fmt(exHSBC);
       document.getElementById('outExtraMB').innerText = fmt(exMB);
       document.getElementById('bonusBersihSub').innerText = "Bersih (-11% EPF): " + fmt(bonusBersih);
     }
+
 
 
     function semakMinCC() {
