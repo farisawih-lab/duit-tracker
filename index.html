@@ -955,6 +955,25 @@
       100% { transform: translateX(100%); }
     }
 
+    .gaji-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(48, 209, 88, 0.35);
+      background: rgba(48, 209, 88, 0.14);
+      color: #30d158;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .gaji-btn:active {
+      transform: scale(0.98);
+      background: rgba(48, 209, 88, 0.24);
+    }
+
+    
   </style>
 </head>
 <body>
@@ -1052,6 +1071,9 @@
       <div class="hero-sub">
         <span id="heroBaseBal">Asas: RM 0.00</span>
         <span id="heroExtraCC">Extra CC: -RM 0.00</span>
+        <button id="btnGajiDepan" class="gaji-btn" onclick="bukaSheetGaji()">
+          💰 Gaji Bulan Depan
+        </button>
       </div>
     </div>
 
@@ -1686,8 +1708,6 @@
     }
 
 
-
-
     async function postAPI(action, extra) {
       document.getElementById('btnRefresh').classList.add('spin');
       try {
@@ -1743,6 +1763,7 @@
       renderSimpanan();
       kiraBulanan();
       setTimeout(() => larasTinggiSubtab(), 50);
+      kemaskiniLabelGaji();
     }
 
 
@@ -2049,10 +2070,19 @@
 
     function kiraBulanan() {
       let a = kiraAsasKomitmen();
+      let cs = db.cycleState || {};
       let stHSBC = parseFloat(document.getElementById('inHSBC').value) || 0;
       let stMB = parseFloat(document.getElementById('inMB').value) || 0;
-      let exHSBC = Math.max(0, stHSBC - a.baseHSBC);
-      let exMB = Math.max(0, stMB - a.baseMB);
+
+      // 1. HSBC: Sebelum 20hb guna nilai semasa; selepas 20hb guna nilai terkunci (pendingHsbc)
+      let hsbcUntukNB = cs.hsbcLocked ? (parseFloat(cs.pendingHsbc) || a.baseHSBC) : stHSBC;
+      let exHSBC = Math.max(0, hsbcUntukNB - a.baseHSBC);
+
+      // 2. Maybank: Sebelum 3hb tidak tolak New Balance; selepas 3hb baru mula tolak
+      let exMB = cs.mbStatementClosed ? Math.max(0, stMB - a.baseMB) : 0;
+
+      // 3. Baki kad Debit yang dibawa masuk semasa tekan butang Gaji
+      let bakiDebitBawa = parseFloat(cs.bakiDebitBawa) || 0;
 
       let bonusKasar = parseFloat(document.getElementById('inBonusGaji').value) || 0;
       let bonusBersih = bonusKasar * 0.89;
@@ -2063,7 +2093,7 @@
       let sumPinjamMB = (db.pinjam || [])
         .filter(x => x.sudahBayar && String(x.kad || '').toUpperCase().indexOf('MB') > -1)
         .reduce((s, x) => s + (parseFloat(x.jumlah) || 0), 0);
-      let newBal = a.balAsas + bonusBersih + sumExBonus + sumPinjamMB - exHSBC - exMB - sumExTolak;
+      let newBal = a.balAsas + bonusBersih + sumExBonus + sumPinjamMB + bakiDebitBawa - exHSBC - exMB - sumExTolak;
 
       document.getElementById('heroNewBal').innerText = fmt(newBal);
       document.getElementById('heroBaseBal').innerText = "Asas: " + fmt(a.balAsas);
@@ -2074,6 +2104,7 @@
       document.getElementById('outExtraMB').innerText = fmt(exMB);
       document.getElementById('bonusBersihSub').innerText = "Bersih (-11% EPF): " + fmt(bonusBersih);
     }
+
 
     function semakMinCC() {
       let a = kiraAsasKomitmen();
@@ -2573,6 +2604,85 @@
       if (!confirm('Padam rekod "' + nama + '"?')) return;
       postAPI('delete', { row: rowNum });
     }
+
+        function namaBulanDepan(kitaran) {
+      const bulanArr = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
+      if (!kitaran || !kitaran.includes("-")) return "Bulan Depan";
+      let [thn, bln] = kitaran.split("-").map(Number);
+      bln += 1;
+      if (bln > 12) { bln = 1; thn += 1; }
+      return `${bulanArr[bln - 1]} ${thn}`;
+    }
+
+    function kemaskiniLabelGaji() {
+      const btn = document.getElementById('btnGajiDepan');
+      if (!btn || !db) return;
+      const kitaran = db.kitaran || "";
+      btn.innerText = `💰 Gaji ${namaBulanDepan(kitaran)}`;
+    }
+
+    function bukaSheetGaji() {
+      const cs = db.cycleState || {};
+      const bul = db.bulanan || {};
+      const labelBaru = namaBulanDepan(db.kitaran || "");
+      const bakiDebit = parseFloat(bul.debitBalance) || 0;
+      const hsbcMasuk = (cs.hsbcLocked && cs.pendingHsbc > 0)
+        ? cs.pendingHsbc
+        : (parseFloat(bul.statementHSBC) || 0);
+
+      openSheet(`Gaji ${labelBaru}`, "Pengesahan Reset Kitaran Baharu", `
+        <div style="font-size:13px; line-height:1.6; color:var(--muted); margin-bottom:14px;">
+          Tindakan ini akan memulakan kitaran <b>${labelBaru}</b>:<br>
+          • Semua tick checklist, <b>Bonus Gaji</b> & <b>Tolakan Manual</b> di-reset ke RM 0.<br>
+          • Bayaran <b>HSBC</b> masuk checklist: <b>RM ${hsbcMasuk.toFixed(2)}</b><br>
+          • Baki kad <b>Debit</b> ditambah ke New Balance: <b>+RM ${bakiDebit.toFixed(2)}</b>
+        </div>
+        <button class="sheet-submit" onclick="submitSheet()">Sahkan Gaji Masuk</button>
+      `, () => {
+        closeSheet();
+        postAPI('gaji_masuk', {});
+      });
+    }
+
+    function namaBulanDepan(kitaran) {
+      const bulanArr = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
+      if (!kitaran || !kitaran.includes("-")) return "Bulan Depan";
+      let [thn, bln] = kitaran.split("-").map(Number);
+      bln += 1;
+      if (bln > 12) { bln = 1; thn += 1; }
+      return `${bulanArr[bln - 1]} ${thn}`;
+    }
+
+    function kemaskiniLabelGaji() {
+      const btn = document.getElementById('btnGajiDepan');
+      if (!btn || !db) return;
+      const kitaran = db.kitaran || "";
+      btn.innerText = `💰 Gaji ${namaBulanDepan(kitaran)}`;
+    }
+
+    function bukaSheetGaji() {
+      const cs = db.cycleState || {};
+      const bul = db.bulanan || {};
+      const labelBaru = namaBulanDepan(db.kitaran || "");
+      const bakiDebit = parseFloat(bul.debitBalance) || 0;
+      const hsbcMasuk = (cs.hsbcLocked && cs.pendingHsbc > 0)
+        ? cs.pendingHsbc
+        : (parseFloat(bul.statementHSBC) || 0);
+
+      openSheet(`Gaji ${labelBaru}`, "Pengesahan Reset Kitaran Baharu", `
+        <div style="font-size:13px; line-height:1.6; color:var(--muted); margin-bottom:14px;">
+          Tindakan ini akan memulakan kitaran <b>${labelBaru}</b>:<br>
+          • Semua tick checklist, <b>Bonus Gaji</b> & <b>Tolakan Manual</b> di-reset ke RM 0.<br>
+          • Bayaran <b>HSBC</b> masuk checklist: <b>RM ${hsbcMasuk.toFixed(2)}</b><br>
+          • Baki kad <b>Debit</b> ditambah ke New Balance: <b>+RM ${bakiDebit.toFixed(2)}</b>
+        </div>
+        <button class="sheet-submit" onclick="submitSheet()">Sahkan Gaji Masuk</button>
+      `, () => {
+        closeSheet();
+        postAPI('gaji_masuk', {});
+      });
+    }
+
 
     muatData();
   </script>
