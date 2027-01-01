@@ -1176,7 +1176,7 @@
     <!-- 3. BAR SUBTAB -->
     <div class="subtabs">
       <button class="subtab active" id="tabBtn_0" onclick="tukarSubtab(0)">Ringkasan</button>
-      <button class="subtab" id="tabBtn_1" onclick="tukarSubtab(1)">Bajet</button>
+      <button class="subtab" id="tabBtn_1" onclick="tukarSubtab(1)">Bajet Depan</button>
       <button class="subtab" id="tabBtn_2" onclick="tukarSubtab(2)">Pinjam CC</button>
       <button class="subtab" id="tabBtn_3" onclick="tukarSubtab(3)">Simpanan</button>
     </div>
@@ -2263,6 +2263,15 @@
           </div>
           <button class="swipe-del" onclick="buangNota(${i})"><span>🗑️</span><span>Padam</span></button>
         </div>`).join('') : '<div class="empty" style="padding:12px;">Tiada nota tambahan.</div>';
+
+      const namaBulan = ["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"];
+      const parts = String(kitaran || "").split("-");
+      const idx = (parts.length >= 2) ? (parseInt(parts[1], 10) - 1) : new Date().getMonth();
+      const btnBajet = document.getElementById("tabBtn_1");
+      if (btnBajet && namaBulan[idx]) {
+        btnBajet.textContent = "Bajet " + namaBulan[idx];
+      }
+
     }
 
     function kiraBulanan() {
